@@ -363,7 +363,8 @@ build output under each platform directory unchanged.
 
 Print [`labels/WizardsLab-labels.pdf`](labels/WizardsLab-labels.pdf) on US Letter
 sticker paper at 100%, check that its bar is 50 mm long, and cut at the marks.
-None of the three has been printed and fitted yet. There is an SVG of each with
+The sheet prints at true size at 100%, measured on
+paper on 2026-12-02. None of the labels has been fitted to a shell yet. There is an SVG of each with
 1.5 mm of bleed beside it. To change a size, edit `labels/labels.json`; the
 artwork is placed for these sizes, so a big change needs `tools/labels.py`
 moving its pieces too.
