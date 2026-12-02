@@ -7,7 +7,7 @@
 PLATFORMS = AC6502 VIC20 C64 VC83
 
 .PHONY: all clean artwork artwork-check data smoke playtest crosscheck \
-        audiocheck screenshots dist itch $(PLATFORMS) \
+        audiocheck screenshots dist itch labels $(PLATFORMS) \
         run-AC6502 run-VIC20 run-C64 run-VC83 \
         smoke-AC6502 smoke-VIC20 smoke-C64
 
@@ -142,6 +142,12 @@ dist:
 # hand-written half and this never touches it.
 itch: dist
 	python3 tools/itch.py
+
+# Draw the cartridge labels into labels/: an SVG and a PNG for each machine, and
+# a sheet to print. The sizes are labels/labels.json's. Needs fontTools, brotli
+# and rsvg-convert, which nothing else here does.
+labels:
+	python3 tools/labels.py
 
 # Regenerate the placeholder artwork from scratch. Bootstrap only — this throws
 # the real art away, and a plain run writes nothing. See data/README.md.

@@ -1,0 +1,13 @@
+{
+ "_about": "The cartridge labels' sizes, in mm. tools/labels.py reads this. size is the cut label, radius its corners, bleed how far the background runs past the cut, safe how far words and logos stay inside it. from says where the size comes from: measure your own shell before printing one marked unconfirmed.",
+ "bleed": 1.5,
+ "labels": {
+  "AC6502": {"size": [76.2, 38.1], "radius": 3, "safe": 2, "strip": 11.2, "gap": 0.6,
+             "symbols": ["TMS or VDP", "JOY or KEY", "SID outline"], "confirmed": true,
+             "from": "6502-VCS, CAD/Parts/Cart Shell/Cart Label Template.svg, with its strip for the cartridge symbols"},
+  "C64": {"size": [55, 18], "radius": 3, "safe": 1.2, "confirmed": true,
+          "from": "KEY2USB's C64 cartridge case, CAD/Case/Top.stl: the label sits inside its 0.8 mm groove, and KEY2USB's own label is this size"},
+  "VIC20": {"size": [100, 13], "radius": 1.5, "safe": 1.2, "confirmed": false,
+            "from": "scaled off a photograph of The Future Was 8 Bit's VIC-20 cartridge case, taking the shell as 5.5 inches wide: its label recess came to about 101 x 13 to 14. UNCONFIRMED: measure the shell first"}
+ }
+}
