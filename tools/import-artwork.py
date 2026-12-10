@@ -27,15 +27,15 @@ Written:
     data/screen-title-c64-color.bin     1000
 
 The C64 has no editor project of its own. Its screens are the master's 32
-columns centred on the wider grid — (40 - 32) / 2 = 4, which lands the panel
+columns centered on the wider grid — (40 - 32) / 2 = 4, which lands the panel
 at PANEL_X 9 — with the master's own outermost margin column carried out to
 the edges and repeated once as the spare course on row 24. So the margin is
 still the artist's, not this script's: nothing here names a tile.
 
-Colours are never taken from the editor. `data/tilecolor-*.inc` is the
+Colors are never taken from the editor. `data/tilecolor-*.inc` is the
 authority (data/README.md); this script reads the VIC table out of it and
 checks the TMS9918 project's 32 groups against the AC6502 table, so a group
-recoloured in the editor and not in the .inc is caught here rather than on a
+recolored in the editor and not in the .inc is caught here rather than on a
 real machine.
 
 The play screen's well and preview are code's, not the artist's (SPEC 12.2), so
@@ -104,11 +104,11 @@ def load_master():
 
 
 def group_table(filename):
-    """The 32 group colours out of a tilecolor .inc — `.res 8, $xx` per group.
+    """The 32 group colors out of a tilecolor .inc — `.res 8, $xx` per group.
 
-    The .inc files are per-tile tables written as one 8-byte run per colour
+    The .inc files are per-tile tables written as one 8-byte run per color
     group, which is the same shape the editor stores. Parsing them keeps the
-    colours single-sourced instead of copied into this script.
+    colors single-sourced instead of copied into this script.
     """
     path = os.path.join(DATA, filename)
     with open(path) as f:
@@ -133,7 +133,7 @@ def vic_screen(cells):
 
 
 def c64_screen(cells):
-    """The master's 32 columns centred on the C64's 40 (SPEC 12.4).
+    """The master's 32 columns centered on the C64's 40 (SPEC 12.4).
 
     The inset is 4, so the panel lands at column 9. The four columns either
     side of the master and the spare row 24 take the master's own edge column
@@ -159,7 +159,7 @@ def owned_cells():
 def blank_owned(cells):
     """Empty the well and the preview. Returns the new cells and what went.
 
-    Done on the master's cells, before any platform's screen and colour data is
+    Done on the master's cells, before any platform's screen and color data is
     derived from them — the alternative is six files to keep in step and a play
     screen that flashes the aid on entry. The caller keeps the original for the
     editor projects.
@@ -259,7 +259,7 @@ def main():
     if groups != expected:
         bad = [i for i in range(32) if groups[i] != expected[i]]
         warnings.append(
-            "colour groups differ from data/tilecolor-tms9918.inc at "
+            "color groups differ from data/tilecolor-tms9918.inc at "
             + ", ".join("group %d (editor $%02X, .inc $%02X)"
                         % (i, groups[i], expected[i]) for i in bad)
             + " — the .inc is the authority (data/README.md)")

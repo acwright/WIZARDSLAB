@@ -1,16 +1,16 @@
 ; =============================================================================
-;   tilecolor-c64.inc — C64 tile -> colour RAM table
+;   tilecolor-c64.inc — C64 tile -> color RAM table
 ; =============================================================================
 ;   Generated from SPEC.md section 4.3 and Appendix A. Spec-derived data, not
 ;   artwork: edit this file by hand, it is never overwritten by an editor
 ;   export. Tile groups 16-31 (tiles 128-255) are the margin artwork and their
-;   colours are the artist's to choose.
+;   colors are the artist's to choose.
 ; =============================================================================
 
 
 ;   256 bytes, indexed by tile number. Render is:
 ;       SCREEN,x = tile   /   COLRAM,x = TileColor,tile
-;   C64: all 16 colours available. Groups 0-15 match the VIC-20
+;   C64: all 16 colors available. Groups 0-15 match the VIC-20
 ;   table except where the VIC has no equivalent (gray).
 
 TileColorC64:

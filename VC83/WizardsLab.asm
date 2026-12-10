@@ -11,11 +11,11 @@
 ;   fill the 640 x 400 frame. That is the C64's grid, so the C64's two screen
 ;   images serve here unchanged, and the panel sits where it does there.
 ;
-;   Colour follows the TMS9918's model, not the C64's. A VCGA tilemap has no
-;   colour per cell, only a pixel value per tile, so each tile is drawn in
+;   Color follows the TMS9918's model, not the C64's. A VCGA tilemap has no
+;   color per cell, only a pixel value per tile, so each tile is drawn in
 ;   8 bpp and its pixel values name its 8-pattern group: (group << 1) | bit.
 ;   Each group then owns two palette entries, its background and foreground,
-;   which is the AC6502's colour table under another name, and the fireball's
+;   which is the AC6502's color table under another name, and the fireball's
 ;   flash is one palette write as it is there.
 ;
 ;   This file is the platform half of the contract in src/hal.inc. Esc goes
@@ -56,7 +56,7 @@ PLANE_BYTES         = $0800         ;   bitplane per half, two per window
 
 ; --- VCGA, through window D --------------------------------------------------
 VCGA_LAYER_MODE     = $D00C         ; + 32 * layer: 0 = disabled
-VCGA_BG_PALETTE     = $D080         ; Colour outside every layer: palette...
+VCGA_BG_PALETTE     = $D080         ; Color outside every layer: palette...
 VCGA_BG_COLOR       = $D081         ;   ...and entry
 VCGA_FRAME          = $D082         ; Frame counter, low byte: +1 per vblank
 PALETTE             = $D800         ; Palette 0, $B0800: 256 entries of 2 bytes,
@@ -90,7 +90,7 @@ SCR_ROWS            = 25
 SCR_CELLS           = SCR_COLS * SCR_ROWS     ; 1000
 PANEL_X             = 9             ; (40 - 22) / 2, as on the C64
 PANEL_Y             = 0
-HAS_COLOR_RAM       = 0             ; Colour lives in the palette, by group
+HAS_COLOR_RAM       = 0             ; Color lives in the palette, by group
 
 .include "../src/constants.inc"
 .include "../src/zeropage.inc"
@@ -202,7 +202,7 @@ HalClearScreen:
 
 ; -----------------------------------------------------------------------------
 ;   LoadPlanes — all 16 K of tile RAM: the tileset in bitplane 0, and its
-;   colour group, five bits of it, across planes 1-5
+;   color group, five bits of it, across planes 1-5
 ;   PLACEHOLDER ART: Tileset is data/tileset.bin. See data/README.md.
 ;
 ;   Bitplane b holds bit b of every pixel, at tile * 8 + row; bit 7 is the
@@ -285,7 +285,7 @@ LoadPlanes:
 
 ; -----------------------------------------------------------------------------
 ;   LoadPalette — palette entries 0-63: each group's background at 2g and its
-;   foreground at 2g + 1, out of the AC6502's colour table
+;   foreground at 2g + 1, out of the AC6502's color table
 ;   This is what makes a tile red: its pattern number selects the group, the
 ;   group selects the entries, and nothing is per cell.
 ; -----------------------------------------------------------------------------
@@ -308,7 +308,7 @@ LoadPalette:
   rts
 
 ; -----------------------------------------------------------------------------
-;   PutTmsColor — In: A = TMS9918 colour 0-15, Y = palette byte offset
+;   PutTmsColor — In: A = TMS9918 color 0-15, Y = palette byte offset
 ;   Out: Y advanced past the entry.  Modifies: A
 ; -----------------------------------------------------------------------------
 PutTmsColor:
@@ -337,7 +337,7 @@ HalWaitFrame:
 
 ; -----------------------------------------------------------------------------
 ;   HalPlotCell — In: A = tile, X = screen column, Y = screen row
-;   The tile is the whole of a cell here; its colour comes with it.
+;   The tile is the whole of a cell here; its color comes with it.
 ; -----------------------------------------------------------------------------
 HalPlotCell:
   pha
@@ -353,7 +353,7 @@ HalPlotCell:
 
 ; -----------------------------------------------------------------------------
 ;   HalBlitScreen — draw a full 1000-byte screen image
-;   In: SrcPtr -> image. Ptr1 (colour) is ignored: as on the AC6502, colour is
+;   In: SrcPtr -> image. Ptr1 (color) is ignored: as on the AC6502, color is
 ;   the tile's, so the C64's name table is all this needs.
 ; -----------------------------------------------------------------------------
 HalBlitScreen:
@@ -494,17 +494,17 @@ HalDetectRegion:
 
 ; -----------------------------------------------------------------------------
 ;   HalColorFlash — the fireball's detonation (SPEC 4.6, 14)
-;   In:  A = colour key ($40..$68), or TINT_NONE.  Modifies: A, X, Y, TintColor
+;   In:  A = color key ($40..$68), or TINT_NONE.  Modifies: A, X, Y, TintColor
 ;
-;   ONE PALETTE ENTRY, as on the AC6502 it is one colour table byte. A tile's
+;   ONE PALETTE ENTRY, as on the AC6502 it is one color table byte. A tile's
 ;   pixel values name its 8-pattern group, so every red tile on the screen
 ;   draws its foreground from the same entry, 2g + 1, and making that entry
 ;   white makes all of them white at once. Its undo is writing the group's
 ;   own foreground back.
 ;
-;   The group is the colour key >> 3, and entry 2g + 1 is palette byte
-;   4g + 2. The old colour goes back BEFORE the new one is lit, so two
-;   fireballs of different colours in one step leave exactly one group
+;   The group is the color key >> 3, and entry 2g + 1 is palette byte
+;   4g + 2. The old color goes back BEFORE the new one is lit, so two
+;   fireballs of different colors in one step leave exactly one group
 ;   flashing, as on the AC6502.
 ; -----------------------------------------------------------------------------
 HalColorFlash:
@@ -532,7 +532,7 @@ HalColorFlash:
   rts
 
 ; -----------------------------------------------------------------------------
-;   FlashEntry — In: A = colour key.  Out: X = its group, Y = the palette byte
+;   FlashEntry — In: A = color key.  Out: X = its group, Y = the palette byte
 ;   offset of the group's foreground entry.  Modifies: A
 ; -----------------------------------------------------------------------------
 FlashEntry:
@@ -648,7 +648,7 @@ HalSfx:
 ;   reads:
 ;
 ;     F1   plant a board with one red fireball in a run of three, more red
-;          elsewhere, and other colours beside it
+;          elsewhere, and other colors beside it
 ;     F2   plant a board with a red and a blue fireball, each in a run, so
 ;          one step detonates both
 ;     F3   kick: send the cascade into a scan of the board as it stands
@@ -726,7 +726,7 @@ TestPlant:
 ;   playtest.py's kick sets the accumulators by hand and leaves the effect
 ;   queue alone, because every cascade before it has drained the queue. Here
 ;   the kick can come before the game's first cascade, with the queue still
-;   uninitialised BSS, whose garbage entries detonate as reagents. So this
+;   uninitialized BSS, whose garbage entries detonate as reagents. So this
 ;   calls CascadeBegin, which clears all of it, and then backs ChainStep off
 ;   by one, because PlayGravity increments it.
 TestKick:
@@ -887,8 +887,8 @@ VcssNoteHi:
 ; --- Which bit of the group each bitplane holds ------------------------------
 PlaneBit:       .byte 0, 1, 2, 4, 8, 16, 0, 0
 
-; --- The TMS9918's sixteen colours, as VCGA palette entries ------------------
-;   Colour 0 is transparent on the TMS9918; here it is black, which is what
+; --- The TMS9918's sixteen colors, as VCGA palette entries ------------------
+;   Color 0 is transparent on the TMS9918; here it is black, which is what
 ;   it shows through to there.
 .define RGB(r, g, b) .word ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)
 
@@ -922,8 +922,8 @@ RowHi:
   .endrepeat
 
 ; --- PLACEHOLDER ART — see data/README.md ------------------------------------
-;   The C64's screens: the same 40 x 25 grid. Their colour images are not
-;   needed, because colour here belongs to the tile.
+;   The C64's screens: the same 40 x 25 grid. Their color images are not
+;   needed, because color here belongs to the tile.
 TitleScreen:  .incbin "../data/screen-title-c64.bin"
 PlayScreen:   .incbin "../data/screen-play-c64.bin"
 TitleColor    = TitleScreen

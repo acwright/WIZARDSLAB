@@ -99,7 +99,7 @@ assumed.** Measured with a byte-pair RLE — a count and a value, runs capped at
 A title screen comes to 330 bytes and a play screen to 574 — not the "under 200
 bytes each" §17.2 predicted. The prediction's reasoning was the wrong one: the
 margin is two tiles (SPEC §12.5) and does compress to almost nothing, and so do
-the colour maps, but the panel is boxes and ornamental frames drawn a cell at a
+the color maps, but the panel is boxes and ornamental frames drawn a cell at a
 time and that detail is most of a play screen. SPEC §17.2 now carries the
 measurement.
 
@@ -182,7 +182,7 @@ the implementation ones that SPEC.md does not cover.
   `HalWaitFrame` needs it on; the interrupt is asserted and ignored, and
   reading the status register acknowledges it.
 - **D8 — The VIC-20 sets its own `$9000`/`$9001`.** An autostart cartridge runs
-  before the KERNAL centres the screen, so the game does it, per region.
+  before the KERNAL centers the screen, so the game does it, per region.
 - **D11 — The dirty list is a ring of `(screen column, screen row, tile)`.**
   Not a 16-bit offset, which SPEC §17.1 originally said: `HalPlotCell` takes a
   column and a row, and every platform reaches a cell through a row-pointer
@@ -257,19 +257,19 @@ the implementation ones that SPEC.md does not cover.
   fireball flash is 8 frames" means when the cells flashing are the same cells
   glowing.
 - **D20 — The fireball's flash is one shared byte, read by the platform.** The
-  AC6502's colour belongs to an 8-pattern group and the Commodores' to a cell,
+  AC6502's color belongs to an 8-pattern group and the Commodores' to a cell,
   so the same effect is one VDP write on one machine and a per-cell decision on
-  the others — and a Commodore flush during the flash would undo any colour RAM
+  the others — and a Commodore flush during the flash would undo any color RAM
   poked ahead of it. `HalColorFlash` therefore sets `TintColor` and does
   whatever the platform needs; the Commodores' `HalPlotCell` substitutes white
-  for any tile of that colour as it draws it, which stays consistent through
+  for any tile of that color as it draws it, which stays consistent through
   every redraw for one `CMP` a cell. `TINT_NONE` is `$01`, not `$00`, because no
   masked tile can equal `$01` — so the test needs no separate "is anything
   flashing" branch, and `TILE_BLANK` is not accidentally in the tinted group.
 - **D21 — A prism's glyph bits are a frame number, so nothing may read them.**
   The idle rotation writes `WILD_BASE + 0..3` into the board, whose low three
   bits read as a potion, a fireball, a bolt or a bomb. Every test of a wild cell
-  is therefore a test of its **colour**, and the colour is tested *first*: the
+  is therefore a test of its **color**, and the color is tested *first*: the
   fireball's immunity, the effect queue, the beam pass and the game-over
   petrify all sit on this. P5 wrote the rule into `EffectEnqueue` a phase before
   the reason for it existed; SPEC §5.2 and Appendix A now say so as well, having
@@ -344,7 +344,7 @@ the implementation ones that SPEC.md does not cover.
   Graphics I and `HalWaitFrame`'s status poll behaves as before. The tools run
   on both cards by default (`CARDS=`), so 2.x stays tested rather than
   assumed. **There is no VDP build in this line.** Nothing the PICOVDP adds
-  can be shown without breaking the game's own rules — richer tiles or colour
+  can be shown without breaking the game's own rules — richer tiles or color
   would be art drawn outside the TMS9918 project (D10), and scrolling, palette
   cycling or a taller screen would be a feature on one machine only (SPEC
   pillar 3) — and a VDP-only image would be the first that fails on a
@@ -352,16 +352,16 @@ the implementation ones that SPEC.md does not cover.
   `include/ac6502.inc` stays the frozen BIOS 1.6 copy, byte for byte: its
   memory-map text is right for 1.6, and this cartridge's own comments say what
   differs on 2.x.
-- **D27 — The VC83 is a fourth platform, with the TMS9918's colour model and
+- **D27 — The VC83 is a fourth platform, with the TMS9918's color model and
   the C64's screen.** The VC83 has no cartridge port in this sense, so the game
   is a `.PRG` that `EXEC` loads at `$0800`, and it runs in the VC83's simulator
-  because no board exists yet. Its video chip draws a tilemap with no colour
-  per cell, so colour stays the tile's, as on the AC6502. Each tile is 8 bpp,
+  because no board exists yet. Its video chip draws a tilemap with no color
+  per cell, so color stays the tile's, as on the AC6502. Each tile is 8 bpp,
   with its 8-pattern group in bits 1–5 of every pixel, and the group's
   background and foreground are palette entries `2g` and `2g + 1`, loaded from
   `TileColorTMS`. `HalColorFlash` is then one palette write, as on the
   AC6502. The layer is 40 × 25 at 2X, the C64's grid, so it uses the C64's
-  screen images and ignores their colour halves. The keyboard is read as held
+  screen images and ignores their color halves. The keyboard is read as held
   keys, from a bitmap the controller keeps, so DAS works as on the
   Commodores, and Esc goes back to BASIC from inside `HalReadInput`, without
   the shared code knowing. Sound is one VCSS voice playing `sid.inc`'s notes
@@ -377,7 +377,7 @@ the implementation ones that SPEC.md does not cover.
 - **D10 — The TMS9918 project is the only place art is drawn.** Everything
   else is derived by `tools/import-artwork.py`: the tileset verbatim, the
   AC6502 screens verbatim, the VIC-20's as the panel with row 23 clipped, and
-  the C64's as the master's 32 columns centred on 40 with its own edge column
+  the C64's as the master's 32 columns centered on 40 with its own edge column
   carried out to the sides. Nothing in that script names a tile, so the margin
   stays the artist's. Hand-editing `artwork/WizardsLab.vic20` or any `.bin` in
   `data/` is overwritten by the next `make artwork`.

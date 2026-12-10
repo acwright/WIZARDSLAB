@@ -7,7 +7,7 @@ Everything here is made out of the game's own pixels. The cover and the
 reagent card are drawn by blitting `data/tileset.bin` through
 `data/tilecolor-c64.inc`, the same two files the C64 cartridge includes, so
 the letterforms on the cover are the letterforms in the game and the six
-potion colours are the six the machine actually draws. Nothing is redrawn in
+potion colors are the six the machine actually draws. Nothing is redrawn in
 an image editor and there is no second copy of the artwork to keep in sync:
 redraw a tile in TMS9918-EDITOR, `make artwork`, `make itch`, and the cover
 changes with it.
@@ -20,14 +20,14 @@ Outputs, all under itch/:
 
     images/cover.png           630x500, the size itch.io asks for
     images/background.png      a seamless brick tile for the page background
-    images/screenshot-*.png    the docs/ screenshots, recentred on their own
+    images/screenshot-*.png    the docs/ screenshots, recentered on their own
                                character grid and scaled to each machine's
                                true pixel aspect
     images/reagent-card.png    what the five reagents do, in the game's font
 
 The download is not built here — tools/package.py makes it, into dist/, because
 the GitHub release and the itch.io page serve the same file and neither owns
-it. itch/ITCH-PAGE.txt — every field of the itch.io form, the theme colours and
+it. itch/ITCH-PAGE.txt — every field of the itch.io form, the theme colors and
 what each image is for — sits beside them and is hand-written. Nothing here
 overwrites it.
 
@@ -50,8 +50,8 @@ IMAGES = os.path.join(OUT, "images")
 #   from a palette file: those screenshots sit on the itch page beside this
 #   cover, and a cover whose red is not the screenshots' red looks like a
 #   different game. Twelve of the sixteen appear in the two PNGs. Brown (9)
-#   and grey (12) never do — no tile the shipped screens draw is either — so
-#   they are interpolated from their neighbours and are only ever reachable
+#   and gray (12) never do — no tile the shipped screens draw is either — so
+#   they are interpolated from their neighbors and are only ever reachable
 #   through the magic field (SPEC A.3).
 PALETTE = {
     0:  (0x00, 0x00, 0x00),   1:  (0xFF, 0xFF, 0xFF),
@@ -94,7 +94,7 @@ def load_tileset(path):
 
 
 def load_tilecolor(path):
-    """Parse a tilecolor-*.inc into a 256-entry list of colour numbers."""
+    """Parse a tilecolor-*.inc into a 256-entry list of color numbers."""
     out = []
     for line in open(path):
         line = line.split(";")[0]
@@ -119,7 +119,7 @@ TILECOLOR = load_tilecolor(os.path.join(ROOT, "data", "tilecolor-c64.inc"))
 
 
 def blit(img, tile, x, y, scale, color=None):
-    """Draw one tile at (x, y) in pixels, scale x, in its own colour."""
+    """Draw one tile at (x, y) in pixels, scale x, in its own color."""
     rgb = PALETTE[TILECOLOR[tile] if color is None else color]
     px = img.load()
     rows = TILES[tile]
@@ -139,7 +139,7 @@ def blit_text(img, s, x, y, scale, color=1):
     return len(s) * 8 * scale
 
 
-def centred(img, s, y, scale, color=1):
+def centered(img, s, y, scale, color=1):
     w = len(s) * 8 * scale
     blit_text(img, s, (img.width - w) // 2, y, scale, color)
     return w
@@ -171,10 +171,10 @@ def cover():
     fill_tile(img, SHELF, 0, 0, W, 24, 3)
     fill_tile(img, SHELF, 0, H - 24, W, H, 3)
 
-    centred(img, "WIZARDS", 86, 8)                  # 7 x 64 = 448 px
-    centred(img, "LAB", 168, 8)
+    centered(img, "WIZARDS", 86, 8)                  # 7 x 64 = 448 px
+    centered(img, "LAB", 168, 8)
 
-    # One of every glyph, one per colour: what the game is made of, in a row.
+    # One of every glyph, one per color: what the game is made of, in a row.
     row = [(POTION["red"] + GLYPH_FIRE), (POTION["yellow"] + GLYPH_BOLT),
            (POTION["green"] + GLYPH_BOMB), (POTION["cyan"] + GLYPH_STAR),
            (POTION["blue"] + GLYPH_POTION), PRISM]
@@ -185,10 +185,10 @@ def cover():
     blit(img, FONT_TILDE, x - step, 268, scale, 1)
     blit(img, FONT_TILDE, x + len(row) * step, 268, scale, 1)
 
-    centred(img, "MATCH THREE BY COLOUR", 344, 3, 15)
-    centred(img, "SET THE REAGENTS OFF", 376, 3, 15)
+    centered(img, "MATCH THREE BY COLOR", 344, 3, 15)
+    centered(img, "SET THE REAGENTS OFF", 376, 3, 15)
 
-    centred(img, "AC6502 . VIC 20 . C64", 428, 3, 7)
+    centered(img, "AC6502 . VIC 20 . C64", 428, 3, 7)
 
     img.save(os.path.join(IMAGES, "cover.png"))
     return "cover.png", img.size
@@ -215,20 +215,20 @@ def background():
 # -----------------------------------------------------------------------------
 def reagent_card():
     rows = [
-        (POTION["red"] + GLYPH_FIRE,   "FIREBALL", "CLEARS EVERY TILE OF ITS COLOUR"),
+        (POTION["red"] + GLYPH_FIRE,   "FIREBALL", "CLEARS EVERY TILE OF ITS COLOR"),
         (POTION["yellow"] + GLYPH_BOLT, "BOLT",    "CLEARS ITS WHOLE ROW AND COLUMN"),
         (POTION["green"] + GLYPH_BOMB, "BOMB",     "CLEARS THE 3 X 3 AROUND IT"),
         (POTION["cyan"] + GLYPH_STAR,  "STAR",     "DOUBLES THE CASCADE SCORE TO x8"),
-        (PRISM,                        "PRISM",    "WILD ~ MATCHES ANY COLOUR"),
+        (PRISM,                        "PRISM",    "WILD ~ MATCHES ANY COLOR"),
     ]
     W, H = 960, 640
     img = Image.new("RGB", (W, H), PALETTE[0])
     fill_tile(img, SHELF, 0, 0, W, 24, 3)
     fill_tile(img, SHELF, 0, H - 24, W, H, 3)
 
-    centred(img, "THE ARCANE REAGENTS", 56, 4)
-    centred(img, "TILES MATCH ON COLOUR", 120, 2, 15)
-    centred(img, "THE GLYPH DECIDES WHAT HAPPENS WHEN THEY CLEAR", 152, 2, 15)
+    centered(img, "THE ARCANE REAGENTS", 56, 4)
+    centered(img, "TILES MATCH ON COLOR", 120, 2, 15)
+    centered(img, "THE GLYPH DECIDES WHAT HAPPENS WHEN THEY CLEAR", 152, 2, 15)
 
     y = 212
     for tile, name, effect in rows:
@@ -237,13 +237,13 @@ def reagent_card():
         blit_text(img, effect, 384, y, 2, 15)
         y += 72
 
-    centred(img, "A REAGENT CAUGHT IN A BLAST GOES OFF TOO", H - 64, 2, 7)
+    centered(img, "A REAGENT CAUGHT IN A BLAST GOES OFF TOO", H - 64, 2, 7)
     img.save(os.path.join(IMAGES, "reagent-card.png"))
     return "reagent-card.png", img.size
 
 
 # -----------------------------------------------------------------------------
-#   The screenshots — recentred, aspect-corrected, upscaled
+#   The screenshots — recentered, aspect-corrected, upscaled
 # -----------------------------------------------------------------------------
 #   docs/ holds them at the emulators' own output size, and neither the framing
 #   nor the proportions survive being put on a page as they are.
@@ -251,11 +251,11 @@ def reagent_card():
 #   THE FRAMING. What VICE writes is its whole visible frame, and the machine's
 #   screen does not sit in the middle of it — the VIC-20's in particular is up
 #   and to the left, with the border eating the rest. That is the emulator's
-#   captured region, not the cartridge's centring (the VIC-20 build sets its
+#   captured region, not the cartridge's centering (the VIC-20 build sets its
 #   own $9000/$9001, P0/D8). So the crop here is taken from the CHARACTER GRID
 #   outward: tools/read-screen.py finds the grid origin by fitting the tileset,
 #   and the frame is that grid plus one cell of border on all four sides. The
-#   picture is then centred by construction on every machine, and any border
+#   picture is then centered by construction on every machine, and any border
 #   the emulator happened to leave is gone rather than lopsided.
 #
 #   THE PROPORTIONS. Neither machine has square pixels. The VIC-I's NTSC dot
@@ -269,7 +269,7 @@ def reagent_card():
 #   the real difference between the two machines' screens, 22 fat columns
 #   against 40 thin ones, and the thing a pair of square-pixel shots hides.
 #
-#   Nearest neighbour and integer factors throughout: these are 8 x 8 tiles and
+#   Nearest neighbor and integer factors throughout: these are 8 x 8 tiles and
 #   they should still look like 8 x 8 tiles.
 SCALE = (3, 4)
 BORDER_CELLS = 1
@@ -323,7 +323,7 @@ def screenshots():
 
         # Paste rather than crop, so a frame that runs off the edge of the
         # emulator's own picture is padded with backdrop instead of shifting
-        # the grid back off centre.
+        # the grid back off center.
         im = Image.open(os.path.join(ROOT, "docs", src)).convert("RGB")
         framed = Image.new("RGB", (w, h), PALETTE[0])
         framed.paste(im, (bx - ox, by - oy))

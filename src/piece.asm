@@ -37,7 +37,7 @@ PieceIndex:
 ;   PieceGenerateNext — roll the preview piece into NextA/NextB/NextC
 ;   In:  nothing (reads Level)
 ;   Out: nothing.  Modifies: A, X, Y, Tmp0, Tmp1
-;   SPEC 5.2, 5.3 — colours uniform over 0-5, then one reagent roll.
+;   SPEC 5.2, 5.3 — colors uniform over 0-5, then one reagent roll.
 ; -----------------------------------------------------------------------------
 PieceGenerateNext:
   ldy #0                        ; RngRange preserves Y, so it can index the
@@ -46,7 +46,7 @@ PieceGenerateNext:
   jsr RngRange                  ; 0-5, uniform (SPEC 5.2)
   asl a
   asl a
-  asl a                         ; colour << 3 ...
+  asl a                         ; color << 3 ...
   clc
   adc #COLOR_BASE               ;   ... + base, glyph 0, so it is a potion
   sta NextA,y                   ; NextA/B/C are three consecutive bytes
@@ -97,7 +97,7 @@ PieceGenerateNext:
   cmp ReagentThresholds+3,x
   bcc @Star
 
-  lda #WILD_BASE                ; A Prism discards the colour it rolled and
+  lda #WILD_BASE                ; A Prism discards the color it rolled and
   sta NextA,y                   ;   joins group 14 (SPEC 5.2)
 @Done:
   rts
@@ -115,7 +115,7 @@ PieceGenerateNext:
   lda #GLYPH_STAR
 @Apply:
   ora NextA,y                   ; The cell's glyph nibble is 0, so an ORA sets
-  sta NextA,y                   ;   the reagent and keeps the rolled colour
+  sta NextA,y                   ;   the reagent and keeps the rolled color
   rts
 
 ; -----------------------------------------------------------------------------

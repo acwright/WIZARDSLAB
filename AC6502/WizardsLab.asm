@@ -4,12 +4,12 @@
 ;   Wizards Lab — AC6502
 ; =============================================================================
 ;   A 16 K cartridge for the AC6502, running the TMS9918 in
-;   Graphics Mode I: 32 x 24 cells of 8 x 8 pixels, 256 patterns, and colour
+;   Graphics Mode I: 32 x 24 cells of 8 x 8 pixels, 256 patterns, and color
 ;   assigned one foreground/background pair per group of eight patterns.
 ;
-;   That colour model is the strictest of the three targets, so it is the one
-;   the whole tileset is laid out against — each potion colour owns one group,
-;   and every glyph of that colour lives inside it. See SPEC.md section 4.
+;   That color model is the strictest of the three targets, so it is the one
+;   the whole tileset is laid out against — each potion color owns one group,
+;   and every glyph of that color lives inside it. See SPEC.md section 4.
 ;
 ;   This file is the platform half of the contract in src/hal.inc. Everything
 ;   it includes from src/ is shared, byte for byte, with the VIC-20 and C64.
@@ -31,9 +31,9 @@
 SCR_COLS         = 32
 SCR_ROWS         = 24
 SCR_CELLS        = SCR_COLS * SCR_ROWS     ; 768
-PANEL_X             = 5             ; (32 - 22) / 2 — exact centring
+PANEL_X             = 5             ; (32 - 22) / 2 — exact centering
 PANEL_Y             = 0
-HAS_COLOR_RAM       = 0             ; Colour lives in the VDP colour table
+HAS_COLOR_RAM       = 0             ; Color lives in the VDP color table
 
 ; --- VRAM map (SPEC Appendix C.1) --------------------------------------------
 VRAM_PATTERNS       = $0000         ; 2 K, 256 patterns x 8 bytes
@@ -57,7 +57,7 @@ CartReset:
   cld
   ldx #$FF
   txs                           ; Nothing did this for us
-  jsr KernalInit                ; Probe and initialise every card, IRQs left off
+  jsr KernalInit                ; Probe and initialize every card, IRQs left off
 
   jsr GameInit                  ; Never returns
 
@@ -120,7 +120,7 @@ HalInitVideo:
   ldx #2                        ; R2: name table    $1400 / $400
   lda #$05
   jsr VdpSetReg
-  ldx #3                        ; R3: colour table  $2000 / $40
+  ldx #3                        ; R3: color table  $2000 / $40
   lda #$80
   jsr VdpSetReg
   ldx #4                        ; R4: pattern table $0000 / $800
@@ -188,7 +188,7 @@ LoadTileset:
 ; -----------------------------------------------------------------------------
 ;   LoadColorTable — 32 bytes, one per 8-pattern group
 ;   This is what makes a tile red: its pattern number selects the group, and
-;   the group's byte here selects the colour. Nothing is per cell.
+;   the group's byte here selects the color. Nothing is per cell.
 ; -----------------------------------------------------------------------------
 LoadColorTable:
   lda #<VRAM_COLORS
@@ -265,7 +265,7 @@ NameAddr:
 
 ; -----------------------------------------------------------------------------
 ;   HalBlitScreen — draw a full 768-byte name table image
-;   In: SrcPtr -> image. Ptr1 (colour) is ignored: this machine has no colour
+;   In: SrcPtr -> image. Ptr1 (color) is ignored: this machine has no color
 ;   RAM, so the same image drives every platform's layout and only the palette
 ;   mechanism differs.
 ; -----------------------------------------------------------------------------
@@ -468,20 +468,20 @@ HalDetectRegion:
 
 ; -----------------------------------------------------------------------------
 ;   HalColorFlash — the fireball's detonation (SPEC 4.6, 14)
-;   In:  A = colour key ($40..$68), or TINT_NONE.  Modifies: A, X, Y, TintColor
+;   In:  A = color key ($40..$68), or TINT_NONE.  Modifies: A, X, Y, TintColor
 ;
-;   ONE BYTE. A tile's colour on this machine belongs to its 8-pattern group
+;   ONE BYTE. A tile's color on this machine belongs to its 8-pattern group
 ;   and not to the cell, so turning every red tile on the board white is a
-;   single write to the VDP colour table — and its undo is another. SPEC 4.6
+;   single write to the VDP color table — and its undo is another. SPEC 4.6
 ;   calls this the fireball's free trick and it is not an exaggeration: the
 ;   Commodores' equivalent costs a compare on every cell they draw for as long
 ;   as the flash lasts, and this costs nothing at all once it is lit.
 ;
-;   The group index is the colour key >> 3, because both the tile map and the
-;   colour table are eight patterns to a group (SPEC Appendix A).
+;   The group index is the color key >> 3, because both the tile map and the
+;   color table are eight patterns to a group (SPEC Appendix A).
 ;
-;   The old colour goes back BEFORE the new one is lit, so two fireballs of
-;   different colours in one step leave exactly one group flashing rather than
+;   The old color goes back BEFORE the new one is lit, so two fireballs of
+;   different colors in one step leave exactly one group flashing rather than
 ;   one group flashing and another stuck white for the rest of the game.
 ; -----------------------------------------------------------------------------
 HalColorFlash:
@@ -494,7 +494,7 @@ HalColorFlash:
   lsr a
   lsr a
   tay
-  lda TileColorTMS,y            ; Its own colour, straight out of the table the
+  lda TileColorTMS,y            ; Its own color, straight out of the table the
   jsr VdpPutColor               ;   init loaded from
 
 @Light:
@@ -514,7 +514,7 @@ HalColorFlash:
   rts
 
 ; -----------------------------------------------------------------------------
-;   VdpPutColor — In: A = colour byte, Y = group 0-31.  Modifies: A, X, Y
+;   VdpPutColor — In: A = color byte, Y = group 0-31.  Modifies: A, X, Y
 ; -----------------------------------------------------------------------------
 VdpPutColor:
   pha
@@ -565,7 +565,7 @@ SID_BASE = $9800                ; IO 7 (ac6502.inc). The C64's is $D400 and
 ; --- PLACEHOLDER ART — replace via TMS9918-EDITOR, see data/README.md --------
 TitleScreen:  .incbin "../data/screen-title-ac6502.bin"
 PlayScreen:   .incbin "../data/screen-play-ac6502.bin"
-TitleColor    = TitleScreen      ; No colour RAM on this machine
+TitleColor    = TitleScreen      ; No color RAM on this machine
 PlayColor     = PlayScreen
 
 .segment "TILES"

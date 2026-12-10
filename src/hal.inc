@@ -17,30 +17,30 @@
 ;                           row 23 and the C64 has one spare row below it.
 ;     SCR_COLS           32 / 22 / 40
 ;     SCR_ROWS           24 / 23 / 25
-;     HAS_COLOR_RAM         1 on the Commodores, 0 on the AC6502, whose colour
-;                           lives in the VDP colour table instead.
+;     HAS_COLOR_RAM         1 on the Commodores, 0 on the AC6502, whose color
+;                           lives in the VDP color table instead.
 ;
 ;   ROUTINES the platform must implement
 ;   ------------------------------------
 ;     HalInitVideo      Bring up the video hardware: black background and
 ;                       border, the correct text/tile mode, tileset in place,
-;                       colours configured, screen cleared. Called once.
+;                       colors configured, screen cleared. Called once.
 ;                       In:  nothing        Out: nothing
 ;
 ;     HalWaitFrame      Block until the start of the next vertical blank.
 ;                       Everything below is called only between frames.
 ;                       In:  nothing        Out: nothing
 ;
-;     HalPlotCell       Write one cell, colour included where the platform has
-;                       per-cell colour — white instead, for any tile whose
-;                       colour key is TintColor (see HalColorFlash).
+;     HalPlotCell       Write one cell, color included where the platform has
+;                       per-cell color — white instead, for any tile whose
+;                       color key is TintColor (see HalColorFlash).
 ;                       In:  A = tile, X = screen column, Y = screen row
 ;                       Out: nothing.  Modifies: A, X, Y, Ptr1, Ptr2
 ;
 ;     HalBlitScreen     Draw a whole static screen from a name-table image in
 ;                       ROM: SCR_COLS * SCR_ROWS bytes, row-major, plus
-;                       the matching colour image where the platform needs one.
-;                       In:  SrcPtr -> name table, Ptr1 -> colour table
+;                       the matching color image where the platform needs one.
+;                       In:  SrcPtr -> name table, Ptr1 -> color table
 ;                       Out: nothing
 ;
 ;     HalReadInput      Read stick and keyboard, fold both into one mask.
@@ -50,19 +50,19 @@
 ;     HalDetectRegion   Decide NTSC or PAL so the timing tables can be picked.
 ;                       In:  nothing        Out: A = 0 NTSC, 1 PAL
 ;
-;     HalColorFlash     Draw every tile of one colour white, or stop doing so.
+;     HalColorFlash     Draw every tile of one color white, or stop doing so.
 ;                       The fireball's detonation (SPEC 4.6, 14).
-;                       In:  A = colour key ($40..$68), or TINT_NONE for none
+;                       In:  A = color key ($40..$68), or TINT_NONE for none
 ;                       Out: nothing.  Modifies: A, X, Y, and TintColor, which
 ;                            it OWNS: nothing else may write that byte.
 ;                       The platform must handle the transition, not just the
-;                       new value — a second call with a different colour puts
+;                       new value — a second call with a different color puts
 ;                       the first one back before lighting the second.
-;                       On the AC6502 this is ONE byte in the VDP colour table,
-;                       because a tile's colour there belongs to its 8-pattern
-;                       group and not to the cell. On the Commodores colour is
+;                       On the AC6502 this is ONE byte in the VDP color table,
+;                       because a tile's color there belongs to its 8-pattern
+;                       group and not to the cell. On the Commodores color is
 ;                       per cell, so HalPlotCell reads TintColor instead and
-;                       substitutes white for any tile of that colour as it
+;                       substitutes white for any tile of that color as it
 ;                       draws it — which also means every tinted cell has to be
 ;                       re-marked, and the animation is already marking all of
 ;                       them (anim.asm).

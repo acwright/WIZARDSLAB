@@ -595,7 +595,7 @@ An earlier draft of this section budgeted two bytes an entry for a packed
 `glyph|row|col`, which turned out to be a copy of something the game already
 has. Marked cells are not zeroed until step 6 and the queue is drained in step
 4, so a reagent is still sitting on the board when its entry pops and its glyph
-and its colour are one `LDA BOARD,X` away — the board byte *is* the tile
+and its color are one `LDA BOARD,X` away — the board byte *is* the tile
 ([§3.3](#33-cell-values)). Half the RAM for nothing.
 
 Termination bounds the queue at 96 pushes over a whole step, and 48 entries
@@ -1011,12 +1011,12 @@ the four frames line up top and bottom with the well.
 | HIGHSCORE label | 11–19 | 9 | |
 | **HIGH digits** | **12–18** | **10** | **7 digits, always zero padded** |
 | **HIGH level** | **15–16** | **11** | **2 digits, zero padded; the static `L` label sits at col 14** |
-| NEXT box | 9–13 | 14–20 | frame, unlabelled; interior cols 10–12, rows 15–19 |
+| NEXT box | 9–13 | 14–20 | frame, unlabeled; interior cols 10–12, rows 15–19 |
 | **NEXT tiles** | **11** | **16, 17, 18** | A, B, C top to bottom |
 | LEVEL box | 15–21 | 14–20 | frame; interior cols 16–20, rows 15–19 |
 | LEVEL label | 16–20 | 15 | |
 | **LEVEL digits** | **18** | **17, 18** | **tens above units, always zero padded** |
-| Message band | 0–21 | 22 | **one row**, centred |
+| Message band | 0–21 | 22 | **one row**, centered |
 
 Four things are worth calling out because they are not what you would guess:
 
@@ -1029,14 +1029,14 @@ Four things are worth calling out because they are not what you would guess:
   the margin.
 
 - **The score is seven digits, not six.** The boxes are eleven cells wide
-  inside, and only an odd-width field centres exactly. Seven digits is what
-  centres, so seven digits is what the score is: `SCORE_BYTES = 4` packed BCD
+  inside, and only an odd-width field centers exactly. Seven digits is what
+  centers, so seven digits is what the score is: `SCORE_BYTES = 4` packed BCD
   with the top nibble held at zero, clamping at 9,999,999. **All seven are
   always drawn** — zero padded, never blank-suppressed, so a digit never
   changes column ([§9](#9-scoring)).
 - **The high score carries its level.** Row 11 of the HIGH box reads `L12` —
   an `L` in the static image at col 14, then two live digits. It is the only
-  two-line value on the panel, and the three cells centre exactly on the box's
+  two-line value on the panel, and the three cells center exactly on the box's
   middle column.
 - **The level is stacked, not written across.** Tens at row 17, units at row
   18, both in column 18, always zero padded — level 5 draws `0` over `5`. It
@@ -1070,8 +1070,8 @@ in panel coordinates and the dirty ring holds screen ones
 | **AC6502** | 32 × 24 | 5 | 0 | 0–23 | cols 0–4 and 27–31 (5 × 24 each) |
 | **C64** | 40 × 25 | 9 | 0 | 0–23 | cols 0–8 and 31–39 (9 × 25 each), row 24 full width |
 
-`PANEL_X` is an exact centring on both wide machines: `(32−22)/2 = 5`,
-`(40−22)/2 = 9`. Vertically there is nothing to centre — the panel is top
+`PANEL_X` is an exact centering on both wide machines: `(32−22)/2 = 5`,
+`(40−22)/2 = 9`. Vertically there is nothing to center — the panel is top
 aligned everywhere and the difference in screen height is taken at the bottom,
 one row either way.
 
@@ -1172,7 +1172,7 @@ a background:
       0123456789012345678901
   1  |╔════════════════════╗|
   4  |║    WIZARDS LAB♦    ║|   the title, in the font, tail potion green
-  6  |║     ~~♦♦♦♦♦♦~~     ║|   one potion of each of the six colours
+  6  |║     ~~♦♦♦♦♦♦~~     ║|   one potion of each of the six colors
   8  |║   ▓▓▓▓▓▓▓▓▓▓▓▓▓▓   ║|   the magic field — 14 x 2
   9  |║   ▓▓▓▓▓▓▓▓▓▓▓▓▓▓   ║|
  11  |║     PRESS FIRE     ║|
@@ -1254,7 +1254,7 @@ wait for vblank
    ([§14](#14-animation--timing)) petrifies into a stone bomb.
 3. `~~ GAME OVER! ~~` in the message band; the final score stays in the SCORE
    field. The bang is there for the arithmetic and not the emphasis: banner
-   strings are drawn even-length so that `(PANEL_W - length) / 2` centres them
+   strings are drawn even-length so that `(PANEL_W - length) / 2` centers them
    exactly ([§12.2](#122-exact-regions-panel-relative-coordinates)), and nine
    letters inside a symmetric ornament is always odd. The band is cleared
    either side of whatever banner is up, so a shorter one never leaves the tail
@@ -1487,10 +1487,10 @@ and a play screen to about half:
 | Cartridge | Images it carries | Raw | RLE'd |
 |---|---|---:|---:|
 | AC6502 | two 768-byte name tables | 1536 | 904 |
-| VIC-20 | two name tables + two colour maps, 506 each | 2024 | 728 |
-| C64 | two name tables + two colour maps, 1000 each | 4000 | 1022 |
+| VIC-20 | two name tables + two color maps, 506 each | 2024 | 728 |
+| C64 | two name tables + two color maps, 1000 each | 4000 | 1022 |
 
-The colour maps are nearly free — a play screen's is 86 bytes on the C64 and 20
+The color maps are nearly free — a play screen's is 86 bytes on the C64 and 20
 on the VIC-20 — and the name tables are the cost: 330 for a title screen and 574
 for a play screen, on both the AC6502 and the C64, which draw the same image.
 
@@ -1515,7 +1515,7 @@ have tiles to spare) and buys a completely shared renderer.
 | 3 | 24–31 | 15 White / 1 | Font: `8 9 A B C D E F` |
 | 4 | 32–39 | 15 White / 1 | Font: `G H I J K L M N` |
 | 5 | 40–47 | 15 White / 1 | Font: `O P Q R S T U V` |
-| 6 | 48–55 | 15 White / 1 | Font: `W X Y Z · × ! ~` — the dot is **centred**, see A.3 |
+| 6 | 48–55 | 15 White / 1 | Font: `W X Y Z · × ! ~` — the dot is **centered**, see A.3 |
 | 7 | 56–63 | 15 White / 1 | VFX: removal ring ×3, beam-H, beam-V, beam-cross, arrow up, arrow down |
 | **8** | **64–71** | **8 Med Red / 2** | **Red:** potion, fireball, bolt, bomb, star, —, glow, — |
 | **9** | **72–79** | **11 Lt Yellow / 7** | **Yellow:** same 8 slots |
@@ -1633,7 +1633,7 @@ code.
 
 #### Group 6, tiles 48–55 — the font's tail
 
-`W X Y Z · × ! ~`. Tile 52 is a **centred dot, not a baseline period.** No
+`W X Y Z · × ! ~`. Tile 52 is a **centered dot, not a baseline period.** No
 string the game draws contains a full stop — the labels are `SCORE`,
 `HIGHSCORE`, `LEVEL`, `PAUSED`, `GAME OVER`, `PRESS FIRE` — so the slot earns
 more as the innermost frame of the removal ring below than as punctuation. If a
@@ -1643,17 +1643,17 @@ string ever does need a period, it can have the dot and nobody will notice.
 
 | Tile | Role | Art note |
 |---|---|---|
-| 56 | **Removal 1** | A small hollow ring at the centre of the cell |
+| 56 | **Removal 1** | A small hollow ring at the center of the cell |
 | 57 | **Removal 2** | Eight specks, opened out one pixel |
 | 58 | **Removal 3** | Eight specks again, at the corners — nearly gone |
-| 59 | Beam-H | The bolt's row. Must butt seamlessly against its neighbours |
+| 59 | Beam-H | The bolt's row. Must butt seamlessly against its neighbors |
 | 60 | Beam-V | The bolt's column |
 | 61 | Beam-cross | Drawn once, at the bolt's own cell |
 | 62 | **Arrow up** | The title screen's controls ([§13.1](#131-title)) |
 | 63 | **Arrow down** | |
 
 **There is one removal animation and everything uses it.** Tiles 56–58, with
-the centred dot (52) as an optional innermost frame, are a single ring opening
+the centered dot (52) as an optional innermost frame, are a single ring opening
 outward:
 
 ```
@@ -1804,8 +1804,8 @@ GLYPH_GLOW       = 6            ; potion groups only — never WILD_BASE + this
 
 NUM_COLORS       = 6
 
-TILE_WASH        = 7            ; PAUSE stipple, white; +8 is the grey one
-FONT_DOT         = 52           ; centred, and removal frame 0
+TILE_WASH        = 7            ; PAUSE stipple, white; +8 is the gray one
+FONT_DOT         = 52           ; centered, and removal frame 0
 VFX_REMOVE1      = 56           ; the ring, opening outward
 VFX_REMOVE2      = 57
 VFX_REMOVE3      = 58
@@ -1821,7 +1821,7 @@ ARROW_RIGHT      = 119
 PETRIFY_BASE     = 120          ; + (tile & GLYPH_MASK), glyphs 0-4
 TILE_SHELF       = 126
 TILE_BRICK       = 127
-FRAME_DIM        = 8            ; frame tile + 8 is its grey twin
+FRAME_DIM        = 8            ; frame tile + 8 is its gray twin
 ART_BASE         = 128          ; 128 hatch tiles — the title screen's field
 
 ; ---- Panel ----
@@ -1969,7 +1969,7 @@ the implementation plan while the game was being built, and is history now
 Two things from this document shaped that order and are worth restating here:
 
 - Steps that set up a platform (cartridge header, video mode, tile format,
-  colour model, frame sync) are done per-platform and first, so that when the
+  color model, frame sync) are done per-platform and first, so that when the
   shared game code goes in, anything that breaks is the game.
 - The artwork is finished. Both screens and all 256 tiles are drawn
   (`artwork/WizardsLab.tms9918`), so no phase waits on art. Everything left in

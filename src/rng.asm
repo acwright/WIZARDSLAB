@@ -52,7 +52,7 @@ RngNext:
 ;   Out: A = 0 .. limit-1.  Modifies: A, X, Tmp0, Tmp1.  PRESERVES Y.
 ;
 ;   Not a modulo. `random % 6` throws four of the 256 outcomes into the low
-;   values and leaves colours 0-3 a shade likelier than 4-5; this takes the
+;   values and leaves colors 0-3 a shade likelier than 4-5; this takes the
 ;   HIGH byte of (random * limit) instead, which spreads the remainder evenly
 ;   across the range and costs a fixed eight shifts either way.
 ;

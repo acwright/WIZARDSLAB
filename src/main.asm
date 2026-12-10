@@ -47,8 +47,8 @@ GameInit:
   sta PrismTimer                ; A zero here would DEC to 255 and stall the
                                 ;   prism's rotation for four seconds
   lda #TINT_NONE                ; BSS is not cleared on all three machines, and
-  sta TintColor                 ;   a garbage colour key here would draw the
-                                ;   title screen's tiles of that colour white
+  sta TintColor                 ;   a garbage color key here would draw the
+                                ;   title screen's tiles of that color white
                                 ;   on the Commodores. Set before anything
                                 ;   plots a cell, not in HalColorFlash, which
                                 ;   reads it to undo the last flash (hal.inc).
@@ -170,7 +170,7 @@ GameStart:
   sta PrismFrame
   lda #1
   sta PrismTimer
-  lda #TINT_NONE                ; ...and no colour is still flashing white, on
+  lda #TINT_NONE                ; ...and no color is still flashing white, on
   jsr HalColorFlash             ;   a machine where that is a VDP register and
                                 ;   not a byte of RAM (SPEC 4.6)
 

@@ -266,7 +266,7 @@ SfxGameOver:                            ; 12 — descending minor run    58 fram
 ;
 ;     BRIGHT, not SOFT. A timbre is a voice and an octave (constants.inc), so
 ;     the same written notes come out two octaves above the game-over run
-;     rather than beside it. The contour is the quotation; the colour is what
+;     rather than beside it. The contour is the quotation; the color is what
 ;     says which end of the game you are at.
 ;
 ;     THREE FRAMES A STEP, not six. A loss is allowed to take its time because

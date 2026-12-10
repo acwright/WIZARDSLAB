@@ -323,22 +323,22 @@ Joysticks are Atari 2600 compatible -- port 2 on the C64.
 HOW IT PLAYS
 ------------
 
-Pieces are vertical stacks of three vials in six colours. Steer them into the
-well, rotate to reorder the three colours, and line up three or more of a
-colour -- horizontally, vertically or diagonally. They react and vanish, and
+Pieces are vertical stacks of three vials in six colors. Steer them into the
+well, rotate to reorder the three colors, and line up three or more of a
+color -- horizontally, vertically or diagonally. They react and vanish, and
 whatever sat above them drops into new arrangements.
 
 Among the potions fall the arcane reagents. THE ONE RULE WORTH KNOWING is that
-tiles match on COLOUR, and the glyph on a tile only decides what happens when
+tiles match on COLOR, and the glyph on a tile only decides what happens when
 it clears. A red potion, a red fireball and a red star are all "red" -- so
 every reagent is aimed exactly like the potion it resembles, and you choose
 when to set it off.
 
-    FIREBALL    destroys every tile of its own colour, board wide
+    FIREBALL    destroys every tile of its own color, board wide
     BOLT        clears its whole row and column, up to 21 cells
     BOMB        clears the 3 x 3 around it
     STAR        doubles the whole cascade's score, up to x8
-    PRISM       wildcard -- matches any colour
+    PRISM       wildcard -- matches any color
 
 A reagent caught in another reagent's blast goes off too. That is where the
 game lives.
@@ -348,7 +348,7 @@ holds. High score lives in RAM for the session -- it is a cartridge, so power
 off is the end of it.
 
 
-LICENCE
+LICENSE
 -------
 
 MIT. See LICENSE.txt. Source, and the full design document, at

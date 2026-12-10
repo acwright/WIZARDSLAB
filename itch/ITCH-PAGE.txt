@@ -1,7 +1,7 @@
 WIZARDS LAB — the itch.io page, field by field
 ==============================================
 
-Everything needed to fill in https://itch.io/game/new, plus the theme colours
+Everything needed to fill in https://itch.io/game/new, plus the theme colors
 and what each image in images/ is for. The images here and the download in
 dist/ are both generated — `make itch` rebuilds the lot from the current
 cartridges and the current artwork. This file is hand-written and is not
@@ -31,12 +31,12 @@ Project URL
     -> https://acwright.itch.io/wizards-lab
 
 Short description / tagline               (shown under the title, ~140 chars)
-    Match potions by colour, set the reagents off. One 16 KB cartridge for
+    Match potions by color, set the reagents off. One 16 KB cartridge for
     the C64, the VIC-20 and the AC6502.
 
     That is 118 characters. Two shorter alternates if it wraps badly:
       Falling-block match-three in 6502 assembly, on three 8-bit machines.
-      Three of a colour, any direction — then the reagents go off.
+      Three of a color, any direction — then the reagents go off.
 
 Classification
     Games
@@ -117,8 +117,8 @@ Metadata — the "More information" table on the finished page
     Multiplayer ............. no — leave unticked
     Player count ............ Single player
     Accessibility ........... leave blank; nothing here is configurable, and
-                              the six potion colours are the game, so do not
-                              claim colour-blind friendliness
+                              the six potion colors are the game, so do not
+                              claim color-blind friendliness
 
     There is no field for a source-code link. The GitHub URL is in the
     description body below, twice, which is where itch expects it.
@@ -135,7 +135,7 @@ marker. Bullets are the ones marked with a dash.
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
 Potions rain down from the shelves of a wizard's laboratory in vials of six
-colours. Line up three or more of a colour — horizontally, vertically or
+colors. Line up three or more of a color — horizontally, vertically or
 diagonally — and they react and vanish, dropping whatever sat above them into
 new arrangements.
 
@@ -156,16 +156,16 @@ download for anyone burning an EPROM.
 
 >>H<< The one rule worth knowing
 
-Tiles match on colour. The glyph on a tile decides what happens when it clears.
+Tiles match on color. The glyph on a tile decides what happens when it clears.
 
 A red potion, a red fireball and a red star are all "red" — so every reagent is
 aimed exactly like the potion it resembles, and you choose when to set it off.
 
-- Fireball — destroys every tile of its own colour, board wide
+- Fireball — destroys every tile of its own color, board wide
 - Bolt — clears its whole row and column, up to 21 cells
 - Bomb — clears the 3 × 3 around it
 - Star — doubles the whole cascade's score, up to ×8
-- Prism — wildcard, matches any colour
+- Prism — wildcard, matches any color
 
 A reagent caught in another reagent's blast goes off too. That is where the
 game lives.
@@ -235,7 +235,7 @@ the only things that differ are four constants and seven routines behind a
 platform contract, so no game logic anywhere knows which machine it is on.
 
 The VIC-20 set the shape of it. Its 22 columns are the playfield all three
-machines draw, its eight hi-res colours capped the palette at six potions plus
+machines draw, its eight hi-res colors capped the palette at six potions plus
 white, and its ~1 KB of usable RAM is what the whole 557-byte memory layout was
 designed against. Designing for the tightest machine first is why the other two
 needed no compromises.
@@ -252,9 +252,9 @@ MIT licensed.
 3. THE THEME
 -------------------------------------------------------------------------------
 
-Edit theme, from the toolbar on your own page. The colours below are the
+Edit theme, from the toolbar on your own page. The colors below are the
 game's own, sampled from the committed screenshots, so the page and the
-pictures on it are made of the same eight colours instead of nearly the same.
+pictures on it are made of the same eight colors instead of nearly the same.
 
     Background .............. #000000
     Background image ........ images/background.png, TILED / repeat both axes
@@ -269,7 +269,7 @@ If your theme editor shows fewer boxes than that, it has grouped some — set
 the ones it does show and the rest inherit. The two that matter most are the
 black background and the yellow link: black because every screenshot is 90%
 black and a pale page makes them look like holes, yellow because it is the one
-colour on the page that is not already carrying meaning in the artwork.
+color on the page that is not already carrying meaning in the artwork.
 
     Font .................... whatever itch's default sans is
 
@@ -303,13 +303,13 @@ Layout
 All of them in images/, all generated by `make itch` (tools/itch.py). The
 cover and the reagent card are drawn by blitting data/tileset.bin through
 data/tilecolor-c64.inc — the same two files the C64 cartridge includes — so
-the letters on the cover are the game's letters and the six potion colours are
+the letters on the cover are the game's letters and the six potion colors are
 the six the machine actually draws. Redraw a tile, `make artwork`, `make itch`,
 and the cover changes with it. There is no second copy of the artwork.
 
   cover.png                      630 × 500
       The cover image field. 630 × 500 is exactly what itch asks for, so it is
-      used uncropped. Title, one glyph of every kind in one of every colour,
+      used uncropped. Title, one glyph of every kind in one of every color,
       and the three machines. Legible at the 315 × 250 the browse pages use,
       which is what the type size is set by.
 
@@ -318,16 +318,16 @@ and the cover changes with it. There is no second copy of the artwork.
   screenshot-3-vic20-play.png   1152 × 800      VIC-20, the same game
   screenshot-4-vic20-title.png  1152 × 800      VIC-20, title
 
-      The four committed screenshots from docs/, recentred, aspect-corrected
-      and upscaled. Nearest neighbour and integer factors, so 8 × 8 tiles still
+      The four committed screenshots from docs/, recentered, aspect-corrected
+      and upscaled. Nearest neighbor and integer factors, so 8 × 8 tiles still
       look like 8 × 8 tiles. The two play shots are the same dealt game on both
       machines.
 
-      They are RECENTRED because what VICE writes is its whole visible frame,
+      They are RECENTERED because what VICE writes is its whole visible frame,
       and the machine's screen does not sit in the middle of it — the VIC-20's
       is up and to the left with the border eating the rest. So the frame here
       is taken from the character grid outward: the grid, plus exactly one cell
-      of border on all four sides. Centred by construction, on both machines.
+      of border on all four sides. Centered by construction, on both machines.
 
       They are ASPECT-CORRECTED because neither machine has square pixels, and
       the VIC-20's are the further off. Its dot clock is 4 × the system clock
@@ -343,7 +343,7 @@ and the cover changes with it. There is no second copy of the artwork.
 
   reagent-card.png               960 × 640
       Not a screenshot — the five reagents and what each one does, set in the
-      game's own font and colours. It goes in the gallery third, after the two
+      game's own font and colors. It goes in the gallery third, after the two
       play shots: the reagents are the reason to play and a still of a full
       well does not explain them. Reads fine as the page's only text image if
       someone never scrolls to the description.

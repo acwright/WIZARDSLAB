@@ -258,12 +258,12 @@ check("every occupied cell is a legal tile",
 # =============================================================================
 #   The board is written straight into RAM and the cascade machinery kicked
 #   into a scan, so a test is a board and an expected board rather than a
-#   sequence of moves that has to arrive at one. Every colour group is one
+#   sequence of moves that has to arrive at one. Every color group is one
 #   tile apart (SPEC 4.2), so the tiles below are potions unless a test wants
 #   a glyph.
 
 RED, YELLOW, GREEN, CYAN, BLUE, PURPLE = 0x40, 0x48, 0x50, 0x58, 0x60, 0x68
-WILD = 0x70                                     # The prism, colour group 6
+WILD = 0x70                                     # The prism, color group 6
 COLOR_MASK, GLYPH_MASK = 0xF8, 0x07             # SPEC 4.2
 
 PLAY_FALLING, PLAY_LOCKING, PLAY_GRAVITY, PLAY_ARE = 0, 1, 4, 5
@@ -378,7 +378,7 @@ for name, cells in (
 
 print("\n...and two is not a run")
 left, runs, chain, used = cascade({(15, 0): RED, (15, 1): RED})
-check("two of a colour survive", left, {(15, 0): RED, (15, 1): RED})
+check("two of a color survive", left, {(15, 0): RED, (15, 1): RED})
 check("no runs found", runs, 0)
 check("the cascade stops at step 1", chain, 1)
 
@@ -387,7 +387,7 @@ left, runs, chain, used = cascade({(15, c): RED for c in range(4)})
 check("all four go", left, {})
 check("counted once", runs, 1)
 
-print("\ncolour matches, glyph does not (SPEC 4.1)")
+print("\ncolor matches, glyph does not (SPEC 4.1)")
 left, runs, chain, used = cascade(
     {(15, 0): RED + 0, (15, 1): RED + 1, (15, 2): RED + 4})   # potion, fireball, star
 check("a red potion, a red fireball and a red star are one run", left, {})
@@ -786,11 +786,11 @@ def effect_pts(cells, chain=1):
     return cells * EFFECT_VALUE[chain - 1]
 
 
-print("\nSPEC 7.3 — a fireball takes every remaining tile of its own colour")
+print("\nSPEC 7.3 — a fireball takes every remaining tile of its own color")
 got, runs, chain, left = scored({
     (15, 0): RED, (15, 1): RED, (15, 2): RED + GLYPH_FIREBALL,
     (12, 4): RED, (10, 1): RED,                 # scattered, and no run of them
-    (13, 3): BLUE, (11, 5): GREEN})             # another colour is not its business
+    (13, 3): BLUE, (11, 5): GREEN})             # another color is not its business
 check("one run", runs, 1)
 check("the reds went board-wide, the rest fell", left,
       {(15, 3): BLUE, (15, 5): GREEN})
@@ -798,11 +798,11 @@ check("run + 2 blasted reds + the trigger bonus", got,
       match_pts(3) + effect_pts(2) + TRIGGER["fireball"])
 
 print("\n...and a prism is immune to it (SPEC 7.4)")
-#   Compared by COLOUR and not by tile, because from P6 on a prism sitting in
+#   Compared by COLOR and not by tile, because from P6 on a prism sitting in
 #   the well rotates and its board byte is WILD_BASE + 0..3 (SPEC 14). That is
 #   not a weaker check: it is the same check the GAME makes, and getting it
 #   wrong is exactly the bug P5 predicted — a rotating prism's low three bits
-#   read as a bolt or a bomb, and the immunity is a colour test.
+#   read as a bolt or a bomb, and the immunity is a color test.
 got, runs, chain, left = scored({
     (15, 0): RED, (15, 1): RED, (15, 2): RED + GLYPH_FIREBALL,
     (12, 0): RED, (12, 4): WILD})
@@ -831,7 +831,7 @@ check("...and the cell it could not reach fell", left, {(15, 4): CYAN})
 
 got, runs, chain, left = scored(
     {**FIRE_RUN, (12, 3): RED + GLYPH_FIREBALL, (9, 4): CYAN})
-check("a fireball fires, finds its colour gone, and still pays", got,
+check("a fireball fires, finds its color gone, and still pays", got,
       BASE + effect_pts(1) + TRIGGER["fireball"])
 
 got, runs, chain, left = scored(
@@ -1049,7 +1049,7 @@ check("and nothing scored", got, 0)
 
 print("\nthe reagent roll, against a model of SPEC 5.2 and 5.3")
 #   P2 checked the piece sequence against a model of the LFSR and found the
-#   colours right — but the seed it checked dealt no reagent at all, so the
+#   colors right — but the seed it checked dealt no reagent at all, so the
 #   half of PieceGenerateNext that matters to P5 has never been read back
 #   against the tables it is supposed to be using. This deals pieces in bulk
 #   and compares every byte.
@@ -1088,7 +1088,7 @@ class Lfsr:
 
 
 def model_piece(rng, level):
-    """SPEC 5.2 — three colours, then one roll for the whole piece."""
+    """SPEC 5.2 — three colors, then one roll for the whole piece."""
     cells = [COLOR_BASE + (rng.below(NUM_COLORS) << 3) for _ in range(3)]
     roll = rng.byte()
     band = LEVEL_BAND[min(level, 16) - 1]
@@ -1106,7 +1106,7 @@ def model_piece(rng, level):
     elif kind < edge[3]:
         cells[which] |= GLYPH_STAR
     else:
-        cells[which] = WILD                     # A prism discards its colour
+        cells[which] = WILD                     # A prism discards its color
     return cells
 
 
@@ -1151,7 +1151,7 @@ for level in (1, 5, 8, 11, 16):
                           4: "star"}.get(cell & GLYPH_MASK, cell & GLYPH_MASK))
 check("all five reagents came out of the roll", sorted(seen),
       ["bolt", "bomb", "fireball", "prism", "star"])
-check("a prism is colour 6 and nothing else (SPEC 5.2)",
+check("a prism is color 6 and nothing else (SPEC 5.2)",
       all(c == WILD or (c & COLOR_MASK) != WILD
           for level in (1,) for p in deal(level, 30)[0] for c in p), True)
 
@@ -1255,7 +1255,7 @@ for region, name in ((0, "NTSC"), (1, "PAL")):
 
 print("\n...and this is what the cell actually showed, tile by tile")
 #   One assertion for the whole animation: the glow glyph of the cell's own
-#   colour for the glow window, then the removal ring opening outward at
+#   color for the glow window, then the removal ring opening outward at
 #   VFX_FRAMES a tile, then nothing. If any duration in SPEC 14 is wrong, or
 #   the ring runs backwards, or a tile is skipped, this is what says so.
 log = anim_run(RUN3)
@@ -1271,7 +1271,7 @@ check("all three cells of the run animate together",
 print("\nthe board is NOT touched until the shatter is over (SPEC 8 steps 5, 6)")
 #   The whole phase rests on this: every frame above drew a glow, a beam or a
 #   ring frame over a cell that still held its own tile, which is the only
-#   reason the glow can be "of its own colour" at all.
+#   reason the glow can be "of its own color" at all.
 quiet()
 set_board(RUN3)
 redraw()
@@ -1328,9 +1328,9 @@ check("...and the cells it did remove are on the ring, not on a beam",
       out[(15, 0)], VFX_REMOVE3)
 
 print("\nSPEC 4.6 — the fireball's flash is ONE BYTE on this machine")
-#   The colour of a tile here belongs to its 8-pattern group, not to the cell,
+#   The color of a tile here belongs to its 8-pattern group, not to the cell,
 #   so every red tile on the board turns white with a single write to the VDP
-#   colour table. Read back off the VDP, and compared with the value the table
+#   color table. Read back off the VDP, and compared with the value the table
 #   held BEFORE the flash rather than with a constant this file made up.
 base = base64.b64decode(rpc("mem.read", {
     "space": "vram", "address": VRAM_COLORS + (RED >> 3), "length": 1})["data"])[0]
@@ -1352,14 +1352,14 @@ for _ in range(400):
             "length": 1})["data"])[0])
     if st == PLAY_ARE:
         break
-check("the flashing colour is the fireball's own", sorted(set(tints)), [RED])
+check("the flashing color is the fireball's own", sorted(set(tints)), [RED])
 check("the group's foreground nibble is white (15) for the whole window",
       sorted(set(colors)), [(base & 0x0F) | 0xF0])
 check("...and its background nibble is left alone",
       sorted(set(colors))[0] & 0x0F, base & 0x0F)
 check("the window is the flash's length, not the glow's (SPEC 14)",
       glow_frames, FLASH_FRAMES[0])
-check("the colour table is put back afterwards", base64.b64decode(rpc(
+check("the color table is put back afterwards", base64.b64decode(rpc(
     "mem.read", {"space": "vram", "address": VRAM_COLORS + (RED >> 3),
                  "length": 1})["data"])[0], base)
 check("...and so is TintColor", peek("TintColor"), TINT_NONE)
@@ -1443,7 +1443,7 @@ def tile_str(text):
 
 
 def band(text):
-    """The band's cells where a banner of this length would be centred."""
+    """The band's cells where a banner of this length would be centered."""
     return panel((22 - len(text)) // 2, BAND_Y, len(text))
 
 
@@ -2236,7 +2236,7 @@ check("2 rotate — UP is edge triggered and so is the sound",
 check("3 lock — a piece reaching the floor thunks",
       SFX["lock"] in fired(90, ["down"]), True)
 
-check("4 match — three of a colour chime",
+check("4 match — three of a color chime",
       SFX["match"] in play_from({(15, 0): RED, (15, 1): RED, (15, 2): RED}),
       True)
 check("5 fireball", SFX["fireball"] in play_from(

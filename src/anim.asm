@@ -8,9 +8,9 @@
 ;   A CLEAR STEP ANIMATES IN TWO WINDOWS, and every event SPEC 14 lists lands
 ;   inside one of them:
 ;
-;     PLAY_GLOW      matched cells wear glyph +6 of their own colour, the
+;     PLAY_GLOW      matched cells wear glyph +6 of their own color, the
 ;                    bolt's beams lie over its row and column, and the
-;                    fireball's colour is white board-wide. GlowFrames, or the
+;                    fireball's color is white board-wide. GlowFrames, or the
 ;                    longer FlashFrames when a fireball fired
 ;     PLAY_SHATTER   the removal ring opens outward over every marked cell,
 ;                    two frames a tile, with a marked prism's blip-out closing
@@ -28,10 +28,10 @@
 ;   prism's idle rotation and the game-over petrify, both of which change what
 ;   a cell IS and not merely what it shows.
 ;
-;   THE COLOUR IS TESTED BEFORE THE GLYPH, everywhere, for the reason P5 found
-;   the hard way: a prism is glyph 0 of colour 6 and, now that it rotates, its
+;   THE COLOR IS TESTED BEFORE THE GLYPH, everywhere, for the reason P5 found
+;   the hard way: a prism is glyph 0 of color 6 and, now that it rotates, its
 ;   board byte is WILD_BASE + 0..3, whose low three bits read as a bolt or a
-;   bomb. Colour 6 is the only test that stays true.
+;   bomb. Color 6 is the only test that stays true.
 ; =============================================================================
 
 ANIM_GLOW           = 0         ; The four passes AnimMarked can make over the
@@ -118,7 +118,7 @@ AnimCellBolt:
   lda Board,x
   and #COLOR_MASK
   cmp #WILD_BASE
-  beq @Done                     ; Colour before glyph: a rotating prism's low
+  beq @Done                     ; Color before glyph: a rotating prism's low
                                 ;   three bits say "bolt" and it is not one
   lda Board,x
   and #GLYPH_MASK
@@ -129,7 +129,7 @@ AnimCellBolt:
   rts
 
 ; -----------------------------------------------------------------------------
-;   AnimCellGlow — glyph +6 of the cell's own colour (SPEC 14)
+;   AnimCellGlow — glyph +6 of the cell's own color (SPEC 14)
 ;   In:  X = board index      Out: nothing.  Modifies: A, X, Y, AnimSteps
 ;
 ;   A MARKED PRISM SITS THE GLOW OUT. Group 14's slot +6 is an arrow, not a
@@ -143,7 +143,7 @@ AnimCellGlow:
   and #COLOR_MASK
   cmp #WILD_BASE
   beq @Prism
-  ora #GLYPH_GLOW               ; The colour key's low three bits are clear, so
+  ora #GLYPH_GLOW               ; The color key's low three bits are clear, so
   jmp RenderCellAs              ;   an ORA is the whole conversion (SPEC 4.2)
 @Prism:
   lda #BLIP_STEPS
@@ -181,7 +181,7 @@ AnimCellShatter:
 ;   SPEC 14, Appendix A.3.
 ;
 ;   The beams cover EVERY cell of the row and the column, empty ones included.
-;   A beam has to butt against its neighbours to read as a beam, and the cells
+;   A beam has to butt against its neighbors to read as a beam, and the cells
 ;   the bolt found empty were never marked — so those are also the cells the
 ;   ANIM_UNBEAM pass exists to put back, since nothing else would ever draw
 ;   them again.
@@ -279,8 +279,8 @@ AnimBeamCell:
 ;   The fireball's flash is already lit: EffectResolve calls HalColorFlash as
 ;   it detonates, so TintColor arriving here as anything but TINT_NONE is how
 ;   this knows a fireball fired and the window has to be the longer one
-;   (SPEC 14). Two fireballs of different colours in one step leave the LAST
-;   one's colour flashing — one byte can only name one group, and the other's
+;   (SPEC 14). Two fireballs of different colors in one step leave the LAST
+;   one's color flashing — one byte can only name one group, and the other's
 ;   cells still glow and still shatter.
 ; -----------------------------------------------------------------------------
 AnimGlowBegin:
@@ -299,8 +299,8 @@ AnimGlowBegin:
   lda FlashFrames,x
   pha
   jsr RenderNext                ; The preview is redrawn so that a piece of the
-  pla                           ;   flashing colour goes white there too. On
-                                ;   the AC6502 the whole group recolours and
+  pla                           ;   flashing color goes white there too. On
+                                ;   the AC6502 the whole group recolors and
                                 ;   this changes nothing; on the Commodores the
                                 ;   tint is per cell and this is the only way
                                 ;   those three cells hear about it (SPEC 4.6)
@@ -356,10 +356,10 @@ AnimShatterBegin:
 ;   The only tile in the game that moves when nothing is happening, and the
 ;   only place other than the petrify that WRITES a tile to the board without
 ;   the board having changed: a prism's cell really does hold WILD_BASE + 0..3
-;   from here on. Everything that reads a cell masks the colour first, so the
+;   from here on. Everything that reads a cell masks the color first, so the
 ;   glyph bits carrying a frame number rather than a zero is invisible to the
 ;   scan, to gravity and to the effects — but it is exactly why P5 made
-;   EffectEnqueue test the colour before the glyph, and why the petrify below
+;   EffectEnqueue test the color before the glyph, and why the petrify below
 ;   does too.
 ;
 ;   IT DOES NOT RUN DURING THE GLOW OR THE SHATTER. A marked prism has to hold
@@ -368,7 +368,7 @@ AnimShatterBegin:
 ;   against MARKS.
 ;
 ;   The walk is the 96 cells of the well every eighth frame whether a prism is
-;   on the board or not — about 150 cycles a frame amortised, against a board
+;   on the board or not — about 150 cycles a frame amortized, against a board
 ;   scan's eleven thousand. Remembering where the prisms are would cost more
 ;   than it saves, and would have to be kept right through gravity.
 ; -----------------------------------------------------------------------------
@@ -465,7 +465,7 @@ AnimBannerLevel:
 ;
 ;   The banner is a fixed-length string with a placeholder digit, overwritten
 ;   afterwards at CHAIN_DIGIT_X — which is a constant only because the string
-;   is MSG_CHAIN_LEN cells long and TextBanner centres on PANEL_W
+;   is MSG_CHAIN_LEN cells long and TextBanner centers on PANEL_W
 ;   (constants.inc). A chain past 9 says 9 rather than drawing whatever tile
 ;   FONT_DIGIT_0 + 10 turns out to be.
 ; -----------------------------------------------------------------------------
@@ -560,7 +560,7 @@ AnimTitleBlink:
 ;   AnimTitleField — one cell of the magic field, every frame (SPEC 13.1)
 ;   Out: nothing.  Modifies: A, X, Y, Tmp0, Tmp1
 ;
-;   Tiles 128-255 are one diagonal hatch in sixteen colours (SPEC Appendix A),
+;   Tiles 128-255 are one diagonal hatch in sixteen colors (SPEC Appendix A),
 ;   so writing a random one of them into a random one of the block's 28 cells
 ;   makes the whole block crawl. Two random bytes and one RenderMark: the
 ;   cheapest animation in the game, and the reason the title screen needs no
@@ -617,7 +617,7 @@ AnimPetrifyBegin:
 ;   looking hardest at the board. Empty cells stay empty — the pile petrifies,
 ;   not the well.
 ;
-;   A prism has no stone twin, so it sets as the plain one. Testing the colour
+;   A prism has no stone twin, so it sets as the plain one. Testing the color
 ;   first is what keeps it off `PETRIFY_BASE + 3`, a stone bomb, which is what
 ;   a rotating prism's glyph bits would otherwise buy (AnimPrismTick above).
 ; -----------------------------------------------------------------------------

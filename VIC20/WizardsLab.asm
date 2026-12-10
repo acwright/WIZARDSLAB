@@ -7,7 +7,7 @@
 ;
 ;   This machine sets the shape of the whole game. Its 22 x 23 screen is
 ;   exactly the panel every platform draws, and its eight hi-res foreground
-;   colours are what cap the potion palette at six plus white. Designing
+;   colors are what cap the potion palette at six plus white. Designing
 ;   against it first is what lets one layout serve all three.
 ;
 ;   The VIC chip cannot see cartridge ROM, so the character set is copied out
@@ -81,19 +81,19 @@ ColdStart:
 ;   HalInitVideo — 22 x 23 cells, custom charset in RAM, everything black
 ; -----------------------------------------------------------------------------
 HalInitVideo:
-  ; Screen centring. The KERNAL normally sets these, but an autostart cart
+  ; Screen centering. The KERNAL normally sets these, but an autostart cart
   ; takes over before it gets that far, so they are still at their power-on
   ; values and the picture sits in the wrong place. The right pair depends on
   ; the region, which is why HalDetectRegion runs before this.
   ldx #$05                      ; NTSC
   ldy #$19
   lda Region
-  beq @Centre
+  beq @Center
   ldx #$0C                      ; PAL
   ldy #$26
-@Centre:
-  stx VIC_CR0                   ; Horizontal centring (bit 7 = interlace, off)
-  sty VIC_CR1                   ; Vertical centring
+@Center:
+  stx VIC_CR0                   ; Horizontal centering (bit 7 = interlace, off)
+  sty VIC_CR1                   ; Vertical centering
 
   lda #$96                      ; 22 columns, video matrix bit 9 set -> $1E00
   sta VIC_CR2
@@ -108,7 +108,7 @@ HalInitVideo:
   ; falls through
 
 ; -----------------------------------------------------------------------------
-;   HalClearScreen — blank tiles, white colour RAM
+;   HalClearScreen — blank tiles, white color RAM
 ; -----------------------------------------------------------------------------
 HalClearScreen:
   ldx #0                        ; 506 cells = one full page plus 250
@@ -179,8 +179,8 @@ HalPlotCell:
   tay                           ; Y = column
   pla                           ; A = tile
   sta (ScreenPtr),y
-  tax                           ; The tile is its own colour lookup index...
-  and #COLOR_MASK               ; ...unless its colour is the one a fireball is
+  tax                           ; The tile is its own color lookup index...
+  and #COLOR_MASK               ; ...unless its color is the one a fireball is
   cmp TintColor                 ;   flashing white (SPEC 4.6). TintColor is
   beq @White                    ;   TINT_NONE when nothing is, and no masked
   lda TileColorVIC,x                ;   tile can equal that, so the test needs no
@@ -201,13 +201,13 @@ RowPtrs:
   lda RowHi,y
   sta ScreenPtr+1
   clc
-  adc #(>COLRAM - >SCREEN)      ; Colour RAM mirrors the matrix, page-offset
+  adc #(>COLRAM - >SCREEN)      ; Color RAM mirrors the matrix, page-offset
   sta ColorPtr+1
   rts
 
 ; -----------------------------------------------------------------------------
-;   HalBlitScreen — draw a full 506-byte screen plus its colour image
-;   In: SrcPtr -> name table, Ptr1 -> colour table
+;   HalBlitScreen — draw a full 506-byte screen plus its color image
+;   In: SrcPtr -> name table, Ptr1 -> color table
 ; -----------------------------------------------------------------------------
 HalBlitScreen:
   ldy #0                        ; 506 cells = one full page plus 250
@@ -439,13 +439,13 @@ HalDetectRegion:
 
 ; -----------------------------------------------------------------------------
 ;   HalColorFlash — the fireball's detonation (SPEC 4.6, 14)
-;   In:  A = colour key ($40..$68), or TINT_NONE.  Modifies: A, TintColor
+;   In:  A = color key ($40..$68), or TINT_NONE.  Modifies: A, TintColor
 ;
-;   Colour here is per CELL, so there is no single byte to poke: the flash is
+;   Color here is per CELL, so there is no single byte to poke: the flash is
 ;   HalPlotCell substituting white for any tile of TintColor as it draws it,
 ;   and the animation re-marking every cell that has to change. Storing the
-;   colour is therefore the whole routine, and the transition HalColorFlash
-;   promises to handle costs nothing — the previous colour stops being
+;   color is therefore the whole routine, and the transition HalColorFlash
+;   promises to handle costs nothing — the previous color stops being
 ;   substituted the moment this byte changes, and its cells are re-marked by
 ;   the same pass that marks the new one (anim.asm, hal.inc).
 ;
@@ -474,7 +474,7 @@ HalColorFlash:
 ;   remembering which one was left running.
 ; -----------------------------------------------------------------------------
 VIC_VOL_FULL = $0F              ; The two levels (src/constants.inc). $900E's
-VIC_VOL_QUIET = $06             ;   high nibble is the auxiliary colour and
+VIC_VOL_QUIET = $06             ;   high nibble is the auxiliary color and
                                 ;   both of these leave it clear
 
 HalSfx:
@@ -495,9 +495,9 @@ HalSfx:
   ldy #VIC_VOL_QUIET
 @Level:
   sty VIC_CRE                   ; Volume, low nibble. The high nibble is the
-                                ;   auxiliary colour, which only multicolor
+                                ;   auxiliary color, which only multicolor
                                 ;   characters read and this game has none —
-                                ;   colour RAM bit 3 stays clear on every cell
+                                ;   color RAM bit 3 stays clear on every cell
                                 ;   (data/tilecolor-vic20.inc)
   cmp #TIMBRE_OFF
   beq @Done

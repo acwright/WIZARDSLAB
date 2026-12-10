@@ -5,12 +5,12 @@
 ;   ($A000-$BFFF) map contiguously and the whole thing is one image.
 ;
 ;   The C64 is the roomiest of the three targets and gets no gameplay
-;   advantage for it. The 22 x 23 panel is centred at (9, 1) and the nine
+;   advantage for it. The 22 x 23 panel is centered at (9, 1) and the nine
 ;   columns either side are static artwork, drawn once on entering a state and
 ;   never touched again — so they cost tiles, not cycles.
 ;
-;   Its first eight colours are numerically identical to the VIC-20's eight
-;   hi-res colours, so the playfield colour bytes are the same numbers on both
+;   Its first eight colors are numerically identical to the VIC-20's eight
+;   hi-res colors, so the playfield color bytes are the same numbers on both
 ;   machines. The upper eight are for margin artwork only.
 ;
 ;   No sprites. Everything is tiles, on every platform, by design.
@@ -24,7 +24,7 @@
 SCR_COLS         = 40
 SCR_ROWS         = 25
 SCR_CELLS        = 1000          ; 40 x 25
-PANEL_X             = 9             ; (40 - 22) / 2 — exact centring
+PANEL_X             = 9             ; (40 - 22) / 2 — exact centering
 PANEL_Y             = 0             ; Panel is 24 rows; screen row 24 is the
                                     ;   one spare course of margin
 HAS_COLOR_RAM       = 1
@@ -109,7 +109,7 @@ HalInitVideo:
   ; falls through
 
 ; -----------------------------------------------------------------------------
-;   HalClearScreen — blank tiles, white colour RAM
+;   HalClearScreen — blank tiles, white color RAM
 ; -----------------------------------------------------------------------------
 HalClearScreen:
   ldx #0
@@ -181,8 +181,8 @@ HalPlotCell:
   tay                           ; Y = column
   pla                           ; A = tile
   sta (ScreenPtr),y
-  tax                           ; The tile is its own colour lookup index...
-  and #COLOR_MASK               ; ...unless its colour is the one a fireball is
+  tax                           ; The tile is its own color lookup index...
+  and #COLOR_MASK               ; ...unless its color is the one a fireball is
   cmp TintColor                 ;   flashing white (SPEC 4.6). TintColor is
   beq @White                    ;   TINT_NONE when nothing is, and no masked
   lda TileColorC64,x                ;   tile can equal that, so the test needs no
@@ -203,13 +203,13 @@ RowPtrs:
   lda RowHi,y
   sta ScreenPtr+1
   clc
-  adc #(>COLRAM - >SCREEN)      ; Colour RAM mirrors the matrix, page-offset
+  adc #(>COLRAM - >SCREEN)      ; Color RAM mirrors the matrix, page-offset
   sta ColorPtr+1
   rts
 
 ; -----------------------------------------------------------------------------
-;   HalBlitScreen — draw a full 1000-byte screen plus its colour image
-;   In: SrcPtr -> name table, Ptr1 -> colour table
+;   HalBlitScreen — draw a full 1000-byte screen plus its color image
+;   In: SrcPtr -> name table, Ptr1 -> color table
 ; -----------------------------------------------------------------------------
 HalBlitScreen:
   ldy #0
@@ -453,13 +453,13 @@ HalDetectRegion:
 
 ; -----------------------------------------------------------------------------
 ;   HalColorFlash — the fireball's detonation (SPEC 4.6, 14)
-;   In:  A = colour key ($40..$68), or TINT_NONE.  Modifies: A, TintColor
+;   In:  A = color key ($40..$68), or TINT_NONE.  Modifies: A, TintColor
 ;
-;   Colour here is per CELL, so there is no single byte to poke: the flash is
+;   Color here is per CELL, so there is no single byte to poke: the flash is
 ;   HalPlotCell substituting white for any tile of TintColor as it draws it,
 ;   and the animation re-marking every cell that has to change. Storing the
-;   colour is therefore the whole routine, and the transition HalColorFlash
-;   promises to handle costs nothing — the previous colour stops being
+;   color is therefore the whole routine, and the transition HalColorFlash
+;   promises to handle costs nothing — the previous color stops being
 ;   substituted the moment this byte changes, and its cells are re-marked by
 ;   the same pass that marks the new one (anim.asm, hal.inc).
 ;

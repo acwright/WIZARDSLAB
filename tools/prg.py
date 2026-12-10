@@ -28,7 +28,7 @@ THE VIC-20'S COMPLICATION
 
 Wizards Lab is 16 KB in two 8 KB blocks at different addresses -- BLK5 at
 $A000 (code) and BLK3 at $6000 (artwork) -- with $8000-$9FFF in between being
-I/O, colour RAM and character ROM. A .prg is one contiguous run of bytes from
+I/O, color RAM and character ROM. A .prg is one contiguous run of bytes from
 one load address, so the two blocks cannot simply be laid down where they
 belong: a file that spanned them would write 8 KB of payload across the VIC
 chip's registers on its way past.
@@ -78,7 +78,7 @@ ZP_DST = 0xFD
 def basic_stub(sys_addr, end_addr):
     """`10 SYS <sys_addr>`, padded out to end_addr.
 
-    A BASIC line is a link to the next line, a line number, the tokenised
+    A BASIC line is a link to the next line, a line number, the tokenized
     text, and a zero; the program ends with a zero link. SYS is one token
     ($9E) and its argument is plain digits, which is why the ML address has to
     be decimal-friendly rather than a nice hex number.

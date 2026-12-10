@@ -19,7 +19,7 @@ Ptr2:           .res 2      ; General pointer
 SrcPtr:         .res 2      ; Block copy source
 DstPtr:         .res 2      ; Block copy destination
 ScreenPtr:      .res 2      ; Current screen row base
-ColorPtr:       .res 2      ; Current colour RAM row base (Commodore only)
+ColorPtr:       .res 2      ; Current color RAM row base (Commodore only)
 
 RngLo:          .res 1      ; 16-bit LFSR state — never both zero
 RngHi:          .res 1
@@ -36,7 +36,7 @@ Tmp3:           .res 1
 ScanIdx:        .res 1      ; Where the cursor was when a run ended: ScanLine
                             ;   keeps it in X and spills it only here
 ScanStep:       .res 1      ; What to add to reach the next cell of this line
-ScanColor:      .res 1      ; Colour key of the run in progress ($FF = unset)
+ScanColor:      .res 1      ; Color key of the run in progress ($FF = unset)
 ScanLen:        .res 1      ; Cells in it so far, wildcards included
 ScanEnd:        .res 1      ; Walk-back cursor while a finished run is marked
 ScanTop:        .res 1      ; Row base of the top of the pile. Every pass
@@ -64,7 +64,7 @@ EffectEnd:      .res 1      ; Where it stops. The bolt's row end, or the bomb's
                             ;   last row
 EffectRow:      .res 1      ; First cell of the bomb's current row
 EffectArg:      .res 1      ; What the walk is looking for: the fireball's
-                            ;   colour key, or the bomb's last column
+                            ;   color key, or the bomb's last column
 
 ; --- Animation walks (SPEC 14) -----------------------------------------------
 ;   The glow, the beams and the shatter all walk MARKS and mark what they find,

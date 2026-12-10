@@ -42,13 +42,13 @@ CascadeBegin:
 ;
 ;   NOTHING HAS LEFT THE BOARD WHEN THIS RETURNS. Step 5 — the glow and the
 ;   shatter (anim.asm) — happens between here and CascadeFinish below, over
-;   several frames, and it can only draw a cell's own colour and its own
+;   several frames, and it can only draw a cell's own color and its own
 ;   reagent because the cell is still sitting there saying what it is. That
 ;   split is what the whole of P6 rests on, and it is the same property that
 ;   let P5 make an effect queue entry one byte.
 ;
 ;   Step 2's per-run half is in MatchEmit, which is the one moment a run's
-;   length and colour are both in hand; what is left of it here is the bonus
+;   length and color are both in hand; what is left of it here is the bonus
 ;   for having found several at once, which nothing knows until all four
 ;   passes have finished.
 ; -----------------------------------------------------------------------------
@@ -291,11 +291,11 @@ EffectEnqueueMarked:
 ;               step 3 is explicit that stars are counted, not queued
 ;     the rest  go on the queue, and pay their trigger bonus when they pop
 ;
-;   THE COLOUR IS TESTED BEFORE THE GLYPH, and that order is not cosmetic. A
-;   prism is glyph 0 of colour 6, indistinguishable from a plain potion by its
+;   THE COLOR IS TESTED BEFORE THE GLYPH, and that order is not cosmetic. A
+;   prism is glyph 0 of color 6, indistinguishable from a plain potion by its
 ;   glyph alone — and from P6 onward the board may hold any of the prism's four
 ;   idle rotation frames, whose low three bits read as a bolt or a bomb and
-;   would detonate one. Colour 6 is the only test that stays true.
+;   would detonate one. Color 6 is the only test that stays true.
 ; -----------------------------------------------------------------------------
 EffectEnqueue:
   lda Board,x
@@ -408,11 +408,11 @@ EffectResolve:
   lda #SFX_FIREBALL
   jsr SfxPlay
   lda Board,x
-  and #COLOR_MASK               ; Its own colour, which can never be wild
+  and #COLOR_MASK               ; Its own color, which can never be wild
   pha
-  jsr HalColorFlash             ; SPEC 4.6, 14 — every tile of that colour goes
+  jsr HalColorFlash             ; SPEC 4.6, 14 — every tile of that color goes
   pla                           ;   white for the glow window, which is one VDP
-                                ;   colour byte here and one compare a cell on
+                                ;   color byte here and one compare a cell on
                                 ;   the Commodores. AnimGlowBegin reads
                                 ;   TintColor to find out that it happened
   jsr EffectFireball
@@ -439,23 +439,23 @@ EffectResolve:
 ; -----------------------------------------------------------------------------
 
 ; -----------------------------------------------------------------------------
-;   EffectFireball — every remaining tile of one colour, board wide
-;   In:  A = the colour key ($40 to $68)
+;   EffectFireball — every remaining tile of one color, board wide
+;   In:  A = the color key ($40 to $68)
 ;   Out: nothing.  Modifies: A, X, Y, EffectIdx, EffectArg, Marks, Cascade*
 ;   SPEC 7.3 — the signature reagent, and the reason a chain goes three deep.
 ;
 ;   PRISMS ARE IMMUNE AND IT COSTS NOTHING TO MAKE THEM SO (SPEC 7.4). A prism
-;   is colour 6 and a fireball's colour never is, so the compare below is the
+;   is color 6 and a fireball's color never is, so the compare below is the
 ;   immunity — there is no special case to forget. An empty cell and a wall
 ;   fail it for the same reason, which is why this walks all eight columns of
 ;   every row rather than stepping over the sentinels.
 ;
 ;   The fireball's own cell is already marked, so it is not a target of itself,
-;   and a second fireball of the same colour in the same step finds nothing
+;   and a second fireball of the same color in the same step finds nothing
 ;   left to take — and still pays its trigger bonus (SPEC 7.3).
 ; -----------------------------------------------------------------------------
 EffectFireball:
-  sta EffectArg                 ; The colour it is hunting
+  sta EffectArg                 ; The color it is hunting
   lda #0
   sta EffectIdx
 @Cell:
@@ -515,7 +515,7 @@ EffectBolt:
   rts
 
 ; -----------------------------------------------------------------------------
-;   EffectBomb — the 3 x 3 block centred on the bomb, clipped at the edges
+;   EffectBomb — the 3 x 3 block centered on the bomb, clipped at the edges
 ;   In:  X = board index
 ;   Out: nothing.  Modifies: A, X, Y, Effect*, Tmp0, Tmp1, Marks, Cascade*
 ;   SPEC 7.3 — up to 9 cells, and the reagent most likely to catch another.
@@ -623,7 +623,7 @@ EffectPrism:
 ;   The effect queue — a ring of board indices, one byte an entry.
 ;
 ;   The board still holds every pending reagent when its entry pops, because
-;   nothing is zeroed until step 6, so the glyph and the colour SPEC 8 packs
+;   nothing is zeroed until step 6, so the glyph and the color SPEC 8 packs
 ;   into the entry are one `lda Board,x` away and storing them again would be
 ;   storing a copy of the board (constants.inc).
 ;

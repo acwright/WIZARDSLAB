@@ -3,14 +3,14 @@
 
     make labels
 
-Six flasks, one in each of the game's colours, fly across the label, and what
+Six flasks, one in each of the game's colors, fly across the label, and what
 each one is holding streams out behind it as a stripe. The reagents fly with
 them. Everything is drawn here as flat vector shapes, so a label is the same at
 any size, and the words are outlines, so no font is needed to open or print one.
 
 The sizes are labels/labels.json's. What the labels borrow is in labels/art/:
 the A.C. Wright Design circle from the boards, the AC6502's cartridge symbols
-(6502-VCS generates them) and two fonts, each with its licence.
+(6502-VCS generates them) and two fonts, each with its license.
 
 Outputs, all under labels/:
 
@@ -39,11 +39,11 @@ SPEC = json.load(open(os.path.join(OUT, "labels.json")))
 
 INK, NIGHT, DUSK, MOON, GLOW = "#12082b", "#25124f", "#321a66", "#5a2a8c", "#7a3aa8"
 CREAM, PINK, GLASS = "#fff4d2", "#ee3f86", "#d9f1fb"
-# Each potion colour and its shade, in the order the game numbers them.
-COLOUR = {"red": ("#f0473e", "#b3243a"), "yellow": ("#ffcb3d", "#e08a1e"),
+# Each potion color and its shade, in the order the game numbers them.
+COLOR = {"red": ("#f0473e", "#b3243a"), "yellow": ("#ffcb3d", "#e08a1e"),
           "green": ("#55c45a", "#24874f"), "cyan": ("#45d3d6", "#1c8fa8"),
           "blue": ("#4480f2", "#2349b8"), "purple": ("#b463ea", "#7431b5")}
-ORDER = list(COLOUR)
+ORDER = list(COLOR)
 
 
 def n(v):
@@ -106,9 +106,9 @@ def at(x, y, r, body, turn=0):
     return f'<g transform="translate({n(x)} {n(y)}) rotate({n(turn)}) scale({n(r)})">{body}</g>'
 
 
-def flask(colour):
+def flask(color):
     """A round glass flask flying to the right, its neck behind it, half full and pouring."""
-    c, d = COLOUR[colour]
+    c, d = COLOR[color]
     glass = "M-1.8 -0.64h0.42v0.26H-0.92A1 1 0 1 1 -0.92 0.38H-1.38v0.26H-1.8z"
     return (f'<path d="{glass}" fill="{GLASS}" stroke="{INK}" stroke-width="0.27" stroke-linejoin="round"/>'
             f'<path d="M-1.36 -0.1H-0.95Q-0.4 0.06 0.06 -0.18T0.97 -0.1A0.97 0.97 0 0 1 -0.9 0.37H-1.36z" fill="{c}"/>'
@@ -160,7 +160,7 @@ PIECE = {"fireball": fireball, "bolt": bolt, "bomb": bomb, "star": star, "prism"
 def ribbon(y, wide, turn, bend, r, flasks):
     """y: the band's middle where it comes in from the left. wide: one stripe. turn: where
     the first and last stripes leave the band. bend: how far each curve leans on its two
-    ends. r: the flasks' radius. flasks: each one's centre and heading, in COLOUR's order."""
+    ends. r: the flasks' radius. flasks: each one's center and heading, in COLOR's order."""
     edge, fill, heads = [], [], []
     for i, (name, (fx, fy, a)) in enumerate(zip(ORDER, flasks)):
         a = math.radians(a)
@@ -184,7 +184,7 @@ def ribbon(y, wide, turn, bend, r, flasks):
             right.append((x + (by - ay) / m * half, yy - (bx - ax) / m * half))
         d = "M" + "L".join(f"{n(v)} {n(q)}" for v, q in left + right[::-1]) + "z"
         edge.append(f'<path d="{d}"/>')
-        fill.append(f'<path d="{d}" fill="{COLOUR[name][0]}"/>')
+        fill.append(f'<path d="{d}" fill="{COLOR[name][0]}"/>')
         heads.append(at(fx, fy, r, flask(name), math.degrees(a)))
     return (f'<g stroke="{INK}" stroke-width="{n(r * 0.36)}" stroke-linejoin="round">{"".join(edge)}</g>' + "".join(fill) + "".join(heads))
 
@@ -213,7 +213,7 @@ def picture(name):
 
 
 def logo(x, y, d):
-    """The boards' white circle, d across, centred on x,y."""
+    """The boards' white circle, d across, centered on x,y."""
     return f'<g transform="translate({n(x)} {n(y)}) scale({n(d / 10)})"><circle r="5.4" fill="{INK}"/>{picture("acwd-logo")}</g>'
 
 

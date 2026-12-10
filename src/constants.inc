@@ -13,7 +13,7 @@ BOARD_H             = 16        ; Playfield rows
 BOARD_STRIDE        = 8         ; Bytes per row — two wasted, on purpose
 BOARD_ROWS_ALLOC    = 20        ; 16 playfield + 2 floor sentinels + 2 reserved
 BOARD_BYTES         = BOARD_ROWS_ALLOC * BOARD_STRIDE    ; 160
-SPAWN_COL           = 2         ; 0-indexed, left of centre
+SPAWN_COL           = 2         ; 0-indexed, left of center
 MATCH_MIN           = 3         ; Run length that clears
 
 ; --- Tile encoding (SPEC 4) --------------------------------------------------
@@ -22,9 +22,9 @@ MATCH_MIN           = 3         ; Run length that clears
 TILE_EMPTY          = $00
 TILE_WALL           = $FF
 COLOR_BASE          = $40
-COLOR_MASK          = $F8       ; AND this and you have the colour key
+COLOR_MASK          = $F8       ; AND this and you have the color key
 GLYPH_MASK          = $07
-WILD_BASE           = $70       ; Colour 6 — the prism
+WILD_BASE           = $70       ; Color 6 — the prism
 NUM_COLORS          = 6
 
 COLOR_RED           = 0
@@ -40,7 +40,7 @@ GLYPH_FIREBALL      = 1
 GLYPH_BOLT          = 2
 GLYPH_BOMB          = 3
 GLYPH_STAR          = 4
-GLYPH_GLOW          = 6         ; Match-flash frame. Potion colours only —
+GLYPH_GLOW          = 6         ; Match-flash frame. Potion colors only —
                                 ;   WILD_BASE + GLYPH_GLOW is an arrow, not a
                                 ;   glow, so the prism never takes this path.
                                 ;   See PRISM_BLIP below and SPEC 4.4.
@@ -57,7 +57,7 @@ TILE_WASH           = 7         ; PAUSE / dim wash, white
 FONT_BASE           = 16        ; '0'..'9' then 'A'..'Z' then . x ! ~
 FONT_DIGIT_0        = 16
 FONT_LETTER_A       = 26
-FONT_DOT            = 52        ; A CENTRED dot, not a baseline period — it is
+FONT_DOT            = 52        ; A CENTERED dot, not a baseline period — it is
                                 ;   also frame 0 of the removal ring below
 FONT_TIMES          = 53
 FONT_BANG           = 54
@@ -101,10 +101,10 @@ PETRIFY_BASE        = 120       ; +0 potion, +1 fireball, +2 bolt,
 TILE_RESERVED       = 125       ; Held for a sixth glyph, if one is ever added
 TILE_SHELF          = 126       ; The shelf the panel stands on
 TILE_BRICK          = 127       ; Brick — the margin fill
-FRAME_DIM           = 8         ; Group 1 is group 0 byte for byte, one colour
+FRAME_DIM           = 8         ; Group 1 is group 0 byte for byte, one color
                                 ;   quieter, so frame_tile + FRAME_DIM is any
                                 ;   frame piece's dim twin (SPEC A.3)
-ART_BASE            = 128       ; Groups 16-31 — one hatch in sixteen colours,
+ART_BASE            = 128       ; Groups 16-31 — one hatch in sixteen colors,
                                 ;   the title screen's magic field (SPEC 13.1)
 ART_TILES           = 128
 
@@ -135,14 +135,14 @@ NEXT_Y              = 16        ; Cells A, B, C at NEXT_Y, +1, +2
 MSG_X               = 2         ; The band's OWNED cells. Panel columns 0-1 and
 MSG_W               = 18        ;   20-21 of row 22 are shelf in the static
 MSG_Y               = 22        ;   image and code never touches them; the
-                                ;   banner still centres on the full PANEL_W,
+                                ;   banner still centers on the full PANEL_W,
                                 ;   which lands in the same place for an
                                 ;   even-length string (SPEC 12.2).
 
 MSG_CHAIN_LEN       = 14        ; `~~ CHAIN x0 ~~` (strings.inc)
 MSG_CHAIN_DIGIT     = 10        ; Where the digit sits inside it
 CHAIN_DIGIT_X       = (PANEL_W - MSG_CHAIN_LEN) / 2 + MSG_CHAIN_DIGIT
-                                ; TextBanner centres on PANEL_W, so the one
+                                ; TextBanner centers on PANEL_W, so the one
                                 ;   cell the chain banner overwrites afterwards
                                 ;   is worked out here rather than counted off
                                 ;   the screen
@@ -192,7 +192,7 @@ PETRIFY_FRAMES      = 2         ; Frames per row of the game-over petrify
                                 ;   and not the same thing, so it is its own
                                 ;   constant
 TINT_NONE           = $01       ; TintColor when nothing is flashing white.
-                                ;   Every real colour key has its low three
+                                ;   Every real color key has its low three
                                 ;   bits clear, so $01 is a value no masked
                                 ;   tile can equal — which is what lets the
                                 ;   Commodores' HalPlotCell test the tint with
@@ -400,7 +400,7 @@ EFFECTQ_BYTES       = EFFECTQ_ENTRIES   ;   detonation, and nothing else.
                                 ;   the board already holds: cells are not
                                 ;   zeroed until step 6 and the queue is drained
                                 ;   in step 4, so the tile is still there when
-                                ;   the effect pops and its glyph and colour are
+                                ;   the effect pops and its glyph and color are
                                 ;   one `lda Board,x` away. Half the RAM for
                                 ;   nothing (SPEC 17.1).
                                 ;   A ring keeps one slot free, so 47 pending

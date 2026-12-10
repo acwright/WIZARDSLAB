@@ -53,7 +53,7 @@ TextDraw:
 ;   The count is in DIGITS, not bytes, because the score is seven digits in
 ;   four bytes: the top nibble of the most significant byte is held at zero
 ;   (SPEC 9) and must not be drawn, or the field would be eight cells wide and
-;   no longer centred. An odd count starts at the LOW nibble of the top byte.
+;   no longer centered. An odd count starts at the LOW nibble of the top byte.
 ;
 ;   **Every digit is drawn, every time.** A leading zero is a zero glyph, not
 ;   a blank: 1250 draws as 0001250. There is no suppression pass and no
@@ -113,13 +113,13 @@ TextDigit:
   rts
 
 ; -----------------------------------------------------------------------------
-;   TextBanner — centre a string in the one-row message band
+;   TextBanner — center a string in the one-row message band
 ;   In:  Ptr1 -> string
 ;   Out: nothing.  Modifies: A, X, Y and the text cursor
 ;
 ;   SPEC 12.2 — the band is panel row MSG_Y, full width, one row only. The
 ;   string arrives already wrapped as `~~ TEXT ~~` — two FONT_TILDE, a blank,
-;   the text, a blank, two FONT_TILDE. Centring is (PANEL_W - length) / 2,
+;   the text, a blank, two FONT_TILDE. Centering is (PANEL_W - length) / 2,
 ;   which is why banner strings are drawn even-length.
 ;
 ;   THE BAND EITHER SIDE OF THE STRING IS BLANKED, and only that. Banners are

@@ -1,16 +1,16 @@
 ; =============================================================================
-;   tilecolor-vic20.inc — VIC-20 tile -> colour RAM table
+;   tilecolor-vic20.inc — VIC-20 tile -> color RAM table
 ; =============================================================================
 ;   Generated from SPEC.md section 4.3 and Appendix A. Spec-derived data, not
 ;   artwork: edit this file by hand, it is never overwritten by an editor
 ;   export. Tile groups 16-31 (tiles 128-255) are the margin artwork and their
-;   colours are the artist's to choose.
+;   colors are the artist's to choose.
 ; =============================================================================
 
 
 ;   256 bytes, indexed by tile number. Render is:
 ;       SCREEN,x = tile   /   COLRAM,x = TileColor,tile
-;   VIC-20 hi-res text mode: colours 0-7 only (bit 3 selects
+;   VIC-20 hi-res text mode: colors 0-7 only (bit 3 selects
 ;   multicolor and must stay clear).
 
 TileColorVIC:

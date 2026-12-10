@@ -45,7 +45,7 @@
 
 ; -----------------------------------------------------------------------------
 ;   Banners — SPEC 12.2, 13.3
-;   Even length, so (PANEL_W - length) / 2 centres exactly. The band is 18
+;   Even length, so (PANEL_W - length) / 2 centers exactly. The band is 18
 ;   cells of backdrop between two shelf tiles either side, so a banner has 18
 ;   to play with before it starts overwriting the artwork.
 ;
@@ -54,16 +54,16 @@
 ;   so entering play clears the band and pausing draws this straight back.
 ; -----------------------------------------------------------------------------
 MsgPaused:
-  TileStr "~~ PAUSED ~~"                 ; 12 cells, centres at panel column 5
+  TileStr "~~ PAUSED ~~"                 ; 12 cells, centers at panel column 5
 
 MsgLevelUp:
-  TileStr "~~ LEVEL UP ~~"               ; 14 cells, centres at panel column 4
+  TileStr "~~ LEVEL UP ~~"               ; 14 cells, centers at panel column 4
 
 ; `GAME OVER` is nine characters, so a symmetric ornament around it is always
-; an ODD length and would sit half a cell left of centre. The bang makes it
+; an ODD length and would sit half a cell left of center. The bang makes it
 ; even and is the reason it is there; SPEC 13.4 records the wording.
 MsgGameOver:
-  TileStr "~~ GAME OVER! ~~"             ; 16 cells, centres at panel column 3
+  TileStr "~~ GAME OVER! ~~"             ; 16 cells, centers at panel column 3
 
 ; The chain banner carries a number, and TextDraw copies bytes rather than
 ; formatting them, so the digit is a placeholder that CascadeSettle overwrites

@@ -24,7 +24,7 @@ The SCORE and LEVEL boxes are compared the same way, off the same screenshots,
 because SPEC 9 does every addition in decimal mode and three machines agreeing
 on seven digits is the only cross-platform check of that there is. It only says
 something when the game being played actually scores, which with no input
-depends on the seed dealing three of a colour into the spawn column — the same
+depends on the seed dealing three of a color into the spawn column — the same
 limitation the well has, and the run says so when it happens.
 
 WL_VDP picks the AC6502's video card: tms9918a (the default, with BIOS 1.6)
@@ -351,7 +351,7 @@ def main():
         print("note: nothing matched in this game, so the score comparison is"
               " three zeroes.\n      The pieces all land in the spawn column"
               " with no input, and whether that\n      column ever holds three"
-              " of a colour is down to the seed. Same limit as\n      the well:"
+              " of a color is down to the seed. Same limit as\n      the well:"
               " a CLEAR cannot be planted through VICE.")
 
     print()

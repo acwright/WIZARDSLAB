@@ -9,12 +9,12 @@ Current file: WizardsLab.asm
 000000r 1               ;   ($A000-$BFFF) map contiguously and the whole thing is one image.
 000000r 1               ;
 000000r 1               ;   The C64 is the roomiest of the three targets and gets no gameplay
-000000r 1               ;   advantage for it. The 22 x 23 panel is centred at (9, 1) and the nine
+000000r 1               ;   advantage for it. The 22 x 23 panel is centered at (9, 1) and the nine
 000000r 1               ;   columns either side are static artwork, drawn once on entering a state and
 000000r 1               ;   never touched again — so they cost tiles, not cycles.
 000000r 1               ;
-000000r 1               ;   Its first eight colours are numerically identical to the VIC-20's eight
-000000r 1               ;   hi-res colours, so the playfield colour bytes are the same numbers on both
+000000r 1               ;   Its first eight colors are numerically identical to the VIC-20's eight
+000000r 1               ;   hi-res colors, so the playfield color bytes are the same numbers on both
 000000r 1               ;   machines. The upper eight are for margin artwork only.
 000000r 1               ;
 000000r 1               ;   No sprites. Everything is tiles, on every platform, by design.
@@ -105,7 +105,7 @@ Current file: WizardsLab.asm
 000000r 1               SCR_COLS         = 40
 000000r 1               SCR_ROWS         = 25
 000000r 1               SCR_CELLS        = 1000          ; 40 x 25
-000000r 1               PANEL_X             = 9             ; (40 - 22) / 2 — exact centring
+000000r 1               PANEL_X             = 9             ; (40 - 22) / 2 — exact centering
 000000r 1               PANEL_Y             = 0             ; Panel is 24 rows; screen row 24 is the
 000000r 1                                                   ;   one spare course of margin
 000000r 1               HAS_COLOR_RAM       = 1
@@ -129,7 +129,7 @@ Current file: WizardsLab.asm
 000000r 2               BOARD_STRIDE        = 8         ; Bytes per row — two wasted, on purpose
 000000r 2               BOARD_ROWS_ALLOC    = 20        ; 16 playfield + 2 floor sentinels + 2 reserved
 000000r 2               BOARD_BYTES         = BOARD_ROWS_ALLOC * BOARD_STRIDE    ; 160
-000000r 2               SPAWN_COL           = 2         ; 0-indexed, left of centre
+000000r 2               SPAWN_COL           = 2         ; 0-indexed, left of center
 000000r 2               MATCH_MIN           = 3         ; Run length that clears
 000000r 2               
 000000r 2               ; --- Tile encoding (SPEC 4) --------------------------------------------------
@@ -138,9 +138,9 @@ Current file: WizardsLab.asm
 000000r 2               TILE_EMPTY          = $00
 000000r 2               TILE_WALL           = $FF
 000000r 2               COLOR_BASE          = $40
-000000r 2               COLOR_MASK          = $F8       ; AND this and you have the colour key
+000000r 2               COLOR_MASK          = $F8       ; AND this and you have the color key
 000000r 2               GLYPH_MASK          = $07
-000000r 2               WILD_BASE           = $70       ; Colour 6 — the prism
+000000r 2               WILD_BASE           = $70       ; Color 6 — the prism
 000000r 2               NUM_COLORS          = 6
 000000r 2               
 000000r 2               COLOR_RED           = 0
@@ -156,7 +156,7 @@ Current file: WizardsLab.asm
 000000r 2               GLYPH_BOLT          = 2
 000000r 2               GLYPH_BOMB          = 3
 000000r 2               GLYPH_STAR          = 4
-000000r 2               GLYPH_GLOW          = 6         ; Match-flash frame. Potion colours only —
+000000r 2               GLYPH_GLOW          = 6         ; Match-flash frame. Potion colors only —
 000000r 2                                               ;   WILD_BASE + GLYPH_GLOW is an arrow, not a
 000000r 2                                               ;   glow, so the prism never takes this path.
 000000r 2                                               ;   See PRISM_BLIP below and SPEC 4.4.
@@ -173,7 +173,7 @@ Current file: WizardsLab.asm
 000000r 2               FONT_BASE           = 16        ; '0'..'9' then 'A'..'Z' then . x ! ~
 000000r 2               FONT_DIGIT_0        = 16
 000000r 2               FONT_LETTER_A       = 26
-000000r 2               FONT_DOT            = 52        ; A CENTRED dot, not a baseline period — it is
+000000r 2               FONT_DOT            = 52        ; A CENTERED dot, not a baseline period — it is
 000000r 2                                               ;   also frame 0 of the removal ring below
 000000r 2               FONT_TIMES          = 53
 000000r 2               FONT_BANG           = 54
@@ -217,10 +217,10 @@ Current file: WizardsLab.asm
 000000r 2               TILE_RESERVED       = 125       ; Held for a sixth glyph, if one is ever added
 000000r 2               TILE_SHELF          = 126       ; The shelf the panel stands on
 000000r 2               TILE_BRICK          = 127       ; Brick — the margin fill
-000000r 2               FRAME_DIM           = 8         ; Group 1 is group 0 byte for byte, one colour
+000000r 2               FRAME_DIM           = 8         ; Group 1 is group 0 byte for byte, one color
 000000r 2                                               ;   quieter, so frame_tile + FRAME_DIM is any
 000000r 2                                               ;   frame piece's dim twin (SPEC A.3)
-000000r 2               ART_BASE            = 128       ; Groups 16-31 — one hatch in sixteen colours,
+000000r 2               ART_BASE            = 128       ; Groups 16-31 — one hatch in sixteen colors,
 000000r 2                                               ;   the title screen's magic field (SPEC 13.1)
 000000r 2               ART_TILES           = 128
 000000r 2               
@@ -251,14 +251,14 @@ Current file: WizardsLab.asm
 000000r 2               MSG_X               = 2         ; The band's OWNED cells. Panel columns 0-1 and
 000000r 2               MSG_W               = 18        ;   20-21 of row 22 are shelf in the static
 000000r 2               MSG_Y               = 22        ;   image and code never touches them; the
-000000r 2                                               ;   banner still centres on the full PANEL_W,
+000000r 2                                               ;   banner still centers on the full PANEL_W,
 000000r 2                                               ;   which lands in the same place for an
 000000r 2                                               ;   even-length string (SPEC 12.2).
 000000r 2               
 000000r 2               MSG_CHAIN_LEN       = 14        ; `~~ CHAIN x0 ~~` (strings.inc)
 000000r 2               MSG_CHAIN_DIGIT     = 10        ; Where the digit sits inside it
 000000r 2               CHAIN_DIGIT_X       = (PANEL_W - MSG_CHAIN_LEN) / 2 + MSG_CHAIN_DIGIT
-000000r 2                                               ; TextBanner centres on PANEL_W, so the one
+000000r 2                                               ; TextBanner centers on PANEL_W, so the one
 000000r 2                                               ;   cell the chain banner overwrites afterwards
 000000r 2                                               ;   is worked out here rather than counted off
 000000r 2                                               ;   the screen
@@ -308,7 +308,7 @@ Current file: WizardsLab.asm
 000000r 2                                               ;   and not the same thing, so it is its own
 000000r 2                                               ;   constant
 000000r 2               TINT_NONE           = $01       ; TintColor when nothing is flashing white.
-000000r 2                                               ;   Every real colour key has its low three
+000000r 2                                               ;   Every real color key has its low three
 000000r 2                                               ;   bits clear, so $01 is a value no masked
 000000r 2                                               ;   tile can equal — which is what lets the
 000000r 2                                               ;   Commodores' HalPlotCell test the tint with
@@ -516,7 +516,7 @@ Current file: WizardsLab.asm
 000000r 2                                               ;   the board already holds: cells are not
 000000r 2                                               ;   zeroed until step 6 and the queue is drained
 000000r 2                                               ;   in step 4, so the tile is still there when
-000000r 2                                               ;   the effect pops and its glyph and colour are
+000000r 2                                               ;   the effect pops and its glyph and color are
 000000r 2                                               ;   one `lda Board,x` away. Half the RAM for
 000000r 2                                               ;   nothing (SPEC 17.1).
 000000r 2                                               ;   A ring keeps one slot free, so 47 pending
@@ -563,7 +563,7 @@ Current file: WizardsLab.asm
 000004r 2  xx xx        SrcPtr:         .res 2      ; Block copy source
 000006r 2  xx xx        DstPtr:         .res 2      ; Block copy destination
 000008r 2  xx xx        ScreenPtr:      .res 2      ; Current screen row base
-00000Ar 2  xx xx        ColorPtr:       .res 2      ; Current colour RAM row base (Commodore only)
+00000Ar 2  xx xx        ColorPtr:       .res 2      ; Current color RAM row base (Commodore only)
 00000Cr 2               
 00000Cr 2  xx           RngLo:          .res 1      ; 16-bit LFSR state — never both zero
 00000Dr 2  xx           RngHi:          .res 1
@@ -580,7 +580,7 @@ Current file: WizardsLab.asm
 000012r 2  xx           ScanIdx:        .res 1      ; Where the cursor was when a run ended: ScanLine
 000013r 2                                           ;   keeps it in X and spills it only here
 000013r 2  xx           ScanStep:       .res 1      ; What to add to reach the next cell of this line
-000014r 2  xx           ScanColor:      .res 1      ; Colour key of the run in progress ($FF = unset)
+000014r 2  xx           ScanColor:      .res 1      ; Color key of the run in progress ($FF = unset)
 000015r 2  xx           ScanLen:        .res 1      ; Cells in it so far, wildcards included
 000016r 2  xx           ScanEnd:        .res 1      ; Walk-back cursor while a finished run is marked
 000017r 2  xx           ScanTop:        .res 1      ; Row base of the top of the pile. Every pass
@@ -608,7 +608,7 @@ Current file: WizardsLab.asm
 00001Dr 2                                           ;   last row
 00001Dr 2  xx           EffectRow:      .res 1      ; First cell of the bomb's current row
 00001Er 2  xx           EffectArg:      .res 1      ; What the walk is looking for: the fireball's
-00001Fr 2                                           ;   colour key, or the bomb's last column
+00001Fr 2                                           ;   color key, or the bomb's last column
 00001Fr 2               
 00001Fr 2               ; --- Animation walks (SPEC 14) -----------------------------------------------
 00001Fr 2               ;   The glow, the beams and the shatter all walk MARKS and mark what they find,
@@ -687,11 +687,11 @@ Current file: WizardsLab.asm
 0000E9r 2  xx           AnimSteps:      .res 1                  ; SHATTER_STEPS, or BLIP_STEPS when a
 0000EAr 2                                                       ;   marked prism is blipping out along
 0000EAr 2                                                       ;   with the rest (constants.inc)
-0000EAr 2  xx           TintColor:      .res 1                  ; Colour key currently drawn WHITE — the
+0000EAr 2  xx           TintColor:      .res 1                  ; Color key currently drawn WHITE — the
 0000EBr 2                                                       ;   fireball flash (SPEC 4.6) — or
 0000EBr 2                                                       ;   TINT_NONE. Read by HalPlotCell on
 0000EBr 2                                                       ;   the Commodores and written to the
-0000EBr 2                                                       ;   VDP colour table on the AC6502;
+0000EBr 2                                                       ;   VDP color table on the AC6502;
 0000EBr 2                                                       ;   HalColorFlash is the only thing that
 0000EBr 2                                                       ;   sets it (hal.inc)
 0000EBr 2  xx           PrismFrame:     .res 1                  ; Idle rotation frame, 0-3
@@ -857,30 +857,30 @@ Current file: WizardsLab.asm
 0001E5r 2               ;                           row 23 and the C64 has one spare row below it.
 0001E5r 2               ;     SCR_COLS           32 / 22 / 40
 0001E5r 2               ;     SCR_ROWS           24 / 23 / 25
-0001E5r 2               ;     HAS_COLOR_RAM         1 on the Commodores, 0 on the AC6502, whose colour
-0001E5r 2               ;                           lives in the VDP colour table instead.
+0001E5r 2               ;     HAS_COLOR_RAM         1 on the Commodores, 0 on the AC6502, whose color
+0001E5r 2               ;                           lives in the VDP color table instead.
 0001E5r 2               ;
 0001E5r 2               ;   ROUTINES the platform must implement
 0001E5r 2               ;   ------------------------------------
 0001E5r 2               ;     HalInitVideo      Bring up the video hardware: black background and
 0001E5r 2               ;                       border, the correct text/tile mode, tileset in place,
-0001E5r 2               ;                       colours configured, screen cleared. Called once.
+0001E5r 2               ;                       colors configured, screen cleared. Called once.
 0001E5r 2               ;                       In:  nothing        Out: nothing
 0001E5r 2               ;
 0001E5r 2               ;     HalWaitFrame      Block until the start of the next vertical blank.
 0001E5r 2               ;                       Everything below is called only between frames.
 0001E5r 2               ;                       In:  nothing        Out: nothing
 0001E5r 2               ;
-0001E5r 2               ;     HalPlotCell       Write one cell, colour included where the platform has
-0001E5r 2               ;                       per-cell colour — white instead, for any tile whose
-0001E5r 2               ;                       colour key is TintColor (see HalColorFlash).
+0001E5r 2               ;     HalPlotCell       Write one cell, color included where the platform has
+0001E5r 2               ;                       per-cell color — white instead, for any tile whose
+0001E5r 2               ;                       color key is TintColor (see HalColorFlash).
 0001E5r 2               ;                       In:  A = tile, X = screen column, Y = screen row
 0001E5r 2               ;                       Out: nothing.  Modifies: A, X, Y, Ptr1, Ptr2
 0001E5r 2               ;
 0001E5r 2               ;     HalBlitScreen     Draw a whole static screen from a name-table image in
 0001E5r 2               ;                       ROM: SCR_COLS * SCR_ROWS bytes, row-major, plus
-0001E5r 2               ;                       the matching colour image where the platform needs one.
-0001E5r 2               ;                       In:  SrcPtr -> name table, Ptr1 -> colour table
+0001E5r 2               ;                       the matching color image where the platform needs one.
+0001E5r 2               ;                       In:  SrcPtr -> name table, Ptr1 -> color table
 0001E5r 2               ;                       Out: nothing
 0001E5r 2               ;
 0001E5r 2               ;     HalReadInput      Read stick and keyboard, fold both into one mask.
@@ -890,19 +890,19 @@ Current file: WizardsLab.asm
 0001E5r 2               ;     HalDetectRegion   Decide NTSC or PAL so the timing tables can be picked.
 0001E5r 2               ;                       In:  nothing        Out: A = 0 NTSC, 1 PAL
 0001E5r 2               ;
-0001E5r 2               ;     HalColorFlash     Draw every tile of one colour white, or stop doing so.
+0001E5r 2               ;     HalColorFlash     Draw every tile of one color white, or stop doing so.
 0001E5r 2               ;                       The fireball's detonation (SPEC 4.6, 14).
-0001E5r 2               ;                       In:  A = colour key ($40..$68), or TINT_NONE for none
+0001E5r 2               ;                       In:  A = color key ($40..$68), or TINT_NONE for none
 0001E5r 2               ;                       Out: nothing.  Modifies: A, X, Y, and TintColor, which
 0001E5r 2               ;                            it OWNS: nothing else may write that byte.
 0001E5r 2               ;                       The platform must handle the transition, not just the
-0001E5r 2               ;                       new value — a second call with a different colour puts
+0001E5r 2               ;                       new value — a second call with a different color puts
 0001E5r 2               ;                       the first one back before lighting the second.
-0001E5r 2               ;                       On the AC6502 this is ONE byte in the VDP colour table,
-0001E5r 2               ;                       because a tile's colour there belongs to its 8-pattern
-0001E5r 2               ;                       group and not to the cell. On the Commodores colour is
+0001E5r 2               ;                       On the AC6502 this is ONE byte in the VDP color table,
+0001E5r 2               ;                       because a tile's color there belongs to its 8-pattern
+0001E5r 2               ;                       group and not to the cell. On the Commodores color is
 0001E5r 2               ;                       per cell, so HalPlotCell reads TintColor instead and
-0001E5r 2               ;                       substitutes white for any tile of that colour as it
+0001E5r 2               ;                       substitutes white for any tile of that color as it
 0001E5r 2               ;                       draws it — which also means every tinted cell has to be
 0001E5r 2               ;                       re-marked, and the animation is already marking all of
 0001E5r 2               ;                       them (anim.asm).
@@ -1025,8 +1025,8 @@ Current file: WizardsLab.asm
 00003Fr 2  8D rr rr       sta PrismTimer                ; A zero here would DEC to 255 and stall the
 000042r 2                                               ;   prism's rotation for four seconds
 000042r 2  A9 01          lda #TINT_NONE                ; BSS is not cleared on all three machines, and
-000044r 2  8D rr rr       sta TintColor                 ;   a garbage colour key here would draw the
-000047r 2                                               ;   title screen's tiles of that colour white
+000044r 2  8D rr rr       sta TintColor                 ;   a garbage color key here would draw the
+000047r 2                                               ;   title screen's tiles of that color white
 000047r 2                                               ;   on the Commodores. Set before anything
 000047r 2                                               ;   plots a cell, not in HalColorFlash, which
 000047r 2                                               ;   reads it to undo the last flash (hal.inc).
@@ -1148,7 +1148,7 @@ Current file: WizardsLab.asm
 0000DEr 2  8D rr rr       sta PrismFrame
 0000E1r 2  A9 01          lda #1
 0000E3r 2  8D rr rr       sta PrismTimer
-0000E6r 2  A9 01          lda #TINT_NONE                ; ...and no colour is still flashing white, on
+0000E6r 2  A9 01          lda #TINT_NONE                ; ...and no color is still flashing white, on
 0000E8r 2  20 rr rr       jsr HalColorFlash             ;   a machine where that is a VDP register and
 0000EBr 2                                               ;   not a byte of RAM (SPEC 4.6)
 0000EBr 2               
@@ -1644,7 +1644,7 @@ Current file: WizardsLab.asm
 000362r 2               ;   Out: A = 0 .. limit-1.  Modifies: A, X, Tmp0, Tmp1.  PRESERVES Y.
 000362r 2               ;
 000362r 2               ;   Not a modulo. `random % 6` throws four of the 256 outcomes into the low
-000362r 2               ;   values and leaves colours 0-3 a shade likelier than 4-5; this takes the
+000362r 2               ;   values and leaves colors 0-3 a shade likelier than 4-5; this takes the
 000362r 2               ;   HIGH byte of (random * limit) instead, which spreads the remainder evenly
 000362r 2               ;   across the range and costs a fixed eight shifts either way.
 000362r 2               ;
@@ -1949,7 +1949,7 @@ Current file: WizardsLab.asm
 000462r 2               ;   PieceGenerateNext — roll the preview piece into NextA/NextB/NextC
 000462r 2               ;   In:  nothing (reads Level)
 000462r 2               ;   Out: nothing.  Modifies: A, X, Y, Tmp0, Tmp1
-000462r 2               ;   SPEC 5.2, 5.3 — colours uniform over 0-5, then one reagent roll.
+000462r 2               ;   SPEC 5.2, 5.3 — colors uniform over 0-5, then one reagent roll.
 000462r 2               ; -----------------------------------------------------------------------------
 000462r 2               PieceGenerateNext:
 000462r 2  A0 00          ldy #0                        ; RngRange preserves Y, so it can index the
@@ -1958,7 +1958,7 @@ Current file: WizardsLab.asm
 000466r 2  20 rr rr       jsr RngRange                  ; 0-5, uniform (SPEC 5.2)
 000469r 2  0A             asl a
 00046Ar 2  0A             asl a
-00046Br 2  0A             asl a                         ; colour << 3 ...
+00046Br 2  0A             asl a                         ; color << 3 ...
 00046Cr 2  18             clc
 00046Dr 2  69 40          adc #COLOR_BASE               ;   ... + base, glyph 0, so it is a potion
 00046Fr 2  99 rr rr       sta NextA,y                   ; NextA/B/C are three consecutive bytes
@@ -2009,7 +2009,7 @@ Current file: WizardsLab.asm
 0004B5r 2  DD rr rr       cmp ReagentThresholds+3,x
 0004B8r 2  90 12          bcc @Star
 0004BAr 2               
-0004BAr 2  A9 70          lda #WILD_BASE                ; A Prism discards the colour it rolled and
+0004BAr 2  A9 70          lda #WILD_BASE                ; A Prism discards the color it rolled and
 0004BCr 2  99 rr rr       sta NextA,y                   ;   joins group 14 (SPEC 5.2)
 0004BFr 2               @Done:
 0004BFr 2  60             rts
@@ -2027,7 +2027,7 @@ Current file: WizardsLab.asm
 0004CCr 2  A9 04          lda #GLYPH_STAR
 0004CEr 2               @Apply:
 0004CEr 2  19 rr rr       ora NextA,y                   ; The cell's glyph nibble is 0, so an ORA sets
-0004D1r 2  99 rr rr       sta NextA,y                   ;   the reagent and keeps the rolled colour
+0004D1r 2  99 rr rr       sta NextA,y                   ;   the reagent and keeps the rolled color
 0004D4r 2  60             rts
 0004D5r 2               
 0004D5r 2               ; -----------------------------------------------------------------------------
@@ -2291,10 +2291,10 @@ Current file: WizardsLab.asm
 000611r 2               ;   match.asm — Wizards Lab, the match scanner
 000611r 2               ; =============================================================================
 000611r 2               ;   SPEC.md section 6. Four passes — horizontal, vertical, and both diagonals —
-000611r 2               ;   each walking its axis and tracking a run colour and length. A run of three
+000611r 2               ;   each walking its axis and tracking a run color and length. A run of three
 000611r 2               ;   or more sets the MARK bit for each of its cells.
 000611r 2               ;
-000611r 2               ;   Colour comparison is the whole trick:
+000611r 2               ;   Color comparison is the whole trick:
 000611r 2               ;
 000611r 2               ;       lda cell
 000611r 2               ;       and #COLOR_MASK         ; the low three bits are the glyph, ignore them
@@ -2304,7 +2304,7 @@ Current file: WizardsLab.asm
 000611r 2               ;   glyph decides what happens on removal, never whether cells match.
 000611r 2               ;
 000611r 2               ;   Wildcards (SPEC 6.3): a WILD cell continues any run. If the run has no
-000611r 2               ;   colour yet it stays unset and is adopted from the first non-wild cell, so
+000611r 2               ;   color yet it stays unset and is adopted from the first non-wild cell, so
 000611r 2               ;   one prism can close a red horizontal run and a blue vertical run at once.
 000611r 2               ;
 000611r 2               ;   THE FOUR PASSES ARE ONE LOOP. A line is a start cell and a step, and the
@@ -2471,7 +2471,7 @@ Current file: WizardsLab.asm
 0006B0r 2               ;   their own — a line that stopped at the first empty cell would never look
 0006B0r 2               ;   below the top of the pile at all, which is very nearly the whole board.
 0006B0r 2               ;
-0006B0r 2               ;   A colour change ends the run and starts a new one at the cell that broke
+0006B0r 2               ;   A color change ends the run and starts a new one at the cell that broke
 0006B0r 2               ;   it — the cell that broke a red run is the first cell of the blue one, and
 0006B0r 2               ;   any prisms that were riding the red run stay with the red run. SPEC 6.3
 0006B0r 2               ;   gives a wildcard to the run it is already in, not to both.
@@ -2488,16 +2488,16 @@ Current file: WizardsLab.asm
 0006BCr 2  F0 41          beq @Gap                      ; A hole breaks the run, not the line
 0006BEr 2  C9 FF          cmp #TILE_WALL
 0006C0r 2  F0 52          beq @End                      ; A wall is where the line stops
-0006C2r 2  29 F8          and #COLOR_MASK               ; The colour key, glyph discarded (SPEC 4.2)
+0006C2r 2  29 F8          and #COLOR_MASK               ; The color key, glyph discarded (SPEC 4.2)
 0006C4r 2  C5 rr          cmp ScanColor
-0006C6r 2  F0 19          beq @Grow                     ; Same colour — the commonest case, first
+0006C6r 2  F0 19          beq @Grow                     ; Same color — the commonest case, first
 0006C8r 2  C9 70          cmp #WILD_BASE
 0006CAr 2  F0 15          beq @Grow                     ; A prism continues any run (SPEC 6.3)
 0006CCr 2               
-0006CCr 2  A8             tay                           ; A different colour. Park it: everything
+0006CCr 2  A8             tay                           ; A different color. Park it: everything
 0006CDr 2  A5 rr          lda ScanColor                 ;   below either adopts it or starts a run
 0006CFr 2  30 0E          bmi @Adopt                    ;   with it. $FF is the only value here with
-0006D1r 2                                               ;   bit 7 set — colours are $40 to $70
+0006D1r 2                                               ;   bit 7 set — colors are $40 to $70
 0006D1r 2  A5 rr          lda ScanLen
 0006D3r 2  C9 03          cmp #MATCH_MIN
 0006D5r 2  B0 14          bcs @Close                    ; The run it broke was long enough to mark
@@ -2505,7 +2505,7 @@ Current file: WizardsLab.asm
 0006D7r 2  84 rr          sty ScanColor                 ; It was not, so no call and no marking: this
 0006D9r 2  A9 01          lda #1                        ;   cell is simply the start of the next run.
 0006DBr 2  85 rr          sta ScanLen                   ;   Five adjacent cells in six differ in
-0006DDr 2  D0 04          bne @Advance                  ;   colour, so this is the path that decides
+0006DDr 2  D0 04          bne @Advance                  ;   color, so this is the path that decides
 0006DFr 2                                               ;   what a scan costs
 0006DFr 2               @Adopt:
 0006DFr 2  84 rr          sty ScanColor
@@ -2733,13 +2733,13 @@ Current file: WizardsLab.asm
 0007C7r 2               ;
 0007C7r 2               ;   NOTHING HAS LEFT THE BOARD WHEN THIS RETURNS. Step 5 — the glow and the
 0007C7r 2               ;   shatter (anim.asm) — happens between here and CascadeFinish below, over
-0007C7r 2               ;   several frames, and it can only draw a cell's own colour and its own
+0007C7r 2               ;   several frames, and it can only draw a cell's own color and its own
 0007C7r 2               ;   reagent because the cell is still sitting there saying what it is. That
 0007C7r 2               ;   split is what the whole of P6 rests on, and it is the same property that
 0007C7r 2               ;   let P5 make an effect queue entry one byte.
 0007C7r 2               ;
 0007C7r 2               ;   Step 2's per-run half is in MatchEmit, which is the one moment a run's
-0007C7r 2               ;   length and colour are both in hand; what is left of it here is the bonus
+0007C7r 2               ;   length and color are both in hand; what is left of it here is the bonus
 0007C7r 2               ;   for having found several at once, which nothing knows until all four
 0007C7r 2               ;   passes have finished.
 0007C7r 2               ; -----------------------------------------------------------------------------
@@ -2982,11 +2982,11 @@ Current file: WizardsLab.asm
 000897r 2               ;               step 3 is explicit that stars are counted, not queued
 000897r 2               ;     the rest  go on the queue, and pay their trigger bonus when they pop
 000897r 2               ;
-000897r 2               ;   THE COLOUR IS TESTED BEFORE THE GLYPH, and that order is not cosmetic. A
-000897r 2               ;   prism is glyph 0 of colour 6, indistinguishable from a plain potion by its
+000897r 2               ;   THE COLOR IS TESTED BEFORE THE GLYPH, and that order is not cosmetic. A
+000897r 2               ;   prism is glyph 0 of color 6, indistinguishable from a plain potion by its
 000897r 2               ;   glyph alone — and from P6 onward the board may hold any of the prism's four
 000897r 2               ;   idle rotation frames, whose low three bits read as a bolt or a bomb and
-000897r 2               ;   would detonate one. Colour 6 is the only test that stays true.
+000897r 2               ;   would detonate one. Color 6 is the only test that stays true.
 000897r 2               ; -----------------------------------------------------------------------------
 000897r 2               EffectEnqueue:
 000897r 2  BD rr rr       lda Board,x
@@ -3099,11 +3099,11 @@ Current file: WizardsLab.asm
 00090Dr 2  A9 05          lda #SFX_FIREBALL
 00090Fr 2  20 rr rr       jsr SfxPlay
 000912r 2  BD rr rr       lda Board,x
-000915r 2  29 F8          and #COLOR_MASK               ; Its own colour, which can never be wild
+000915r 2  29 F8          and #COLOR_MASK               ; Its own color, which can never be wild
 000917r 2  48             pha
-000918r 2  20 rr rr       jsr HalColorFlash             ; SPEC 4.6, 14 — every tile of that colour goes
+000918r 2  20 rr rr       jsr HalColorFlash             ; SPEC 4.6, 14 — every tile of that color goes
 00091Br 2  68             pla                           ;   white for the glow window, which is one VDP
-00091Cr 2                                               ;   colour byte here and one compare a cell on
+00091Cr 2                                               ;   color byte here and one compare a cell on
 00091Cr 2                                               ;   the Commodores. AnimGlowBegin reads
 00091Cr 2                                               ;   TintColor to find out that it happened
 00091Cr 2  20 rr rr       jsr EffectFireball
@@ -3130,23 +3130,23 @@ Current file: WizardsLab.asm
 000939r 2               ; -----------------------------------------------------------------------------
 000939r 2               
 000939r 2               ; -----------------------------------------------------------------------------
-000939r 2               ;   EffectFireball — every remaining tile of one colour, board wide
-000939r 2               ;   In:  A = the colour key ($40 to $68)
+000939r 2               ;   EffectFireball — every remaining tile of one color, board wide
+000939r 2               ;   In:  A = the color key ($40 to $68)
 000939r 2               ;   Out: nothing.  Modifies: A, X, Y, EffectIdx, EffectArg, Marks, Cascade*
 000939r 2               ;   SPEC 7.3 — the signature reagent, and the reason a chain goes three deep.
 000939r 2               ;
 000939r 2               ;   PRISMS ARE IMMUNE AND IT COSTS NOTHING TO MAKE THEM SO (SPEC 7.4). A prism
-000939r 2               ;   is colour 6 and a fireball's colour never is, so the compare below is the
+000939r 2               ;   is color 6 and a fireball's color never is, so the compare below is the
 000939r 2               ;   immunity — there is no special case to forget. An empty cell and a wall
 000939r 2               ;   fail it for the same reason, which is why this walks all eight columns of
 000939r 2               ;   every row rather than stepping over the sentinels.
 000939r 2               ;
 000939r 2               ;   The fireball's own cell is already marked, so it is not a target of itself,
-000939r 2               ;   and a second fireball of the same colour in the same step finds nothing
+000939r 2               ;   and a second fireball of the same color in the same step finds nothing
 000939r 2               ;   left to take — and still pays its trigger bonus (SPEC 7.3).
 000939r 2               ; -----------------------------------------------------------------------------
 000939r 2               EffectFireball:
-000939r 2  85 rr          sta EffectArg                 ; The colour it is hunting
+000939r 2  85 rr          sta EffectArg                 ; The color it is hunting
 00093Br 2  A9 00          lda #0
 00093Dr 2  85 rr          sta EffectIdx
 00093Fr 2               @Cell:
@@ -3206,7 +3206,7 @@ Current file: WizardsLab.asm
 000986r 2  60             rts
 000987r 2               
 000987r 2               ; -----------------------------------------------------------------------------
-000987r 2               ;   EffectBomb — the 3 x 3 block centred on the bomb, clipped at the edges
+000987r 2               ;   EffectBomb — the 3 x 3 block centered on the bomb, clipped at the edges
 000987r 2               ;   In:  X = board index
 000987r 2               ;   Out: nothing.  Modifies: A, X, Y, Effect*, Tmp0, Tmp1, Marks, Cascade*
 000987r 2               ;   SPEC 7.3 — up to 9 cells, and the reagent most likely to catch another.
@@ -3314,7 +3314,7 @@ Current file: WizardsLab.asm
 0009EEr 2               ;   The effect queue — a ring of board indices, one byte an entry.
 0009EEr 2               ;
 0009EEr 2               ;   The board still holds every pending reagent when its entry pops, because
-0009EEr 2               ;   nothing is zeroed until step 6, so the glyph and the colour SPEC 8 packs
+0009EEr 2               ;   nothing is zeroed until step 6, so the glyph and the color SPEC 8 packs
 0009EEr 2               ;   into the entry are one `lda Board,x` away and storing them again would be
 0009EEr 2               ;   storing a copy of the board (constants.inc).
 0009EEr 2               ;
@@ -3380,9 +3380,9 @@ Current file: WizardsLab.asm
 000A29r 2               ;   A CLEAR STEP ANIMATES IN TWO WINDOWS, and every event SPEC 14 lists lands
 000A29r 2               ;   inside one of them:
 000A29r 2               ;
-000A29r 2               ;     PLAY_GLOW      matched cells wear glyph +6 of their own colour, the
+000A29r 2               ;     PLAY_GLOW      matched cells wear glyph +6 of their own color, the
 000A29r 2               ;                    bolt's beams lie over its row and column, and the
-000A29r 2               ;                    fireball's colour is white board-wide. GlowFrames, or the
+000A29r 2               ;                    fireball's color is white board-wide. GlowFrames, or the
 000A29r 2               ;                    longer FlashFrames when a fireball fired
 000A29r 2               ;     PLAY_SHATTER   the removal ring opens outward over every marked cell,
 000A29r 2               ;                    two frames a tile, with a marked prism's blip-out closing
@@ -3400,10 +3400,10 @@ Current file: WizardsLab.asm
 000A29r 2               ;   prism's idle rotation and the game-over petrify, both of which change what
 000A29r 2               ;   a cell IS and not merely what it shows.
 000A29r 2               ;
-000A29r 2               ;   THE COLOUR IS TESTED BEFORE THE GLYPH, everywhere, for the reason P5 found
-000A29r 2               ;   the hard way: a prism is glyph 0 of colour 6 and, now that it rotates, its
+000A29r 2               ;   THE COLOR IS TESTED BEFORE THE GLYPH, everywhere, for the reason P5 found
+000A29r 2               ;   the hard way: a prism is glyph 0 of color 6 and, now that it rotates, its
 000A29r 2               ;   board byte is WILD_BASE + 0..3, whose low three bits read as a bolt or a
-000A29r 2               ;   bomb. Colour 6 is the only test that stays true.
+000A29r 2               ;   bomb. Color 6 is the only test that stays true.
 000A29r 2               ; =============================================================================
 000A29r 2               
 000A29r 2               ANIM_GLOW           = 0         ; The four passes AnimMarked can make over the
@@ -3490,7 +3490,7 @@ Current file: WizardsLab.asm
 000A70r 2  BD rr rr       lda Board,x
 000A73r 2  29 F8          and #COLOR_MASK
 000A75r 2  C9 70          cmp #WILD_BASE
-000A77r 2  F0 0C          beq @Done                     ; Colour before glyph: a rotating prism's low
+000A77r 2  F0 0C          beq @Done                     ; Color before glyph: a rotating prism's low
 000A79r 2                                               ;   three bits say "bolt" and it is not one
 000A79r 2  BD rr rr       lda Board,x
 000A7Cr 2  29 07          and #GLYPH_MASK
@@ -3501,7 +3501,7 @@ Current file: WizardsLab.asm
 000A85r 2  60             rts
 000A86r 2               
 000A86r 2               ; -----------------------------------------------------------------------------
-000A86r 2               ;   AnimCellGlow — glyph +6 of the cell's own colour (SPEC 14)
+000A86r 2               ;   AnimCellGlow — glyph +6 of the cell's own color (SPEC 14)
 000A86r 2               ;   In:  X = board index      Out: nothing.  Modifies: A, X, Y, AnimSteps
 000A86r 2               ;
 000A86r 2               ;   A MARKED PRISM SITS THE GLOW OUT. Group 14's slot +6 is an arrow, not a
@@ -3515,7 +3515,7 @@ Current file: WizardsLab.asm
 000A89r 2  29 F8          and #COLOR_MASK
 000A8Br 2  C9 70          cmp #WILD_BASE
 000A8Dr 2  F0 05          beq @Prism
-000A8Fr 2  09 06          ora #GLYPH_GLOW               ; The colour key's low three bits are clear, so
+000A8Fr 2  09 06          ora #GLYPH_GLOW               ; The color key's low three bits are clear, so
 000A91r 2  4C rr rr       jmp RenderCellAs              ;   an ORA is the whole conversion (SPEC 4.2)
 000A94r 2               @Prism:
 000A94r 2  A9 05          lda #BLIP_STEPS
@@ -3553,7 +3553,7 @@ Current file: WizardsLab.asm
 000ABAr 2               ;   SPEC 14, Appendix A.3.
 000ABAr 2               ;
 000ABAr 2               ;   The beams cover EVERY cell of the row and the column, empty ones included.
-000ABAr 2               ;   A beam has to butt against its neighbours to read as a beam, and the cells
+000ABAr 2               ;   A beam has to butt against its neighbors to read as a beam, and the cells
 000ABAr 2               ;   the bolt found empty were never marked — so those are also the cells the
 000ABAr 2               ;   ANIM_UNBEAM pass exists to put back, since nothing else would ever draw
 000ABAr 2               ;   them again.
@@ -3651,8 +3651,8 @@ Current file: WizardsLab.asm
 000B12r 2               ;   The fireball's flash is already lit: EffectResolve calls HalColorFlash as
 000B12r 2               ;   it detonates, so TintColor arriving here as anything but TINT_NONE is how
 000B12r 2               ;   this knows a fireball fired and the window has to be the longer one
-000B12r 2               ;   (SPEC 14). Two fireballs of different colours in one step leave the LAST
-000B12r 2               ;   one's colour flashing — one byte can only name one group, and the other's
+000B12r 2               ;   (SPEC 14). Two fireballs of different colors in one step leave the LAST
+000B12r 2               ;   one's color flashing — one byte can only name one group, and the other's
 000B12r 2               ;   cells still glow and still shatter.
 000B12r 2               ; -----------------------------------------------------------------------------
 000B12r 2               AnimGlowBegin:
@@ -3671,8 +3671,8 @@ Current file: WizardsLab.asm
 000B2Er 2  BD rr rr       lda FlashFrames,x
 000B31r 2  48             pha
 000B32r 2  20 rr rr       jsr RenderNext                ; The preview is redrawn so that a piece of the
-000B35r 2  68             pla                           ;   flashing colour goes white there too. On
-000B36r 2                                               ;   the AC6502 the whole group recolours and
+000B35r 2  68             pla                           ;   flashing color goes white there too. On
+000B36r 2                                               ;   the AC6502 the whole group recolors and
 000B36r 2                                               ;   this changes nothing; on the Commodores the
 000B36r 2                                               ;   tint is per cell and this is the only way
 000B36r 2                                               ;   those three cells hear about it (SPEC 4.6)
@@ -3728,10 +3728,10 @@ Current file: WizardsLab.asm
 000B67r 2               ;   The only tile in the game that moves when nothing is happening, and the
 000B67r 2               ;   only place other than the petrify that WRITES a tile to the board without
 000B67r 2               ;   the board having changed: a prism's cell really does hold WILD_BASE + 0..3
-000B67r 2               ;   from here on. Everything that reads a cell masks the colour first, so the
+000B67r 2               ;   from here on. Everything that reads a cell masks the color first, so the
 000B67r 2               ;   glyph bits carrying a frame number rather than a zero is invisible to the
 000B67r 2               ;   scan, to gravity and to the effects — but it is exactly why P5 made
-000B67r 2               ;   EffectEnqueue test the colour before the glyph, and why the petrify below
+000B67r 2               ;   EffectEnqueue test the color before the glyph, and why the petrify below
 000B67r 2               ;   does too.
 000B67r 2               ;
 000B67r 2               ;   IT DOES NOT RUN DURING THE GLOW OR THE SHATTER. A marked prism has to hold
@@ -3740,7 +3740,7 @@ Current file: WizardsLab.asm
 000B67r 2               ;   against MARKS.
 000B67r 2               ;
 000B67r 2               ;   The walk is the 96 cells of the well every eighth frame whether a prism is
-000B67r 2               ;   on the board or not — about 150 cycles a frame amortised, against a board
+000B67r 2               ;   on the board or not — about 150 cycles a frame amortized, against a board
 000B67r 2               ;   scan's eleven thousand. Remembering where the prisms are would cost more
 000B67r 2               ;   than it saves, and would have to be kept right through gravity.
 000B67r 2               ; -----------------------------------------------------------------------------
@@ -3837,7 +3837,7 @@ Current file: WizardsLab.asm
 000BE0r 2               ;
 000BE0r 2               ;   The banner is a fixed-length string with a placeholder digit, overwritten
 000BE0r 2               ;   afterwards at CHAIN_DIGIT_X — which is a constant only because the string
-000BE0r 2               ;   is MSG_CHAIN_LEN cells long and TextBanner centres on PANEL_W
+000BE0r 2               ;   is MSG_CHAIN_LEN cells long and TextBanner centers on PANEL_W
 000BE0r 2               ;   (constants.inc). A chain past 9 says 9 rather than drawing whatever tile
 000BE0r 2               ;   FONT_DIGIT_0 + 10 turns out to be.
 000BE0r 2               ; -----------------------------------------------------------------------------
@@ -3932,7 +3932,7 @@ Current file: WizardsLab.asm
 000C48r 2               ;   AnimTitleField — one cell of the magic field, every frame (SPEC 13.1)
 000C48r 2               ;   Out: nothing.  Modifies: A, X, Y, Tmp0, Tmp1
 000C48r 2               ;
-000C48r 2               ;   Tiles 128-255 are one diagonal hatch in sixteen colours (SPEC Appendix A),
+000C48r 2               ;   Tiles 128-255 are one diagonal hatch in sixteen colors (SPEC Appendix A),
 000C48r 2               ;   so writing a random one of them into a random one of the block's 28 cells
 000C48r 2               ;   makes the whole block crawl. Two random bytes and one RenderMark: the
 000C48r 2               ;   cheapest animation in the game, and the reason the title screen needs no
@@ -3989,7 +3989,7 @@ Current file: WizardsLab.asm
 000C71r 2               ;   looking hardest at the board. Empty cells stay empty — the pile petrifies,
 000C71r 2               ;   not the well.
 000C71r 2               ;
-000C71r 2               ;   A prism has no stone twin, so it sets as the plain one. Testing the colour
+000C71r 2               ;   A prism has no stone twin, so it sets as the plain one. Testing the color
 000C71r 2               ;   first is what keeps it off `PETRIFY_BASE + 3`, a stone bomb, which is what
 000C71r 2               ;   a rotating prism's glyph bits would otherwise buy (AnimPrismTick above).
 000C71r 2               ; -----------------------------------------------------------------------------
@@ -4919,7 +4919,7 @@ Current file: WizardsLab.asm
 00105Dr 2               ;   The count is in DIGITS, not bytes, because the score is seven digits in
 00105Dr 2               ;   four bytes: the top nibble of the most significant byte is held at zero
 00105Dr 2               ;   (SPEC 9) and must not be drawn, or the field would be eight cells wide and
-00105Dr 2               ;   no longer centred. An odd count starts at the LOW nibble of the top byte.
+00105Dr 2               ;   no longer centered. An odd count starts at the LOW nibble of the top byte.
 00105Dr 2               ;
 00105Dr 2               ;   **Every digit is drawn, every time.** A leading zero is a zero glyph, not
 00105Dr 2               ;   a blank: 1250 draws as 0001250. There is no suppression pass and no
@@ -4979,13 +4979,13 @@ Current file: WizardsLab.asm
 00109Er 2  60             rts
 00109Fr 2               
 00109Fr 2               ; -----------------------------------------------------------------------------
-00109Fr 2               ;   TextBanner — centre a string in the one-row message band
+00109Fr 2               ;   TextBanner — center a string in the one-row message band
 00109Fr 2               ;   In:  Ptr1 -> string
 00109Fr 2               ;   Out: nothing.  Modifies: A, X, Y and the text cursor
 00109Fr 2               ;
 00109Fr 2               ;   SPEC 12.2 — the band is panel row MSG_Y, full width, one row only. The
 00109Fr 2               ;   string arrives already wrapped as `~~ TEXT ~~` — two FONT_TILDE, a blank,
-00109Fr 2               ;   the text, a blank, two FONT_TILDE. Centring is (PANEL_W - length) / 2,
+00109Fr 2               ;   the text, a blank, two FONT_TILDE. Centering is (PANEL_W - length) / 2,
 00109Fr 2               ;   which is why banner strings are drawn even-length.
 00109Fr 2               ;
 00109Fr 2               ;   THE BAND EITHER SIDE OF THE STRING IS BLANKED, and only that. Banners are
@@ -5447,7 +5447,7 @@ Current file: WizardsLab.asm
 00123Br 1                 ; falls through
 00123Br 1               
 00123Br 1               ; -----------------------------------------------------------------------------
-00123Br 1               ;   HalClearScreen — blank tiles, white colour RAM
+00123Br 1               ;   HalClearScreen — blank tiles, white color RAM
 00123Br 1               ; -----------------------------------------------------------------------------
 00123Br 1               HalClearScreen:
 00123Br 1  A2 00          ldx #0
@@ -5519,8 +5519,8 @@ Current file: WizardsLab.asm
 001294r 1  A8             tay                           ; Y = column
 001295r 1  68             pla                           ; A = tile
 001296r 1  91 rr          sta (ScreenPtr),y
-001298r 1  AA             tax                           ; The tile is its own colour lookup index...
-001299r 1  29 F8          and #COLOR_MASK               ; ...unless its colour is the one a fireball is
+001298r 1  AA             tax                           ; The tile is its own color lookup index...
+001299r 1  29 F8          and #COLOR_MASK               ; ...unless its color is the one a fireball is
 00129Br 1  CD rr rr       cmp TintColor                 ;   flashing white (SPEC 4.6). TintColor is
 00129Er 1  F0 06          beq @White                    ;   TINT_NONE when nothing is, and no masked
 0012A0r 1  BD rr rr       lda TileColorC64,x                ;   tile can equal that, so the test needs no
@@ -5541,13 +5541,13 @@ Current file: WizardsLab.asm
 0012B2r 1  B9 rr rr       lda RowHi,y
 0012B5r 1  85 rr          sta ScreenPtr+1
 0012B7r 1  18             clc
-0012B8r 1  69 D4          adc #(>COLRAM - >SCREEN)      ; Colour RAM mirrors the matrix, page-offset
+0012B8r 1  69 D4          adc #(>COLRAM - >SCREEN)      ; Color RAM mirrors the matrix, page-offset
 0012BAr 1  85 rr          sta ColorPtr+1
 0012BCr 1  60             rts
 0012BDr 1               
 0012BDr 1               ; -----------------------------------------------------------------------------
-0012BDr 1               ;   HalBlitScreen — draw a full 1000-byte screen plus its colour image
-0012BDr 1               ;   In: SrcPtr -> name table, Ptr1 -> colour table
+0012BDr 1               ;   HalBlitScreen — draw a full 1000-byte screen plus its color image
+0012BDr 1               ;   In: SrcPtr -> name table, Ptr1 -> color table
 0012BDr 1               ; -----------------------------------------------------------------------------
 0012BDr 1               HalBlitScreen:
 0012BDr 1  A0 00          ldy #0
@@ -5791,13 +5791,13 @@ Current file: WizardsLab.asm
 00140Er 1               
 00140Er 1               ; -----------------------------------------------------------------------------
 00140Er 1               ;   HalColorFlash — the fireball's detonation (SPEC 4.6, 14)
-00140Er 1               ;   In:  A = colour key ($40..$68), or TINT_NONE.  Modifies: A, TintColor
+00140Er 1               ;   In:  A = color key ($40..$68), or TINT_NONE.  Modifies: A, TintColor
 00140Er 1               ;
-00140Er 1               ;   Colour here is per CELL, so there is no single byte to poke: the flash is
+00140Er 1               ;   Color here is per CELL, so there is no single byte to poke: the flash is
 00140Er 1               ;   HalPlotCell substituting white for any tile of TintColor as it draws it,
 00140Er 1               ;   and the animation re-marking every cell that has to change. Storing the
-00140Er 1               ;   colour is therefore the whole routine, and the transition HalColorFlash
-00140Er 1               ;   promises to handle costs nothing — the previous colour stops being
+00140Er 1               ;   color is therefore the whole routine, and the transition HalColorFlash
+00140Er 1               ;   promises to handle costs nothing — the previous color stops being
 00140Er 1               ;   substituted the moment this byte changes, and its cells are re-marked by
 00140Er 1               ;   the same pass that marks the new one (anim.asm, hal.inc).
 00140Er 1               ;
@@ -6012,18 +6012,18 @@ Current file: WizardsLab.asm
 000056r 1               
 000056r 1               .include "../data/tilecolor-c64.inc"
 000056r 2               ; =============================================================================
-000056r 2               ;   tilecolor-c64.inc — C64 tile -> colour RAM table
+000056r 2               ;   tilecolor-c64.inc — C64 tile -> color RAM table
 000056r 2               ; =============================================================================
 000056r 2               ;   Generated from SPEC.md section 4.3 and Appendix A. Spec-derived data, not
 000056r 2               ;   artwork: edit this file by hand, it is never overwritten by an editor
 000056r 2               ;   export. Tile groups 16-31 (tiles 128-255) are the margin artwork and their
-000056r 2               ;   colours are the artist's to choose.
+000056r 2               ;   colors are the artist's to choose.
 000056r 2               ; =============================================================================
 000056r 2               
 000056r 2               
 000056r 2               ;   256 bytes, indexed by tile number. Render is:
 000056r 2               ;       SCREEN,x = tile   /   COLRAM,x = TileColor,tile
-000056r 2               ;   C64: all 16 colours available. Groups 0-15 match the VIC-20
+000056r 2               ;   C64: all 16 colors available. Groups 0-15 match the VIC-20
 000056r 2               ;   table except where the VIC has no equivalent (gray).
 000056r 2               
 000056r 2               TileColorC64:
@@ -6379,7 +6379,7 @@ Current file: WizardsLab.asm
 0002A0r 2               ;
 0002A0r 2               ;     BRIGHT, not SOFT. A timbre is a voice and an octave (constants.inc), so
 0002A0r 2               ;     the same written notes come out two octaves above the game-over run
-0002A0r 2               ;     rather than beside it. The contour is the quotation; the colour is what
+0002A0r 2               ;     rather than beside it. The contour is the quotation; the color is what
 0002A0r 2               ;     says which end of the game you are at.
 0002A0r 2               ;
 0002A0r 2               ;     THREE FRAMES A STEP, not six. A loss is allowed to take its time because
@@ -6518,7 +6518,7 @@ Current file: WizardsLab.asm
 0002F4r 2               
 0002F4r 2               ; -----------------------------------------------------------------------------
 0002F4r 2               ;   Banners — SPEC 12.2, 13.3
-0002F4r 2               ;   Even length, so (PANEL_W - length) / 2 centres exactly. The band is 18
+0002F4r 2               ;   Even length, so (PANEL_W - length) / 2 centers exactly. The band is 18
 0002F4r 2               ;   cells of backdrop between two shelf tiles either side, so a banner has 18
 0002F4r 2               ;   to play with before it starts overwriting the artwork.
 0002F4r 2               ;
@@ -6527,20 +6527,20 @@ Current file: WizardsLab.asm
 0002F4r 2               ;   so entering play clears the band and pausing draws this straight back.
 0002F4r 2               ; -----------------------------------------------------------------------------
 0002F4r 2               MsgPaused:
-0002F4r 2  37 37 00 29    TileStr "~~ PAUSED ~~"                 ; 12 cells, centres at panel column 5
+0002F4r 2  37 37 00 29    TileStr "~~ PAUSED ~~"                 ; 12 cells, centers at panel column 5
 0002F8r 2  1A 2E 2C 1E  
 0002FCr 2  1D 00 37 37  
 000301r 2               
 000301r 2               MsgLevelUp:
-000301r 2  37 37 00 25    TileStr "~~ LEVEL UP ~~"               ; 14 cells, centres at panel column 4
+000301r 2  37 37 00 25    TileStr "~~ LEVEL UP ~~"               ; 14 cells, centers at panel column 4
 000305r 2  1E 2F 1E 25  
 000309r 2  00 2E 29 00  
 000310r 2               
 000310r 2               ; `GAME OVER` is nine characters, so a symmetric ornament around it is always
-000310r 2               ; an ODD length and would sit half a cell left of centre. The bang makes it
+000310r 2               ; an ODD length and would sit half a cell left of center. The bang makes it
 000310r 2               ; even and is the reason it is there; SPEC 13.4 records the wording.
 000310r 2               MsgGameOver:
-000310r 2  37 37 00 20    TileStr "~~ GAME OVER! ~~"             ; 16 cells, centres at panel column 3
+000310r 2  37 37 00 20    TileStr "~~ GAME OVER! ~~"             ; 16 cells, centers at panel column 3
 000314r 2  1A 26 1E 00  
 000318r 2  28 2F 1E 2B  
 000321r 2               

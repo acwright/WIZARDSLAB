@@ -39,7 +39,7 @@ COR_TL, COR_TR, COR_BL, COR_BR = 3, 4, 5, 6
 FONT_BASE = 16                       # group 2..6, 40 glyphs
 FONT_ORDER = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ.x!~"
 
-COLOR_BASE = 0x40                    # potion colour groups start here
+COLOR_BASE = 0x40                    # potion color groups start here
 GLYPH_POTION, GLYPH_FIRE, GLYPH_BOLT = 0, 1, 2
 GLYPH_BOMB, GLYPH_STAR, GLYPH_GLOW = 3, 4, 6
 WILD_BASE = 0x70
@@ -91,7 +91,7 @@ FONT5x7 = {
     "X": "10001 10001 01010 00100 01010 10001 10001",
     "Y": "10001 10001 01010 00100 00100 00100 00100",
     "Z": "11111 00001 00010 00100 01000 10000 11111",
-    ".": "00000 00000 01100 01100 00000 00000 00000",   # centred, not a period
+    ".": "00000 00000 01100 01100 00000 00000 00000",   # centered, not a period
     "x": "00000 10001 01010 00100 01010 10001 00000",
     "!": "00100 00100 00100 00100 00100 00000 00100",
     "~": "00000 00000 01001 10110 00000 00000 00000",
@@ -99,7 +99,7 @@ FONT5x7 = {
 
 
 def glyph5x7(spec):
-    """Five-bit rows -> eight pattern bytes, centred in bits 6..2."""
+    """Five-bit rows -> eight pattern bytes, centered in bits 6..2."""
     rows = [int(r, 2) << 2 for r in spec.split()]
     return bytes(rows + [0])
 
@@ -128,7 +128,7 @@ SHAPES = {
                     "######..", "#####...", "........", "........"),
     "joint":  shape("..####..", "..####..", "########", "########",
                     "########", "########", "..####..", "..####.."),
-    # Potion: a stoppered vial. The baseline every colour group is built on.
+    # Potion: a stoppered vial. The baseline every color group is built on.
     "potion": shape("..####..", "..####..", ".######.", "########",
                     "########", "########", ".######.", "..####.."),
     # Fireball: the only round glyph.
@@ -155,7 +155,7 @@ SHAPES = {
                     "#...#...", ".#...#..", "..#...#.", "...#...#"),
     "box":    shape("########", "#......#", "#......#", "#......#",
                     "#......#", "#......#", "#......#", "########"),
-    # Removal: one ring opening outward. Frame 0 is the centred dot the font
+    # Removal: one ring opening outward. Frame 0 is the centered dot the font
     # carries as its full stop, so the sequence is dot -> ring -> ring -> gone.
     "ring1":  shape("........", "........", "...##...", "..#..#..",
                     "..#..#..", "...##...", "........", "........"),
@@ -171,7 +171,7 @@ SHAPES = {
                      "########", ".##.....", "..#.....", "........"),
     "arrow_r": shape("........", ".....#..", ".....##.", "########",
                      "########", ".....##.", ".....#..", "........"),
-    # The PAUSE wash. Drawn once and used twice: white in group 0, grey in 1.
+    # The PAUSE wash. Drawn once and used twice: white in group 0, gray in 1.
     "wash":   shape("........", ".#......", "...#..#.", "..#.#...",
                     "...#....", ".....#..", ".#..#.#.", ".....#.."),
     "shelf":  shape("........", "........", "########", "#.####.#",
@@ -184,7 +184,7 @@ def build_tileset():
     tiles = [SHAPES["blank"]] * 256
 
     # Groups 0 and 1 (0-15) — the frame, twice. Byte for byte the same eight
-    # slots, white in group 0 and grey in group 1, so frame_tile + 8 is the
+    # slots, white in group 0 and gray in group 1, so frame_tile + 8 is the
     # quieter twin of any piece of frame (SPEC A.3).
     for i, name in enumerate(["blank", "bar_h", "bar_v", "cor_tl",
                               "cor_tr", "cor_bl", "cor_br", "wash"]):
@@ -204,7 +204,7 @@ def build_tileset():
     tiles[62] = SHAPES["arrow_u"]
     tiles[63] = SHAPES["arrow_d"]
 
-    # Groups 8-13 (64-111) — the six potion colours, identical patterns
+    # Groups 8-13 (64-111) — the six potion colors, identical patterns
     for color in range(6):
         base = COLOR_BASE + color * 8
         tiles[base + GLYPH_POTION] = SHAPES["potion"]
@@ -231,7 +231,7 @@ def build_tileset():
     tiles[WALL_BRICK] = SHAPES["stone"]
 
     # Groups 16-31 (128-255) — the title screen's magic field, one hatch in
-    # sixteen colours. Nothing else reads these.
+    # sixteen colors. Nothing else reads these.
     for i in range(128, 256):
         tiles[i] = SHAPES["hatch"]
 
@@ -246,7 +246,7 @@ def build_tileset():
 PANEL_W, PANEL_H = 22, 24
 MARGIN_BEVEL = 2                     # speckle columns between margin and panel
 PLATFORMS = {
-    # name        cols rows  panel_x panel_y  colour_ram
+    # name        cols rows  panel_x panel_y  color_ram
     "ac6502": (32, 24, 5, 0, False),
     "vic20":  (22, 23, 0, 0, True),
     "c64":    (40, 25, 9, 0, True),
@@ -281,7 +281,7 @@ class Panel:
         self.put(x1, y1, COR_BR)
 
     def banner(self, y, s):
-        """Centre a string in a full-width band, ~~ ornaments either side."""
+        """Center a string in a full-width band, ~~ ornaments either side."""
         body = "~~ " + s + " ~~"
         self.text((PANEL_W - len(body)) // 2, y, body)
 
@@ -298,7 +298,7 @@ def play_panel():
     p.text(11, 9, "HIGHSCORE")
     p.text(12, 10, "0010000")
     p.text(14, 11, "L01")
-    p.frame(9, 14, 13, 20)               # NEXT, unlabelled; tile column 11
+    p.frame(9, 14, 13, 20)               # NEXT, unlabeled; tile column 11
     p.frame(15, 14, 21, 20)              # LEVEL
     p.text(16, 15, "LEVEL")
     p.text(18, 17, "0")                  # tens
@@ -364,7 +364,7 @@ def flat(grid):
     return bytes(t for row in grid for t in row)
 
 
-# Tile group -> colour RAM, kept in step with data/tilecolor-*.inc
+# Tile group -> color RAM, kept in step with data/tilecolor-*.inc
 VIC_GROUP = [1, 1, 1, 1, 1, 1, 1, 1, 2, 7, 5, 3, 6, 4, 1, 2,
              1, 2, 5, 7, 6, 5, 2, 3, 7, 6, 4, 5, 2, 1, 1, 1]
 C64_GROUP = [1, 15, 1, 1, 1, 1, 1, 1, 2, 7, 5, 3, 6, 4, 1, 2,

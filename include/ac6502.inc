@@ -52,7 +52,7 @@
 ;   Otherwise a console check halts if no video/serial is found, then
 ;   the splash screen and boot menu are displayed.  ENTER launches
 ;   BASIC; ESC enters the Monitor.  A 5-second timeout auto-boots BASIC.
-;   The splash is drawn on whichever console is active — centred on the
+;   The splash is drawn on whichever console is active — centered on the
 ;   40-column screen, or left-aligned as plain text over serial.
 ;
 ;   GRACEFUL DEGRADATION
@@ -63,7 +63,7 @@
 ;   routines that move data report failure in the carry (CompactFlash, and
 ;   the NVRAM save slots).  The raw NVRAM pair RtcReadNVRAM / RtcWriteNVRAM
 ;   is the exception: it does not check, so test HW_RTC before calling it.
-;   The per-routine notes below say which behaviour each one has.
+;   The per-routine notes below say which behavior each one has.
 ;
 ;   CARTRIDGE SUPPORT
 ;   -----------------

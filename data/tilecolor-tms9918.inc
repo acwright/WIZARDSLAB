@@ -1,14 +1,14 @@
 ; =============================================================================
-;   tilecolor-tms9918.inc — TMS9918 Graphics I colour table
+;   tilecolor-tms9918.inc — TMS9918 Graphics I color table
 ; =============================================================================
 ;   Generated from SPEC.md section 4.3 and Appendix A. Spec-derived data, not
 ;   artwork: edit this file by hand, it is never overwritten by an editor
 ;   export. Tile groups 16-31 (tiles 128-255) are the margin artwork and their
-;   colours are the artist's to choose.
+;   colors are the artist's to choose.
 ; =============================================================================
 
 
-;   32 bytes -> VDP colour table. Each byte is (foreground << 4) | background;
+;   32 bytes -> VDP color table. Each byte is (foreground << 4) | background;
 ;   background is 1 (black) throughout, matching the backdrop register.
 
 TileColorTMS:

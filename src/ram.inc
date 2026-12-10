@@ -40,11 +40,11 @@ AnimStep:       .res 1                  ; Ring frame the shatter is showing,
 AnimSteps:      .res 1                  ; SHATTER_STEPS, or BLIP_STEPS when a
                                         ;   marked prism is blipping out along
                                         ;   with the rest (constants.inc)
-TintColor:      .res 1                  ; Colour key currently drawn WHITE — the
+TintColor:      .res 1                  ; Color key currently drawn WHITE — the
                                         ;   fireball flash (SPEC 4.6) — or
                                         ;   TINT_NONE. Read by HalPlotCell on
                                         ;   the Commodores and written to the
-                                        ;   VDP colour table on the AC6502;
+                                        ;   VDP color table on the AC6502;
                                         ;   HalColorFlash is the only thing that
                                         ;   sets it (hal.inc)
 PrismFrame:     .res 1                  ; Idle rotation frame, 0-3

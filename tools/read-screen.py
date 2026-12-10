@@ -6,8 +6,8 @@ you the game drew *something*; this tells you exactly which tile is in which
 cell, which is what an exit criterion can actually be checked against.
 
 Cells are matched by their 8x8 bitmap against data/tileset.bin. The potion
-groups share one bitmap per glyph and differ only in colour, so where a bitmap
-is ambiguous the cell's foreground colour picks between the candidates, via the
+groups share one bitmap per glyph and differ only in color, so where a bitmap
+is ambiguous the cell's foreground color picks between the candidates, via the
 platform's data/tilecolor-*.inc table.
 
     python3 tools/read-screen.py C64/WizardsLab-screenshot.png
@@ -45,7 +45,7 @@ PEPTO = {
 # The VIC-I's hues, sampled from xvic's own output rather than a palette file,
 # because that is what the screenshots are actually made of. Only 0-7 exist as
 # a foreground in hi-res text mode (SPEC 2.1, C.2), so the table stops there
-# and a cell can never be matched to a colour the VIC-20 cannot draw.
+# and a cell can never be matched to a color the VIC-20 cannot draw.
 VIC = {0: (0, 0, 0),        1: (255, 255, 255), 2: (146, 68, 23),
        3: (174, 253, 255),  4: (185, 95, 124),  5: (135, 225, 196),
        6: (68, 54, 150),    7: (255, 255, 180)}

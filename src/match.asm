@@ -2,10 +2,10 @@
 ;   match.asm — Wizards Lab, the match scanner
 ; =============================================================================
 ;   SPEC.md section 6. Four passes — horizontal, vertical, and both diagonals —
-;   each walking its axis and tracking a run colour and length. A run of three
+;   each walking its axis and tracking a run color and length. A run of three
 ;   or more sets the MARK bit for each of its cells.
 ;
-;   Colour comparison is the whole trick:
+;   Color comparison is the whole trick:
 ;
 ;       lda cell
 ;       and #COLOR_MASK         ; the low three bits are the glyph, ignore them
@@ -15,7 +15,7 @@
 ;   glyph decides what happens on removal, never whether cells match.
 ;
 ;   Wildcards (SPEC 6.3): a WILD cell continues any run. If the run has no
-;   colour yet it stays unset and is adopted from the first non-wild cell, so
+;   color yet it stays unset and is adopted from the first non-wild cell, so
 ;   one prism can close a red horizontal run and a blue vertical run at once.
 ;
 ;   THE FOUR PASSES ARE ONE LOOP. A line is a start cell and a step, and the
@@ -182,7 +182,7 @@ ScanEdgeColumn:
 ;   their own — a line that stopped at the first empty cell would never look
 ;   below the top of the pile at all, which is very nearly the whole board.
 ;
-;   A colour change ends the run and starts a new one at the cell that broke
+;   A color change ends the run and starts a new one at the cell that broke
 ;   it — the cell that broke a red run is the first cell of the blue one, and
 ;   any prisms that were riding the red run stay with the red run. SPEC 6.3
 ;   gives a wildcard to the run it is already in, not to both.
@@ -199,16 +199,16 @@ ScanLine:
   beq @Gap                      ; A hole breaks the run, not the line
   cmp #TILE_WALL
   beq @End                      ; A wall is where the line stops
-  and #COLOR_MASK               ; The colour key, glyph discarded (SPEC 4.2)
+  and #COLOR_MASK               ; The color key, glyph discarded (SPEC 4.2)
   cmp ScanColor
-  beq @Grow                     ; Same colour — the commonest case, first
+  beq @Grow                     ; Same color — the commonest case, first
   cmp #WILD_BASE
   beq @Grow                     ; A prism continues any run (SPEC 6.3)
 
-  tay                           ; A different colour. Park it: everything
+  tay                           ; A different color. Park it: everything
   lda ScanColor                 ;   below either adopts it or starts a run
   bmi @Adopt                    ;   with it. $FF is the only value here with
-                                ;   bit 7 set — colours are $40 to $70
+                                ;   bit 7 set — colors are $40 to $70
   lda ScanLen
   cmp #MATCH_MIN
   bcs @Close                    ; The run it broke was long enough to mark
@@ -216,7 +216,7 @@ ScanLine:
   sty ScanColor                 ; It was not, so no call and no marking: this
   lda #1                        ;   cell is simply the start of the next run.
   sta ScanLen                   ;   Five adjacent cells in six differ in
-  bne @Advance                  ;   colour, so this is the path that decides
+  bne @Advance                  ;   color, so this is the path that decides
                                 ;   what a scan costs
 @Adopt:
   sty ScanColor

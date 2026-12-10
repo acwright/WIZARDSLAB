@@ -95,7 +95,7 @@ FIELD_TILE = 160                        # What the field's 28 cells start as
 #
 # SEED_FRAME is what FrameCounter is set to before FIRE, so it is the whole
 # game: RngSeed spreads that one byte over both halves of the LFSR (rng.asm)
-# and every colour, every reagent and every piece follows from it. $C3 was
+# and every color, every reagent and every piece follows from it. $C3 was
 # picked by running the model of PieceGenerateNext in tools/playtest.py over
 # all 256 of them — it deals six reagents in its first eighteen pieces, one of
 # each kind, where most seeds deal two or three.
@@ -366,7 +366,7 @@ def aim(bd, bottom, rng):
     """Which column to drop this piece down.
 
     The flattest column, minus a bonus for landing the piece's bottom cell on
-    its own colour — the whole of the strategy, and enough of one that the well
+    its own color — the whole of the strategy, and enough of one that the well
     fills with runs and clears rather than growing straight up until the game
     ends. The roll only separates columns that are level with each other, and
     it is seeded, so the same game is played every run.
