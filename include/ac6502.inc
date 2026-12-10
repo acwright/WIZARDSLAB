@@ -71,7 +71,7 @@
 ;   The Kernal ($A000-$B7FF) and character set ($B800-$BFFF) remain
 ;   accessible.  Use KernalInit ($A078) to initialize all hardware and
 ;   return via RTS — interrupts are left disabled so the cart can set
-;   up its own handlers first.  See usage patterns in the BIOS README.
+;   up its own handlers first.  See usage patterns in the BIOS's docs/KERNAL.md.
 ;
 ;   IO_MODE
 ;   -------

@@ -103,7 +103,7 @@ Current file: WizardsLab.asm
 000000r 2               ;   The Kernal ($A000-$B7FF) and character set ($B800-$BFFF) remain
 000000r 2               ;   accessible.  Use KernalInit ($A078) to initialize all hardware and
 000000r 2               ;   return via RTS — interrupts are left disabled so the cart can set
-000000r 2               ;   up its own handlers first.  See usage patterns in the BIOS README.
+000000r 2               ;   up its own handlers first.  See usage patterns in the BIOS's docs/KERNAL.md.
 000000r 2               ;
 000000r 2               ;   IO_MODE
 000000r 2               ;   -------
