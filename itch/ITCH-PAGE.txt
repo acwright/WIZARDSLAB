@@ -194,7 +194,8 @@ a 27C128, a pair of 27C64s or a 28C256.
 
 >>B<< Running it:
 
-Try it in a browser on the AC6502 emulator: https://games.infinitetoken.com/6502/wizardslab
+Try it in a browser on the AC6502 emulator:
+https://emulator.ac6502.org/embed.html?cart=https://raw.githubusercontent.com/acwright/WIZARDSLAB/v1.0.0/AC6502/WizardsLab.crt&vdp=tms9918a
 
 Drag the .crt onto a running VICE window, or:
 
@@ -211,15 +212,38 @@ KungFu Flash / C64U — Use the WizardsLab-C64.crt file
 
 >>B<< How it was made:
 
-One source tree, three cartridges. Everything the game does is shared code;
-the only things that differ are four constants and seven routines behind a
-platform contract, so no game logic anywhere knows which machine it is on.
+Wizards Lab is written in 6502 assembly and built with the cc65 suite (ca65
+and ld65). One source tree builds all three cartridges.
 
-The VIC-20 set the shape of it. Its 22 columns are the playfield all three
-machines draw, its eight hi-res colors capped the palette at six potions plus
-white, and its ~1 KB of usable RAM is what the whole 557-byte memory layout was
-designed against. Designing for the tightest machine first is why the other two
-needed no compromises.
+The game itself (the board, the falling piece, matching, cascades, scoring
+and the sound sequences) is shared code that never touches the hardware.
+Under it, each machine supplies eight routines: set up the video, wait for
+the next frame, draw one tile, draw a whole screen, read the joystick and
+keyboard, tell NTSC from PAL, flash one color white for the fireball, and
+play a note. Porting the game to another 6502 machine means writing those
+eight routines, a cartridge header and a linker config.
+
+The VIC-20 was designed for first, because it is the tightest of the three.
+Its screen is 22 columns wide, so the playfield is 22 columns on every
+machine; the C64 and the AC6502 center it and fill the sides with brick. It
+has eight hi-res colors, which is why there are six potion colors plus white.
+Its character set has to live in RAM, which leaves the game a 1 KB block for
+its variables, so the whole game state fits in 528 bytes on all three
+machines.
+
+The AC6502's TMS9918A video chip shaped the tile numbering. It colors tiles
+in groups of eight, so each potion color owns a group of eight tiles and
+every glyph in that color sits inside it. A tile's color is part of its
+number: two tiles match when their numbers agree with the low three bits
+masked off. The board in memory holds tile numbers, so drawing it is a plain
+copy to the screen with no lookup.
+
+The artwork is drawn once, in a TMS9918 tile editor, and a script converts
+it for the two Commodores. The cover image on this page is drawn from the
+same tileset.
+
+A test plays the same game on all three machines in emulators and checks that
+they finish with the same board, cell for cell.
 
 Source, and the full design document — every rule, scoring table and level
 speed — at https://github.com/acwright/WIZARDSLAB

@@ -1451,11 +1451,11 @@ The two SID machines share even that, and differ only in the base address.
 | RNG seed, frame counter | 4 | |
 | State machine, flags | 8 | game state, play sub-state, region, redraw flag, the game-over screen's seconds and the frames of one ([§13.4](#134-gameover)) |
 | Audio state | 16 | 5 measured — the effect data is a step list in ROM ([§16](#16-audio)) and the driver is a cursor into it, so RAM holds the request, the effect playing, where in its list it is, the frames left in that step and the chime's transposition |
-| **Total** | **~570 bytes** | 526 measured — 43 zero page, 483 BSS; plus row-pointer tables in ROM |
+| **Total** | **~570 bytes** | 528 measured — 43 zero page, 485 BSS; plus row-pointer tables in ROM |
 
 Fits the VIC-20's constrained RAM with room to spare, which is the whole point
 of designing to the tightest target first. In practice the whole of BSS lands
-in the 1 KB at `$1000`–`$13FF` ([C.2](#c2-vic-20)) with 530 bytes still free,
+in the 1 KB at `$1000`–`$13FF` ([C.2](#c2-vic-20)) with 539 bytes still free,
 so the `$1C00`–`$1DFF` block that table earmarks for `DIRTY` is untouched and
 is spare capacity rather than a plan.
 
