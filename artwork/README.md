@@ -19,13 +19,13 @@ make artwork-check    # fail if data/ is behind the master
 
 The 22 × 24 panel only fits on a 24-row screen, so it is laid out there and
 everything else is derived: the VIC-20's screens are the same panel with row 23
-clipped, and the C64's are the master's 32 columns centred on 40 with its own
+clipped, and the C64's are the master's 32 columns centered on 40 with its own
 outermost margin column carried out to the edges. Both projects open by
 double-click in the desktop builds.
 
 > **`WizardsLab.vic20` is generated.** `make artwork` overwrites its charset
 > and both its screens from the master. Open it to *look* at the VIC-20's
-> colours; anything you draw in it is gone at the next import. Keeping the two
+> colors; anything you draw in it is gone at the next import. Keeping the two
 > in step by hand is what the import exists to avoid.
 
 ## Draw the tiles in TMS9918-EDITOR
@@ -35,25 +35,25 @@ bytes — 256 characters, 8 each, MSB leftmost. **So the tileset is drawn once,
 in Graphics I, and all three machines use the import verbatim.**
 
 Graphics I is the mode to draw it in because it is the one that *enforces* the
-rule the whole tile map is built on: colour is assigned per group of eight
-consecutive patterns, not per cell. Tiles 64–111 are the six potion colours,
-one group each, and every glyph of a colour lives inside its group. If the art
+rule the whole tile map is built on: color is assigned per group of eight
+consecutive patterns, not per cell. Tiles 64–111 are the six potion colors,
+one group each, and every glyph of a color lives inside its group. If the art
 reads correctly there, it reads correctly everywhere.
 
-`make artwork` checks the project's 32 group colours against
+`make artwork` checks the project's 32 group colors against
 `data/tilecolor-tms9918.inc` and tells you if they have drifted. The `.inc` is
-the authority — recolouring a group in the editor changes the preview, not the
+the authority — recoloring a group in the editor changes the preview, not the
 game.
 
 ## What VIC-EDITOR is for
 
-Checking that the six potion colours read against black in the VIC's eight
-hi-res colours, and that the panel still works with row 23 gone. Its settings
+Checking that the six potion colors read against black in the VIC's eight
+hi-res colors, and that the panel still works with row 23 gone. Its settings
 already match `VIC20-16K.cfg`: character base `$1400`, screen base `$1E00`,
 unexpanded, black screen and border, 22 × 23, 256 characters.
 
 **You should not need a C64 editor at all**, and there is no C64 project. The
-C64 uses the same tileset and the same derived panel; its colours come from
+C64 uses the same tileset and the same derived panel; its colors come from
 `data/tilecolor-c64.inc`, which is hand-authored from the spec.
 
 ## The layout the import expects
@@ -64,7 +64,7 @@ about what is drawn — it never names a tile, so the margins, the shelf and the
 field are all the artist's. What it does check:
 
 - the charset is 256 × 8 and both screens are the right size;
-- the colour groups match `data/tilecolor-tms9918.inc`;
+- the color groups match `data/tilecolor-tms9918.inc`;
 - the well interior (panel cols 1–6, rows 4–19) and the three NEXT cells are
   empty. **Anything left in them is reported, not removed.** Sample tiles in
   the well are useful while designing and harmless in the shipped image — code

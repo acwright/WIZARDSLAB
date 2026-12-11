@@ -33,11 +33,11 @@ disagree, one of them is wrong.
 The TMS9918 pattern format and the Commodore character format are the same
 thing: 256 characters, 8 bytes each, MSB leftmost, one bit per pixel. So
 **`tileset.bin` is a single 2048-byte file that all three platforms use
-verbatim.** Only the way a tile gets its colour differs, and that lives in the
+verbatim.** Only the way a tile gets its color differs, and that lives in the
 `.inc` tables, not the artwork.
 
 Which means: draw the tiles once, in **TMS9918-EDITOR**, in **Graphics I**
-mode. That mode is the one that enforces the 8-patterns-per-colour-group rule
+mode. That mode is the one that enforces the 8-patterns-per-color-group rule
 the whole tile map is built around (SPEC.md §4), so if the art works there it
 works everywhere. The same goes for the screens: 32 × 24 is the only one of the
 three grids that holds the whole 22 × 24 panel, so the panel is laid out there
@@ -52,17 +52,17 @@ too and the other two are derived from it.
 | File | Bytes | Source |
 |---|---|---|
 | `tileset.bin` | 2048 | The master's charset, verbatim |
-| `tilecolor-tms9918.inc` | 32 | SPEC.md §4.3 — VDP colour table, `(fg << 4) \| bg` |
-| `tilecolor-vic20.inc` | 256 | SPEC.md §4.3 — tile → colour RAM, values 0–7 only |
-| `tilecolor-c64.inc` | 256 | SPEC.md §4.3 — tile → colour RAM, values 0–15 |
+| `tilecolor-tms9918.inc` | 32 | SPEC.md §4.3 — VDP color table, `(fg << 4) \| bg` |
+| `tilecolor-vic20.inc` | 256 | SPEC.md §4.3 — tile → color RAM, values 0–7 only |
+| `tilecolor-c64.inc` | 256 | SPEC.md §4.3 — tile → color RAM, values 0–15 |
 
 The two CBM tables are identical for tiles 0–127 except where the VIC has no
-equivalent colour (there is no gray, so group 1 — the dim frame — renders the
+equivalent color (there is no gray, so group 1 — the dim frame — renders the
 same white as group 0 there), and diverge freely in groups 16–31.
 
-> TMS9918-EDITOR can also export the colour table, but **do not** use it here —
+> TMS9918-EDITOR can also export the color table, but **do not** use it here —
 > `tilecolor-tms9918.inc` is the authority and is what the AC6502 build
-> includes. Set the group colours in the editor so the art previews correctly;
+> includes. Set the group colors in the editor so the art previews correctly;
 > `make artwork` will tell you if the two have drifted apart. If they ever
 > disagree, SPEC.md wins.
 
@@ -81,14 +81,14 @@ drawn by code, which is why the layouts live here.
 | `screen-play-vic20-color.bin` | 506 | The above through `tilecolor-vic20.inc` |
 | `screen-title-vic20.bin` | 506 | as above |
 | `screen-title-vic20-color.bin` | 506 | as above |
-| `screen-play-c64.bin` | 1000 | Master centred on 40 × 25, edge column carried out |
+| `screen-play-c64.bin` | 1000 | Master centered on 40 × 25, edge column carried out |
 | `screen-play-c64-color.bin` | 1000 | The above through `tilecolor-c64.inc` |
 | `screen-title-c64.bin` | 1000 | as above |
 | `screen-title-c64-color.bin` | 1000 | as above |
 
 The two segments are separate files because the game blits them as two images.
 
-**Panel offsets.** The 22 × 24 panel is horizontally centred on each machine
+**Panel offsets.** The 22 × 24 panel is horizontally centered on each machine
 and **top aligned on all three** (`PANEL_Y = 0`):
 
 | Platform | Screen | Panel origin | Vertical fit |
@@ -124,7 +124,7 @@ art at all:
 
 - A 5 × 7 font in tile groups 2–6, so score, level and labels read.
 - Frame pieces in group 0, copied into group 1 as the dim weight.
-- Six identical potion vials, one per colour group, plus a fireball, bolt,
+- Six identical potion vials, one per color group, plus a fireball, bolt,
   bomb and star that differ by gross silhouette — round, diagonal, round-with-
   a-fuse, radial — which is what SPEC.md §A.2 asks of the real art.
 - A white prism in group 14 and a petrified set in group 15.
