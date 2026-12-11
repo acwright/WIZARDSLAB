@@ -77,7 +77,7 @@ platform's convention; its emulator takes it as it is.
 
 **The AC6502 file runs on every AC6502**, unchanged, whichever video card it
 has: a TMS9918A with BIOS 1.x, or an AC6502-PICOVDP with BIOS 2.x. The command in
-the table boots the TMS9918A. For the PICOVDP with BIOS 2.0, which needs
+the table boots the TMS9918A. For the PICOVDP with BIOS 2.x, which needs
 AC6502-EMULATOR 3.1 or later:
 
 ```bash
@@ -242,8 +242,8 @@ For the containers that carry their own load address, see
 
 ```bash
 # AC6502 — https://github.com/AC6502/AC6502-EMULATOR
-6502 run --cart AC6502/WizardsLab.crt                 # TMS9918A, BIOS 1.6
-6502 run --vdp picovdp --cart AC6502/WizardsLab.crt   # AC6502-PICOVDP, BIOS 2.0
+6502 run --cart AC6502/WizardsLab.crt                 # TMS9918A, BIOS 1.x
+6502 run --vdp picovdp --cart AC6502/WizardsLab.crt   # AC6502-PICOVDP, BIOS 2.x
 
 # VIC-20 — VICE
 xvic -cartA VIC20/WizardsLab-blk5.crt -cart6 VIC20/WizardsLab-blk3.crt
@@ -392,9 +392,12 @@ src/               Shared game code. Identical on all four machines.
 
 artwork/           Editor projects — the drawn master; see artwork/README.md
 data/              Tileset, screens and color tables — see data/README.md
-docs/              The screenshots at the top of this file; make screenshots
+docs/              The screenshots at the top of this file (make screenshots),
+                   and CONTRIBUTING.md
 include/           Platform hardware definitions, and sid.inc — the SID
-                   register writes, shared by the two machines that have one
+                   register writes, shared by the two machines that have one.
+                   ac6502.inc is a frozen copy of the AC6502's BIOS 1.6
+                   include: a BIOS release doesn't update it
 tools/             import-artwork.py, the master -> data/ pipeline
                    read-screen.py, a screenshot -> the name table
                    playtest.py, a scripted game -> assertions about RAM
@@ -465,6 +468,13 @@ under another name, so the fireball's flash is one palette write on the VC83,
 as it is one color-table byte on the AC6502. The screen is the C64's 40 × 25
 grid, so the C64's screen images serve unchanged. See D27 in
 [DECISIONS.md](DECISIONS.md).
+
+---
+
+## Contributing
+
+[docs/CONTRIBUTING.md](docs/CONTRIBUTING.md) covers changing the game: what you need, the files the tools make, and
+the checks to run before sending a change.
 
 ---
 
