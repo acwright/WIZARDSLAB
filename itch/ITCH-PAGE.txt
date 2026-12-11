@@ -113,7 +113,7 @@ Visibility & access
 Metadata — the "More information" table on the finished page
     Average session ......... A few minutes         (level 16 arrives ~10 min)
     Languages ............... English
-    Inputs .................. Keyboard, Joystick / Gamepad (any)
+    Inputs .................. Keyboard, Joystick
     Multiplayer ............. no — leave unticked
     Player count ............ Single player
     Accessibility ........... leave blank; nothing here is configurable, and
@@ -121,9 +121,10 @@ Metadata — the "More information" table on the finished page
                               claim color-blind friendliness
 
     AI disclosure ........... AI Assisted — Code
+    Homepage link ........... https://ac6502.org
 
-    There is no field for a source-code link. The GitHub URL is at the end of
-    the description, which is where itch expects it.
+    The source code has no link field of its own. The GitHub URL is at the
+    end of the description.
 
 
 -------------------------------------------------------------------------------
