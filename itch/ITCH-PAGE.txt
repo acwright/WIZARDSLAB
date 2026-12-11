@@ -12,7 +12,7 @@ once the project kind is set, so this is grouped by what the field *is* rather
 than by where it sits on the page today. Nothing here needs a paid account.
 
   1. The form
-  2. The description, paste-ready
+  2. The description: DESCRIPTION.html
   3. The theme
   4. The images
   5. The download
@@ -123,134 +123,23 @@ Metadata — the "More information" table on the finished page
     AI disclosure ........... AI Assisted — Code
 
     There is no field for a source-code link. The GitHub URL is at the end of
-    the description body below, which is where itch expects it.
+    the description, which is where itch expects it.
 
 
 -------------------------------------------------------------------------------
-2. THE DESCRIPTION, PASTE-READY
+2. THE DESCRIPTION
 -------------------------------------------------------------------------------
 
-Paste the block between the rules into itch's description editor. The lines
-marked >>B<< are the section labels: set each one in bold after pasting and
-delete the marker. Bullets are the ones marked with a dash. Each run of short
-"name — value" lines (the controls, the commands) is one paragraph with a line
-break per line, not a paragraph per line.
+The description is itch/DESCRIPTION.html, the one copy of it.
 
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+In the description editor, switch to HTML (the "<>" or "Edit HTML" toggle),
+select all, and paste the whole file in. It uses only plain tags:
+paragraphs, bold, links, bullet lists, line breaks, and code for the
+emulator commands. Each paragraph is one line, so no line break in the file
+can turn into a break on the page.
 
-Potions rain down from the shelves of a wizard's laboratory in vials of six
-colors. Line up three or more of a color — horizontally, vertically or
-diagonally — and they react and vanish, dropping whatever sat above them into
-new arrangements.
-
-Among the potions fall the arcane reagents: fireballs, bolts, bombs, stars and
-prisms. Placed well, they set each other off, and a single piece can unravel
-half the board.
-
-Wizards Lab is a 16 KB cartridge for three 8-bit machines — the Commodore 64,
-the Commodore VIC-20 and the AC6502 — written in 6502 assembly. Same playfield,
-same tiles, same timing, on all three.
-
-This is a cartridge for real machines and their emulators. The download has a
-file to load for each machine, and raw ROM images to burn to an EPROM and play
-on the real thing.
-
->>B<< Rules:
-
-Tiles match on color. The glyph on a tile decides what happens when it clears.
-A red potion, a red fireball and a red star are all "red" — so every reagent is
-aimed exactly like the potion it resembles, and you choose when to set it off.
-
-- Fireball — destroys every tile of its own color, board wide
-- Bolt — clears its whole row and column, up to 21 cells
-- Bomb — clears the 3 × 3 around it
-- Star — doubles the whole cascade's score, up to ×8
-- Prism — wildcard, matches any color
-
-A reagent caught in another reagent's blast goes off too!
-
->>B<< Controls:
-
-Rotate — joystick up, or W, or cursor up
-Move — joystick left and right, or A and D, or the cursor keys
-Soft drop — joystick down, or S, or cursor down
-Rotate back — fire, or Q, or SPACE
-Pause — P
-Start — fire, or SPACE, or RETURN
-
-Joysticks are Atari 2600 compatible — port 2 on the C64.
-
->>B<< What is in the download:
-
-run/ — load these. One file per machine, the load address carried inside it.
-
-- WizardsLab-C64.crt — Commodore 64
-- WizardsLab-VIC20.crt — VIC-20
-- WizardsLab-VIC20.prg — VIC-20 prg (32k RAM)
-- WizardsLab-AC6502.crt — AC6502
-
-eprom/ — burn these. Raw ROM images, named for their size and load address, for
-a 27C128, a pair of 27C64s or a 28C256.
-
->>B<< Running it:
-
-Try it in a browser on the AC6502 emulator:
-https://emulator.ac6502.org/embed.html?cart=https://raw.githubusercontent.com/acwright/WIZARDSLAB/v1.0.0/AC6502/WizardsLab.crt&vdp=tms9918a
-
-Drag the .crt onto a running VICE window, or:
-
-Commodore 64 — x64sc -cartcrt WizardsLab-C64.crt
-VIC-20 — xvic -cartcrt WizardsLab-VIC20.crt
-AC6502 — 6502 run --cart WizardsLab-AC6502.crt
-AC6502 with an AC6502-PICOVDP — 6502 run --vdp picovdp --cart WizardsLab-AC6502.crt
-
-x64sc and xvic are VICE — https://vice-emu.sourceforge.io/
-The AC6502 emulator — https://emulator.ac6502.org
-
-VIC-20 Penultimate Cart or sd2iec — Use the WizardsLab-VIC20.prg file (32k RAM)
-KungFu Flash / C64U — Use the WizardsLab-C64.crt file
-
->>B<< How it was made:
-
-Wizards Lab is written in 6502 assembly and built with the cc65 suite (ca65
-and ld65). One source tree builds all three cartridges.
-
-The game itself (the board, the falling piece, matching, cascades, scoring
-and the sound sequences) is shared code that never touches the hardware.
-Under it, each machine supplies eight routines: set up the video, wait for
-the next frame, draw one tile, draw a whole screen, read the joystick and
-keyboard, tell NTSC from PAL, flash one color white for the fireball, and
-play a note. Porting the game to another 6502 machine means writing those
-eight routines, a cartridge header and a linker config.
-
-The VIC-20 was designed for first, because it is the tightest of the three.
-Its screen is 22 columns wide, so the playfield is 22 columns on every
-machine; the C64 and the AC6502 center it and fill the sides with brick. It
-has eight hi-res colors, which is why there are six potion colors plus white.
-Its character set has to live in RAM, which leaves the game a 1 KB block for
-its variables, so the whole game state fits in 528 bytes on all three
-machines.
-
-The AC6502's TMS9918A video chip shaped the tile numbering. It colors tiles
-in groups of eight, so each potion color owns a group of eight tiles and
-every glyph in that color sits inside it. A tile's color is part of its
-number: two tiles match when their numbers agree with the low three bits
-masked off. The board in memory holds tile numbers, so drawing it is a plain
-copy to the screen with no lookup.
-
-The artwork is drawn once, in a TMS9918 tile editor, and a script converts
-it for the two Commodores. The cover image on this page is drawn from the
-same tileset.
-
-A test plays the same game on all three machines in emulators and checks that
-they finish with the same board, cell for cell.
-
-Source, and the full design document — every rule, scoring table and level
-speed — at https://github.com/acwright/WIZARDSLAB
-
-MIT licensed.
-
-- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Pasting into the visual editor instead loses the links and the bold, and
+breaks the paragraphs, which is why there is no plain-text copy here.
 
 
 -------------------------------------------------------------------------------

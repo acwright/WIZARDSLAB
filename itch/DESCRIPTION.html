@@ -1,0 +1,70 @@
+<p>Potions rain down from the shelves of a wizard's laboratory in vials of six colors. Line up three or more of a color — horizontally, vertically or diagonally — and they react and vanish, dropping whatever sat above them into new arrangements.</p>
+
+<p>Among the potions fall the arcane reagents: fireballs, bolts, bombs, stars and prisms. Placed well, they set each other off, and a single piece can unravel half the board.</p>
+
+<p>Wizards Lab is a 16 KB cartridge for three 8-bit machines — the Commodore 64, the Commodore VIC-20 and the AC6502 — written in 6502 assembly. Same playfield, same tiles, same timing, on all three.</p>
+
+<p>This is a cartridge for real machines and their emulators. The download has a file to load for each machine, and raw ROM images to burn to an EPROM and play on the real thing.</p>
+
+<p><strong>Rules:</strong></p>
+
+<p>Tiles match on color. The glyph on a tile decides what happens when it clears. A red potion, a red fireball and a red star are all "red" — so every reagent is aimed exactly like the potion it resembles, and you choose when to set it off.</p>
+
+<ul>
+<li>Fireball — destroys every tile of its own color, board wide</li>
+<li>Bolt — clears its whole row and column, up to 21 cells</li>
+<li>Bomb — clears the 3 × 3 around it</li>
+<li>Star — doubles the whole cascade's score, up to ×8</li>
+<li>Prism — wildcard, matches any color</li>
+</ul>
+
+<p>A reagent caught in another reagent's blast goes off too!</p>
+
+<p><strong>Controls:</strong></p>
+
+<p>Rotate — joystick up, or W, or cursor up<br>Move — joystick left and right, or A and D, or the cursor keys<br>Soft drop — joystick down, or S, or cursor down<br>Rotate back — fire, or Q, or SPACE<br>Pause — P<br>Start — fire, or SPACE, or RETURN</p>
+
+<p>Joysticks are Atari 2600 compatible — port 2 on the C64.</p>
+
+<p><strong>What is in the download:</strong></p>
+
+<p>run/ — load these. One file per machine, the load address carried inside it.</p>
+
+<ul>
+<li>WizardsLab-C64.crt — Commodore 64</li>
+<li>WizardsLab-VIC20.crt — VIC-20</li>
+<li>WizardsLab-VIC20.prg — VIC-20 prg (32k RAM)</li>
+<li>WizardsLab-AC6502.crt — AC6502</li>
+</ul>
+
+<p>eprom/ — burn these. Raw ROM images, named for their size and load address, for a 27C128, a pair of 27C64s or a 28C256.</p>
+
+<p><strong>Running it:</strong></p>
+
+<p><a href="https://emulator.ac6502.org/embed.html?cart=https://raw.githubusercontent.com/acwright/WIZARDSLAB/v1.0.0/AC6502/WizardsLab.crt&amp;vdp=tms9918a">Try it in a browser on the AC6502 emulator</a></p>
+
+<p>Drag the .crt onto a running VICE window, or:</p>
+
+<p>Commodore 64 — <code>x64sc -cartcrt WizardsLab-C64.crt</code><br>VIC-20 — <code>xvic -cartcrt WizardsLab-VIC20.crt</code><br>AC6502 — <code>6502 run --cart WizardsLab-AC6502.crt</code><br>AC6502 with an AC6502-PICOVDP — <code>6502 run --vdp picovdp --cart WizardsLab-AC6502.crt</code></p>
+
+<p>x64sc and xvic are <a href="https://vice-emu.sourceforge.io/">VICE</a>. The 6502 command is the <a href="https://emulator.ac6502.org">AC6502 emulator</a>.</p>
+
+<p>VIC-20 Penultimate Cart or sd2iec — use the WizardsLab-VIC20.prg file (32k RAM)<br>KungFu Flash / C64U — use the WizardsLab-C64.crt file</p>
+
+<p><strong>How it was made:</strong></p>
+
+<p>Wizards Lab is written in 6502 assembly and built with the cc65 suite (ca65 and ld65). One source tree builds all three cartridges.</p>
+
+<p>The game itself (the board, the falling piece, matching, cascades, scoring and the sound sequences) is shared code that never touches the hardware. Under it, each machine supplies eight routines: set up the video, wait for the next frame, draw one tile, draw a whole screen, read the joystick and keyboard, tell NTSC from PAL, flash one color white for the fireball, and play a note. Porting the game to another 6502 machine means writing those eight routines, a cartridge header and a linker config.</p>
+
+<p>The VIC-20 was designed for first, because it is the tightest of the three. Its screen is 22 columns wide, so the playfield is 22 columns on every machine; the C64 and the AC6502 center it and fill the sides with brick. It has eight hi-res colors, which is why there are six potion colors plus white. Its character set has to live in RAM, which leaves the game a 1 KB block for its variables, so the whole game state fits in 528 bytes on all three machines.</p>
+
+<p>The AC6502's TMS9918A video chip shaped the tile numbering. It colors tiles in groups of eight, so each potion color owns a group of eight tiles and every glyph in that color sits inside it. A tile's color is part of its number: two tiles match when their numbers agree with the low three bits masked off. The board in memory holds tile numbers, so drawing it is a plain copy to the screen with no lookup.</p>
+
+<p>The artwork is drawn once, in a TMS9918 tile editor, and a script converts it for the two Commodores. The cover image on this page is drawn from the same tileset.</p>
+
+<p>A test plays the same game on all three machines in emulators and checks that they finish with the same board, cell for cell.</p>
+
+<p>Source, and the full design document — every rule, scoring table and level speed — at <a href="https://github.com/acwright/WIZARDSLAB">github.com/acwright/WIZARDSLAB</a>.</p>
+
+<p>MIT licensed.</p>
