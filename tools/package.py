@@ -251,7 +251,7 @@ RUNNING IT
 ----------
 
 VICE is at https://vice-emu.sourceforge.io/ ; the AC6502 emulator is at
-https://github.com/acwright/6502-EMULATOR
+https://github.com/AC6502/AC6502-EMULATOR
 
   Commodore 64      x64sc -cartcrt run/WizardsLab-C64.crt
   Commodore VIC-20  xvic -cartcrt run/WizardsLab-VIC20.crt

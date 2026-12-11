@@ -19,7 +19,7 @@ all: $(PLATFORMS)
 export DEBUG
 
 # The AC6502 cartridge runs on either video card — a TMS9918A with BIOS 1.x or
-# a 6502-PICOVDP with BIOS 2.x — so its tests run on both. CARDS narrows
+# an AC6502-PICOVDP with BIOS 2.x — so its tests run on both. CARDS narrows
 # `make playtest` and `make crosscheck` to one (make CARDS=picovdp playtest);
 # CARD picks the card for `make run-AC6502` and narrows `make smoke-AC6502`.
 # See AC6502/Makefile.

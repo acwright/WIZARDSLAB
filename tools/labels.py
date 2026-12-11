@@ -10,7 +10,7 @@ any size, and the words are outlines, so no font is needed to open or print one.
 
 The sizes are labels/labels.json's. What the labels borrow is in labels/art/:
 the A.C. Wright Design circle from the boards, the AC6502's cartridge symbols
-(6502-VCS generates them) and two fonts, each with its license.
+(AC6502-VCS generates them) and two fonts, each with its license.
 
 Outputs, all under labels/:
 

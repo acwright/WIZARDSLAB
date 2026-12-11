@@ -121,7 +121,7 @@ def require_emulator(minimum=(3, 1, 0)):
         sys.exit("no 6502 emulator on the PATH")
     m = re.search(r"(\d+)\.(\d+)\.(\d+)", out)
     if not m or tuple(map(int, m.groups())) < minimum:
-        sys.exit(f"6502-EMULATOR {'.'.join(map(str, minimum))} or later is "
+        sys.exit(f"AC6502-EMULATOR {'.'.join(map(str, minimum))} or later is "
                  f"needed to run on both video cards; this is "
                  f"{out.strip() or 'unknown'}")
     return m.group(0)
@@ -274,7 +274,7 @@ def show(well):
 
 def main():
     os.chdir(ROOT)
-    print(f"crosscheck: AC6502 on {CARD}, 6502-EMULATOR {require_emulator()}")
+    print(f"crosscheck: AC6502 on {CARD}, AC6502-EMULATOR {require_emulator()}")
     state, board, score, level, nxt, band = ac6502_board()
     wells = {"AC6502": board_well(board)}
     scores = {"AC6502": unbcd(score)}

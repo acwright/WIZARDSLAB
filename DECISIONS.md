@@ -334,7 +334,7 @@ the implementation ones that SPEC.md does not cover.
   first thing they ever hear. The three ambience ids moved up to 14-16 to make
   room, which is the whole cost of the ordering being meaningful.
 - **D26 — One AC6502 cartridge serves both video cards.** The same image runs
-  unchanged on a TMS9918A with BIOS 1.x and on a 6502-PICOVDP with BIOS 2.x,
+  unchanged on a TMS9918A with BIOS 1.x and on an AC6502-PICOVDP with BIOS 2.x,
   and it stays that way. It can, because it asks the machine for almost
   nothing: the tiles are its own, uploaded from the cartridge's `TILES`
   segment, so it never reads the 1.x character set at `$B800` (Kernal code on

@@ -1,7 +1,7 @@
 WIZARDS LAB
 ===========
 
-A falling-block match-three game for the [AC6502](https://github.com/acwright/6502-ACE),
+A falling-block match-three game for the [AC6502](https://github.com/AC6502/AC6502-ACE),
 the Commodore VIC-20 and the Commodore 64 — one game, three 16 KB cartridges,
 written in 6502 assembly. It also runs on the
 [VC83](https://github.com/willisblackburn/vc83computer), Willis Blackburn's
@@ -76,9 +76,9 @@ the artwork, and the container holds both. The AC6502's image is raw by that
 platform's convention; its emulator takes it as it is.
 
 **The AC6502 file runs on every AC6502**, unchanged, whichever video card it
-has: a TMS9918A with BIOS 1.x, or a 6502-PICOVDP with BIOS 2.x. The command in
+has: a TMS9918A with BIOS 1.x, or an AC6502-PICOVDP with BIOS 2.x. The command in
 the table boots the TMS9918A. For the PICOVDP with BIOS 2.0, which needs
-6502-EMULATOR 3.1 or later:
+AC6502-EMULATOR 3.1 or later:
 
 ```bash
 6502 run --vdp picovdp --cart WizardsLab-AC6502.crt
@@ -241,9 +241,9 @@ For the containers that carry their own load address, see
 [Download and play](#download-and-play).
 
 ```bash
-# AC6502 — https://github.com/acwright/6502-EMULATOR
+# AC6502 — https://github.com/AC6502/AC6502-EMULATOR
 6502 run --cart AC6502/WizardsLab.crt                 # TMS9918A, BIOS 1.6
-6502 run --vdp picovdp --cart AC6502/WizardsLab.crt   # 6502-PICOVDP, BIOS 2.0
+6502 run --vdp picovdp --cart AC6502/WizardsLab.crt   # AC6502-PICOVDP, BIOS 2.0
 
 # VIC-20 — VICE
 xvic -cartA VIC20/WizardsLab-blk5.crt -cart6 VIC20/WizardsLab-blk3.crt
@@ -253,7 +253,7 @@ x64sc -cart16 C64/WizardsLab.crt
 ```
 
 The AC6502 cartridge runs unchanged on a TMS9918A with BIOS 1.x and on a
-6502-PICOVDP with BIOS 2.x; the second line needs 6502-EMULATOR 3.1 or later.
+AC6502-PICOVDP with BIOS 2.x; the second line needs AC6502-EMULATOR 3.1 or later.
 `make run-AC6502` boots the TMS9918A, and `make run-AC6502 CARD=picovdp` the
 PICOVDP.
 
@@ -284,7 +284,7 @@ the floor are all assertions about numbers rather than about pixels. It also
 writes boards into RAM to order, which is how the match scanner, the clears and
 the falling pile are checked — including one board read back out of the video
 chip to prove that what the game believes is also what is on the screen.
-It runs once per video card, the TMS9918A and then the 6502-PICOVDP, and
+It runs once per video card, the TMS9918A and then the AC6502-PICOVDP, and
 `make CARDS=picovdp playtest` runs one. Both it and `make crosscheck` build the
 DEBUG cartridge over `AC6502/WizardsLab.crt`, so run `make` afterwards before
 committing.
@@ -357,7 +357,7 @@ build output under each platform directory unchanged.
 
 | Machine | Label | Where the size comes from |
 |---|---|---|
-| AC6502 | 76.2 × 38.1 mm, corners R3 | The [6502-VCS](https://github.com/acwright/6502-VCS) Cart Shell's label template |
+| AC6502 | 76.2 × 38.1 mm, corners R3 | The [AC6502-VCS](https://github.com/AC6502/AC6502-VCS) Cart Shell's label template |
 | C64 | 55 × 18 mm, corners R3 | The case of [KEY2USB](https://github.com/acwright/KEY2USB), a C64 cartridge |
 | VIC-20 | 100 × 13 mm, corners R1.5 | **Unconfirmed:** scaled off a photograph of a shell. Measure yours first |
 

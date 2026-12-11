@@ -84,7 +84,7 @@ def require_emulator(minimum=(3, 1, 0)):
         sys.exit("no 6502 emulator on the PATH")
     m = re.search(r"(\d+)\.(\d+)\.(\d+)", out)
     if not m or tuple(map(int, m.groups())) < minimum:
-        sys.exit(f"6502-EMULATOR {'.'.join(map(str, minimum))} or later is "
+        sys.exit(f"AC6502-EMULATOR {'.'.join(map(str, minimum))} or later is "
                  f"needed to run on both video cards; this is "
                  f"{out.strip() or 'unknown'}")
     return m.group(0)
@@ -92,7 +92,7 @@ def require_emulator(minimum=(3, 1, 0)):
 
 require_free_port(PORT)
 EMULATOR = require_emulator()
-print(f"playtest: AC6502 on {CARD}, 6502-EMULATOR {EMULATOR}")
+print(f"playtest: AC6502 on {CARD}, AC6502-EMULATOR {EMULATOR}")
 
 proc = subprocess.Popen(
     ["6502", "run", "--headless", "--console", "video", "--pause",

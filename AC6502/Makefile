@@ -35,7 +35,7 @@ view: build
 	hexdump -C $(TARGET).crt
 
 # The same cartridge runs on either video card: a TMS9918A with BIOS 1.x, or a
-# 6502-PICOVDP with BIOS 2.x. CARD picks the one to run on, and with it the
+# AC6502-PICOVDP with BIOS 2.x. CARD picks the one to run on, and with it the
 # BIOS the emulator boots (1.6 or 2.0). Naming it keeps a change in the
 # emulator's default from changing what gets run.
 CARD ?= tms9918a

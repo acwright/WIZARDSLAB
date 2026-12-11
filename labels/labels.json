@@ -4,7 +4,7 @@
  "labels": {
   "AC6502": {"size": [76.2, 38.1], "radius": 3, "safe": 2, "strip": 11.2, "gap": 0.6,
              "symbols": ["TMS or VDP", "JOY or KEY", "SID outline"], "confirmed": true,
-             "from": "6502-VCS, CAD/Parts/Cart Shell/Cart Label Template.svg, with its strip for the cartridge symbols"},
+             "from": "AC6502-VCS, CAD/Parts/Cart Shell/Cart Label Template.svg, with its strip for the cartridge symbols"},
   "C64": {"size": [55, 18], "radius": 3, "safe": 1.2, "confirmed": true,
           "from": "KEY2USB's C64 cartridge case, CAD/Case/Top.stl: the label sits inside its 0.8 mm groove, and KEY2USB's own label is this size"},
   "VIC20": {"size": [100, 13], "radius": 1.5, "safe": 1.2, "confirmed": false,
