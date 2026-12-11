@@ -28,7 +28,7 @@ Title
 
 Project URL
     wizards-lab
-    -> https://acwright.itch.io/wizards-lab
+    -> https://acwrightdesign.itch.io/wizards-lab
 
 Short description / tagline               (shown under the title, ~140 chars)
     Match potions by color, set the reagents off. One 16 KB cartridge for
@@ -120,8 +120,10 @@ Metadata — the "More information" table on the finished page
                               the six potion colors are the game, so do not
                               claim color-blind friendliness
 
-    There is no field for a source-code link. The GitHub URL is in the
-    description body below, twice, which is where itch expects it.
+    AI disclosure ........... AI Assisted — Code
+
+    There is no field for a source-code link. The GitHub URL is at the end of
+    the description body below, which is where itch expects it.
 
 
 -------------------------------------------------------------------------------
@@ -129,8 +131,10 @@ Metadata — the "More information" table on the finished page
 -------------------------------------------------------------------------------
 
 Paste the block between the rules into itch's description editor. The lines
-marked >>H<< are headings — style them as such after pasting and delete the
-marker. Bullets are the ones marked with a dash.
+marked >>B<< are the section labels: set each one in bold after pasting and
+delete the marker. Bullets are the ones marked with a dash. Each run of short
+"name — value" lines (the controls, the commands) is one paragraph with a line
+break per line, not a paragraph per line.
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 
@@ -147,17 +151,13 @@ Wizards Lab is a 16 KB cartridge for three 8-bit machines — the Commodore 64,
 the Commodore VIC-20 and the AC6502 — written in 6502 assembly. Same playfield,
 same tiles, same timing, on all three.
 
-This is a cartridge, not a browser game — but it is one file per machine and
-it loads like anything else. Drag the .crt onto VICE, or drop it on the SD card
-of a C64 Ultimate, an Ultimate II+ or a VIC-20 Final Expansion 3 and pick it
-from the file browser. VIC-20 owners with an sd2iec or a 1541 want the .prg
-instead — same game, loaded as a program. Raw ROM images are in the same
-download for anyone burning an EPROM.
+This is a cartridge for real machines and their emulators. The download has a
+file to load for each machine, and raw ROM images to burn to an EPROM and play
+on the real thing.
 
->>H<< The one rule worth knowing
+>>B<< Rules:
 
 Tiles match on color. The glyph on a tile decides what happens when it clears.
-
 A red potion, a red fireball and a red star are all "red" — so every reagent is
 aimed exactly like the potion it resembles, and you choose when to set it off.
 
@@ -167,10 +167,9 @@ aimed exactly like the potion it resembles, and you choose when to set it off.
 - Star — doubles the whole cascade's score, up to ×8
 - Prism — wildcard, matches any color
 
-A reagent caught in another reagent's blast goes off too. That is where the
-game lives.
+A reagent caught in another reagent's blast goes off too!
 
->>H<< Controls
+>>B<< Controls:
 
 Rotate — joystick up, or W, or cursor up
 Move — joystick left and right, or A and D, or the cursor keys
@@ -181,54 +180,36 @@ Start — fire, or SPACE, or RETURN
 
 Joysticks are Atari 2600 compatible — port 2 on the C64.
 
->>H<< What is in the download
+>>B<< What is in the download:
 
 run/ — load these. One file per machine, the load address carried inside it.
 
 - WizardsLab-C64.crt — Commodore 64
-- WizardsLab-VIC20.crt — VIC-20, both blocks in the one file
-- WizardsLab-VIC20.prg — VIC-20 from a disk drive, see below
+- WizardsLab-VIC20.crt — VIC-20
+- WizardsLab-VIC20.prg — VIC-20 prg (32k RAM)
 - WizardsLab-AC6502.crt — AC6502
 
 eprom/ — burn these. Raw ROM images, named for their size and load address, for
 a 27C128, a pair of 27C64s or a 28C256.
 
->>H<< Running it
+>>B<< Running it:
+
+Try it in a browser on the AC6502 emulator: https://games.infinitetoken.com/6502/wizardslab
 
 Drag the .crt onto a running VICE window, or:
 
 Commodore 64 — x64sc -cartcrt WizardsLab-C64.crt
-
 VIC-20 — xvic -cartcrt WizardsLab-VIC20.crt
-
 AC6502 — 6502 run --cart WizardsLab-AC6502.crt
-
-The AC6502 file runs unchanged on every AC6502: a TMS9918A with BIOS 1.x, or a
-6502-PICOVDP with BIOS 2.x. The line above boots the TMS9918A; to boot the
-PICOVDP with BIOS 2.0 (6502-EMULATOR 3.1 or later):
-
-AC6502 — 6502 run --vdp picovdp --cart WizardsLab-AC6502.crt
-
-On a C64 Ultimate, an Ultimate II+ or a VIC-20 Final Expansion 3, copy run/ to
-the SD card and pick the .crt from the file browser.
-
-VIC-20 FROM A DISK DRIVE — take WizardsLab-VIC20.prg. A .crt only means
-something to hardware that emulates cartridge ROM; an sd2iec, the SD side of a
-Penultimate Cartridge or a real 1541 is a disk drive, and a cartridge has to be
-ROM in the address space at reset. The .prg is the same 16 KB as a program that
-copies itself into place and starts. SET THE MEMORY TO 32K OR 35K FIRST — the
-two blocks have to have somewhere to land, and that is the one thing that
-catches people out.
-
-One file per machine, including the VIC-20. Its 16 KB is two 8 KB blocks at
-different addresses — BLK5 at $A000 holds the code, BLK3 at $6000 the artwork —
-and both are inside the one .crt. They are separate files only in eprom/, where
-they are two separate chips.
+AC6502 with an AC6502-PICOVDP — 6502 run --vdp picovdp --cart WizardsLab-AC6502.crt
 
 x64sc and xvic are VICE — https://vice-emu.sourceforge.io/
-The AC6502 emulator — https://github.com/acwright/6502-EMULATOR
+The AC6502 emulator — https://emulator.ac6502.org
 
->>H<< How it was made
+VIC-20 Penultimate Cart or sd2iec — Use the WizardsLab-VIC20.prg file (32k RAM)
+KungFu Flash / C64U — Use the WizardsLab-C64.crt file
+
+>>B<< How it was made:
 
 One source tree, three cartridges. Everything the game does is shared code;
 the only things that differ are four constants and seven routines behind a
