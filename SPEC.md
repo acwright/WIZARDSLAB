@@ -840,11 +840,11 @@ through `$1F` ([§11.4](#114-platform-reads)).
 rotate-reverse, so it has to fold into one of them, and it folds in with
 `RETURN` and `Q`. Rotate-forward is already reachable two ways without it —
 `W` and cursor-up — and SPACE is where a hand resting on either scheme
-already sits, which is what a fire button is. The two places that ask for a
-confirm — the title screen and the game-over screen — accept **either** bit,
-which is why joystick UP starts a game as readily as SPACE does, and why
-`PRESS FIRE` means what it says. Nothing in play is ambiguous: there, `UP`
-rotates forward and `FIRE` rotates back.
+already sits, which is what a fire button is. The title screen accepts
+**either** bit, which is why joystick UP starts a game as readily as SPACE
+does. The game-over screen takes `FIRE` **only**, because the player may still be
+rotating with UP when the game ends ([§13.4](#134-gameover)). Nothing in play is
+ambiguous: there, `UP` rotates forward and `FIRE` rotates back.
 
 ### 11.3 Auto-repeat (DAS)
 
@@ -894,7 +894,8 @@ speed table is ever pushed further — but nothing today reaches it.
 
   There is no key-up event, so a key here is a **one-frame pulse**, not a held
   bit: rotate, pause and fire behave exactly as on a stick, and left, right
-  and soft drop advance once per keystroke and once per encoder auto-repeat.
+  and soft drop advance once per keystroke. The matrix keyboard sends a held key
+  once; a PS/2 keyboard repeats it, and each repeat counts as a keystroke.
   DAS never engages from this keyboard because no bit is ever down two frames
   running.
 
@@ -1155,17 +1156,17 @@ lands a frame late.
 
 ```
         ┌──────────┐
-        │  TITLE   │◄─────────────────┐
-        └────┬─────┘                  │
-             │ FIRE / SPACE           │
-             ▼                        │
-        ┌──────────┐   P         ┌────┴─────┐
-        │   PLAY   │◄───────────►│  PAUSE   │
-        └────┬─────┘             └──────────┘
-             │ spawn blocked
-             ▼
-        ┌──────────┐
-        │ GAMEOVER │──── FIRE / 10 s timeout ──┘
+        │  TITLE   │◄──────────────────────────┐
+        └────┬─────┘                           │
+             │ FIRE / SPACE                    │
+             ▼                                 │
+        ┌──────────┐   P         ┌──────────┐  │
+        │   PLAY   │◄───────────►│  PAUSE   │  │
+        └────┬─────┘             └──────────┘  │
+             │ spawn blocked                   │
+             ▼                                 │
+        ┌──────────┐                           │
+        │ GAMEOVER │──── FIRE / SPACE ─────────┘
         └──────────┘
 ```
 
@@ -1208,7 +1209,7 @@ is a potion, `▓` the hatch, `○` the FIRE button.)*
   draft had the Commodores say "PRESS SPACE" when the game was being played on
   the keyboard, which cannot be known at the moment the prompt is read: the
   player has not pressed anything yet, and that is what the prompt is asking
-  them to fix. Both keys work either way — SPACE folds into `UP` and the title
+  them to fix. Both keys work either way — SPACE folds into `FIRE` and the title
   accepts `FIRE | UP` ([§11.2](#112-required-controls)) — so one wording it is.
 - **The controls are on the page.** Four glyphs and three words: arrows
   left/right for MOVE, arrow up (or the FIRE dot) for ROTATE, arrow down for
@@ -1270,14 +1271,22 @@ wait for vblank
 4. If a new high score was set, HIGH flashes and a fanfare plays. The flash is
    [§9.8](#98-high-score)'s, restarted here — the overtake itself happened
    mid-game, possibly minutes ago.
-5. FIRE or a 10-second timeout returns to TITLE. The timeout counts **seconds**
-   and not frames: 600 does not fit in a byte, and would not be ten seconds on
-   both regions if it did.
+5. The screen stays until the player presses FIRE or SPACE, which returns to
+   TITLE. **There is no timeout**, so there is as long as it takes to write the
+   score down or take a picture of it. The title screen doesn't show the score.
+6. For the first second after the banner goes up **every button is ignored**,
+   and after that only `FIRE` counts. A player is often still pressing rotate
+   when the game ends, and that press must not take the score away. A FIRE held
+   down since play is not a press either: it has to be let go and pressed again.
 
-The three steps above wait for step 2. Nothing is said and nothing is counted
-until the last row has set, and a press during the petrify is ignored rather
-than queued — the animation is the game telling the player it is over, and
-skipping it reads as a dropped input.
+Steps 3 to 6 wait for step 2. Nothing is said and nothing is counted
+until the last row has set, and a press during the petrify or the second after
+it is ignored rather than queued — the animation is the game telling the player
+it is over, and skipping it reads as a dropped input.
+
+The exception is a PS/2 keyboard on the AC6502. It repeats a held key and there
+is no key-up event ([§11.4](#114-platform-reads)), so a held SPACE arrives as one
+press after another, and can end the screen once the second is over.
 
 ---
 
@@ -1300,7 +1309,7 @@ difference matters; where it doesn't, the same count is used on both.
 | Level-up banner | 45 | 38 | "LEVEL 04" in the message band; play continues |
 | Chain banner | 45 | 38 | "CHAIN ×3" for chain ≥ 2 |
 | Petrify (game over) | 2/row | 2/row | 16 rows = 32 frames |
-| Game-over timeout | 600 | 500 | 10 seconds, counted as seconds ([§13.4](#134-gameover)) |
+| Game-over hold | 60 | 50 | One second from the banner going up, in which every button is ignored. After it the screen stays until FIRE ([§13.4](#134-gameover)) |
 | Blink period | 30 | 25 | "PRESS FIRE", high-score flash |
 
 A single clear step therefore costs **12 frames of animation plus gravity**
@@ -1457,7 +1466,7 @@ The two SID machines share even that, and differ only in the base address.
 | Animation | 11 | The two windows' step and length, the flashing color, the prism's rotation frame and clock, the petrify cursor, the title prompt's blink clock and phase ([§13.1](#131-title)), and five bytes of walk cursors ([§14](#14-animation--timing)) |
 | Input current/previous/edge | 3 | |
 | RNG seed, frame counter | 4 | |
-| State machine, flags | 8 | game state, play sub-state, region, redraw flag, the game-over screen's seconds and the frames of one ([§13.4](#134-gameover)) |
+| State machine, flags | 8 | game state, play sub-state, region, redraw flag, whether the game-over screen is up and the frames it still ignores buttons for ([§13.4](#134-gameover)) |
 | Audio state | 16 | 5 measured — the effect data is a step list in ROM ([§16](#16-audio)) and the driver is a cursor into it, so RAM holds the request, the effect playing, where in its list it is, the frames left in that step and the chime's transposition |
 | **Total** | **~570 bytes** | 528 measured — 43 zero page, 485 BSS; plus row-pointer tables in ROM |
 
@@ -1865,6 +1874,7 @@ BLIP_FRAMES      = 10 / 10      ;   same on both regions (14). The prism, 5 x 2
 SPIN_FRAMES      =  8 /  8      ; per prism rotation frame, at rest
 FALL_FRAMES      =  2 /  2
 PETRIFY_FRAMES   =  2 /  2      ; per row of the game-over petrify (13.4)
+OVER_HOLD        = 60 / 50      ; GAME OVER ignores every button (13.4)
 BANNER_FRAMES    = 45 / 38
 
 ; ---- Scoring (all BCD) ----

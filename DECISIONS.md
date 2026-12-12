@@ -1,7 +1,7 @@
 # Wizards Lab — Decisions
 
 The design record behind the code: the questions that had to be measured (S1–S5)
-and the implementation decisions (D1–D28) that the sources cite by label.
+and the implementation decisions (D1–D29) that the sources cite by label.
 [SPEC.md](SPEC.md) owns the *game* rules; this file owns the choices about how
 the game is built.
 
@@ -213,8 +213,9 @@ the implementation ones that SPEC.md does not cover.
 - **D15 — SPACE is `FIRE`, and confirm accepts either bit.** One key cannot be
   both rotate-forward and rotate-reverse, so SPACE has to fold into one of
   them; it folds into `INPUT_FIRE` with `RETURN` and `Q`, leaving `W` and
-  cursor-up to carry rotate. The title and game-over screens therefore test
-  `INPUT_FIRE | INPUT_UP`, which also means joystick up starts a game.
+  cursor-up to carry rotate. The title screen therefore tests
+  `INPUT_FIRE | INPUT_UP`, which also means joystick up starts a game. The
+  game-over screen did too until D29 took `INPUT_UP` out of it.
   Nothing in play is ambiguous. SPEC §11.2 records it.
 
   It went the other way first — SPACE as `INPUT_UP` — on the reasoning that a
@@ -384,6 +385,19 @@ the implementation ones that SPEC.md does not cover.
   draws in (D26). A machine with everything fitted spends 23 more cycles at power-on
   and is otherwise unchanged. The Commodores and the VC83 have their input built
   in and need no check.
+- **D29 — The game-over screen waits for FIRE, and nothing else ends it.** It
+  used to go back to the title after ten seconds, or at once on FIRE, SPACE or
+  UP. Ten seconds can be too short to photograph a score the title screen
+  doesn't show, and a player still rotating as the game ended could lose the
+  screen without seeing it. So there is no timeout, every button is ignored for
+  the first second (`OverHoldFrames`), and after that only `INPUT_FIRE` counts.
+  The cost is that a machine left alone stays on the game-over screen. `OverSecs`
+  was the phase flag as well as the count, and with nothing left to count it
+  became two plain bytes, `OverShown` and `OverHold`, in the same two bytes of
+  RAM. **A held FIRE does not leave the screen**, because `InputEdge` is worked out
+  every frame and that press is long gone. A PS/2 keyboard on the AC6502 is the
+  one place the game can't tell: it repeats a held key, there is no key-up, and
+  a repeat looks like a press.
 - **D9 — The whole static screen comes from the editors.** Panel frame, labels
   and margin are one name-table image per platform; code draws only the well,
   the digits, the preview and the message band over the top.

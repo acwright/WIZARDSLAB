@@ -45,8 +45,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Cycles to run. The AC6502's crosscheck window says the game is on the
 # game-over screen from about 37M, and the fanfare that goes with it is over by
-# 36.5M on both machines; 40M is past the last note and short of the ten-second
-# timeout back to the title (SPEC 13.4).
+# 36.5M on both machines, so 40M is past the last note. The screen then stays
+# until FIRE (SPEC 13.4), and a headless game has nobody to press it.
 CYCLES = "40000000"
 
 # Cycles in one video frame, exactly: lines x cycles per line. Used only to

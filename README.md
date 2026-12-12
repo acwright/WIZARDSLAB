@@ -115,11 +115,15 @@ reorder the three colors, and match.
 | Move | Left / Right | `A` / `D` · Cursor Left / Right |
 | Rotate back | Fire | `Q` · `SPACE` |
 | Pause | — | `P` |
-| Start | Fire | `SPACE` · `RETURN` |
+| Start, and leave GAME OVER | Fire | `SPACE` · `RETURN` |
 | Back to BASIC | — | `ESC` (VC83 only) |
 
 Joysticks are Atari 2600 compatible — port 2 on the C64. The VC83 port reads
 the keyboard only.
+
+When the game ends, your score stays on the screen until you press Fire or
+`SPACE`, so there is time to take a picture of it. For the first second every
+button is ignored, so a late press can't skip it.
 
 ### The one rule worth knowing
 
@@ -388,7 +392,7 @@ SID if there is one.
 
 ```
 SPEC.md            The design bible — rules, scoring, screen layout, tile map
-DECISIONS.md       How it is built: settled questions (S1–S5), decisions (D1–D28)
+DECISIONS.md       How it is built: settled questions (S1–S5), decisions (D1–D29)
 Makefile           Delegates to each platform
 
 src/               Shared game code. Identical on all four machines.

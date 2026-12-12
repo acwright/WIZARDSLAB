@@ -41,7 +41,7 @@ GameInit:
   sta InputPrev
   sta InputEdge
   sta TitlePhase                ; The title prompt starts lit, and the game-over
-  sta OverSecs                  ;   screen starts un-entered. Both are BSS, and
+  sta OverShown                 ;   screen starts un-entered. Both are BSS, and
                                 ;   BSS is not cleared on all three machines.
   lda #1
   sta PrismTimer                ; A zero here would DEC to 255 and stall the
@@ -486,7 +486,7 @@ PlayAre:
   jsr SfxPlay
   jsr AnimPetrifyBegin          ; The well turns to stone from the floor up
   lda #0                        ;   while StateGameOver holds the input off
-  sta OverSecs                  ; The screen proper has not started yet — the
+  sta OverShown                 ; The screen proper has not started yet — the
                                 ;   petrify runs first (SPEC 13.4 step 2)
   lda #STATE_GAMEOVER
   sta GameState
@@ -514,16 +514,24 @@ StatePause:
 ; -----------------------------------------------------------------------------
 ;   StateGameOver — petrify, banner, fanfare, back to the title
 ;   SPEC 13.4, in its own order: the well sets to stone, THEN the band says so,
-;   and only then does the screen start counting itself out.
+;   and then the screen stays, with the final score on it, until the player
+;   presses FIRE. There is no timeout (D29).
 ;
-;   OverSecs is the phase as well as the count. It is zero for the length of
-;   the petrify and never zero afterwards, because the frame it would reach
-;   zero is the frame this state ends — so the one-shot in the middle needs no
-;   flag of its own.
+;   Two things keep the player from leaving it by accident. Every button is
+;   ignored for the first second, OverHoldFrames, because a player is often
+;   still pressing something when the game ends; and after that only FIRE
+;   counts, so a late rotate does nothing.
+;
+;   A FIRE held down since play is not a fresh press. InputPoll runs every
+;   frame, this screen's included, so InputEdge had that press and dropped it
+;   long ago. The one exception is a PS/2 keyboard on the AC6502: it repeats a
+;   held key, there is no key-up, and each repeat looks like a press
+;   (HalReadInput).
 ;
 ;   Nothing here ticks the banner down (AnimBannerTick is StatePlay's), which
-;   is what leaves GAME OVER up for the whole ten seconds rather than the 45
-;   frames every other banner gets. GameStart clears the band on the way out.
+;   is what leaves GAME OVER up for as long as the screen is, rather than the
+;   45 frames every other banner gets. GameStart clears the band on the way
+;   out.
 ; -----------------------------------------------------------------------------
 StateGameOver:
   jsr AnimPetrifyTick           ; SPEC 13.4 step 2, a row every PETRIFY_FRAMES
@@ -531,12 +539,12 @@ StateGameOver:
                                 ;   ignored rather than queued: the animation
                                 ;   is the game telling the player it is over
                                 ;   and skipping it reads as a dropped input.
-  lda OverSecs
-  bne @Waiting
+  lda OverShown
+  bne @Shown
 
   jsr AnimBannerOver            ; SPEC 13.4 step 3
   lda HighOwned                 ; Step 4 — the fanfare and the flash, but only
-  beq @Start                    ;   if THIS game took the record. HighOwned is
+  beq @Hold                     ;   if THIS game took the record. HighOwned is
                                 ;   what says so, and ScoreReset clears it for
                                 ;   the next one (score.asm, SPEC 9.8)
   lda #SFX_HIGHSCORE
@@ -546,30 +554,26 @@ StateGameOver:
   ldx Region
   lda BlinkHalf,x
   sta HighTimer
-@Start:
-  lda #GAMEOVER_SECS
-  sta OverSecs
+@Hold:
+  lda #1
+  sta OverShown
   ldx Region
-  lda SecondFrames,x
-  sta OverTimer
+  lda OverHoldFrames,x
+  sta OverHold
   rts
 
-@Waiting:
+@Shown:
   jsr ScoreFlashTick            ; The HIGH field blinks here for the same
                                 ;   reason it does in play — nothing else is
                                 ;   calling it now that StatePlay has stopped
-  dec OverTimer
-  bne @Input
-  ldx Region
-  lda SecondFrames,x
-  sta OverTimer
-  dec OverSecs
-  beq @ToTitle                  ; SPEC 13.4 step 5 — ten seconds, unattended
+  lda OverHold
+  beq @Input
+  dec OverHold                  ; A press in here is ignored, not queued: its
+  rts                           ;   edge is gone by the time the hold is over
 @Input:
   lda InputEdge
-  and #(INPUT_FIRE | INPUT_UP)  ; Fire, or SPACE (D15)
-  beq @Done
-@ToTitle:
+  and #INPUT_FIRE               ; FIRE, or SPACE (D15), and NOT up: up is
+  beq @Done                     ;   rotate, and a late one must not end this
   lda #STATE_TITLE
   sta GameState
   lda #1

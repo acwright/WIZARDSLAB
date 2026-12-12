@@ -319,6 +319,10 @@ CONTROLS
 
 Joysticks are Atari 2600 compatible -- port 2 on the C64.
 
+When the game ends, your score stays on the screen until you press Fire or
+SPACE, so there is time to take a picture of it. For the first second every
+button is ignored, so a late press can't skip it.
+
 
 HOW IT PLAYS
 ------------

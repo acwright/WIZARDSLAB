@@ -347,9 +347,10 @@ HalBlitScreen:
 ;   event and no way to ask whether a key is still down, so a key here is a
 ;   ONE-FRAME PULSE rather than a held bit: the edge-triggered controls
 ;   (rotate, pause, fire) work exactly as they do on a stick, and the held
-;   ones (left, right, soft drop) advance once per keystroke and once per
-;   encoder auto-repeat. DAS never engages from the keyboard, because the bit
-;   is never down two frames running.
+;   ones (left, right, soft drop) advance once per keystroke. The matrix
+;   keyboard sends a held key once; a PS/2 keyboard repeats it, and each repeat
+;   is another keystroke here. DAS never engages from the keyboard, because the
+;   bit is never down two frames running.
 ;
 ;   Polled, not interrupt driven: the IFR flag raises on the strobe whether or
 ;   not the VIA is allowed to assert IRQ, and this cartridge never clears the

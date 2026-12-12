@@ -70,18 +70,16 @@ VRAM_NAMES = 0x1400                         # The TMS9918 name table (SPEC C.1)
 #
 # The AC6502 is stopped by what the game is DOING: run in chunks until
 # GameState is STATE_GAMEOVER, then on until the petrify has finished and the
-# ten-second timeout is armed (SPEC 13.4). AC6502_CYCLES is only the ceiling on
+# GAME OVER banner is up (SPEC 13.4). AC6502_CYCLES is only the ceiling on
 # that search.
 #
-# VICE gives no way to ask, so the Commodores are stopped by a cycle count, and
-# since P7 that count has to land INSIDE a window rather than after everything:
-# the game-over screen returns to the title by itself ten seconds later, and a
-# run that overshoots reads the title screen's rows and reports a well full of
-# nonsense. Measured on both machines under VICE's default PAL: the well is
-# stone from about 37M cycles to about 48M, so 42M sits in the middle with five
-# seconds of margin either side. If the game's timing ever changes enough to
-# move that window, the guard in commodore_well below says so in one line
-# rather than leaving three machines apparently disagreeing about the rules.
+# VICE gives no way to ask, so the Commodores are stopped by a cycle count. It
+# only has to be late enough: the game-over screen stays until FIRE, and a
+# headless game has nobody to press it. Measured on both machines under VICE's
+# default PAL: the well is stone from about 37M cycles on, so 42M leaves five
+# seconds of margin. If the game's timing ever changes enough to use that up,
+# the guard in commodore_well below says so in one line rather than leaving
+# three machines apparently disagreeing about the rules.
 COMMODORE_CYCLES = "42000000"
 AC6502_CYCLES = 90000000                    # A ceiling, not a stopping point
 
@@ -172,13 +170,12 @@ def ac6502_board():
             rpc("exec.runCycles", {"cycles": 3000000})
             if peek("GameState") == 3:               # STATE_GAMEOVER
                 break
-        # ...and then on until the well has finished setting. OverSecs is zero
-        # for the length of the petrify and the timeout's count afterwards
-        # (SPEC 13.4), so a non-zero one is "the animation is over and the
-        # screen is up" — which is the state the Commodores' screenshots are
-        # taken in, and the only one where the two are comparable.
+        # ...and then on until the well has finished setting. OverShown is zero
+        # for the length of the petrify and 1 once the banner is up (SPEC
+        # 13.4) — which is the state the Commodores' screenshots are taken in,
+        # and the only one where the two are comparable.
         for _ in range(120):
-            if peek("OverSecs"):
+            if peek("OverShown"):
                 break
             rpc("exec.runCycles", {"cycles": 16667})
         state = rpc("mem.read", {"space": "cpu", "address": syms["GameState"],
@@ -247,10 +244,8 @@ def commodore_well(plat, target, shot):
     well = [row[x0:x0 + BOARD_W] for row in grid[WELL_Y:WELL_Y + BOARD_H]]
     if not any(PETRIFY_BASE <= v for row in well for v in row):
         sys.exit(f"crosscheck: {plat} stopped with no stone in the well, so "
-                 f"{COMMODORE_CYCLES} cycles is not inside the game-over "
-                 f"screen any more — either short of it, or past the "
-                 f"ten-second timeout back to the title (SPEC 13.4). Rescan "
-                 f"the window and move COMMODORE_CYCLES.")
+                 f"{COMMODORE_CYCLES} cycles is no longer enough to reach the "
+                 f"game-over screen (SPEC 13.4). Raise COMMODORE_CYCLES.")
     panel = PANEL_X[plat]
     score = read_digits(grid, panel, SCORE_X, SCORE_Y, SCORE_DIGITS)
     level = read_digits(grid, panel, LEVEL_X, LEVEL_Y, 1)

@@ -139,15 +139,10 @@ InputEdge:      .res 1                  ; Newly pressed this frame
 ; --- State machine (SPEC 13) -------------------------------------------------
 GameState:      .res 1                  ; STATE_*
 PlayState:      .res 1                  ; PLAY_*
-OverSecs:       .res 1                  ; Seconds left on the game-over screen,
-                                        ;   and ZERO until the petrify has
-                                        ;   finished and the banner is up. That
-                                        ;   double duty is what makes the setup
-                                        ;   a one-shot without a second flag:
-                                        ;   the count never rests at zero,
-                                        ;   because reaching it returns to the
-                                        ;   title in the same frame (SPEC 13.4)
-OverTimer:      .res 1                  ; Frames until the next second of it
+OverShown:      .res 1                  ; 0 while the well petrifies, 1 once the
+                                        ;   GAME OVER banner is up (SPEC 13.4)
+OverHold:       .res 1                  ; Frames left in which the game-over
+                                        ;   screen still ignores every button
 Region:         .res 1                  ; 0 = NTSC, 1 = PAL
 NeedsRedraw:    .res 1
 

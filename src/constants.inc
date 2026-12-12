@@ -213,15 +213,6 @@ PROMPT_X            = 6         ; `PRESS FIRE`, blinked at SPEC 14's period
 PROMPT_Y            = 11
 PROMPT_LEN          = 10
 
-; --- Game over (SPEC 13.4) ---------------------------------------------------
-GAMEOVER_SECS       = 10        ; Seconds on the game-over screen before it
-                                ;   returns to the title by itself. SECONDS,
-                                ;   not frames: 600 does not fit in a byte and
-                                ;   would not be the same wall clock on both
-                                ;   regions if it did, so the timeout counts
-                                ;   seconds and SecondFrames counts the frames
-                                ;   of one (tables.inc)
-
 ; --- Levels (SPEC 10) --------------------------------------------------------
 LEVEL_TILES         = 30        ; Tiles cleared per level
 LEVEL_SPEED_CAP     = 16        ; Speed stops improving here

@@ -1663,8 +1663,7 @@ STATE_TITLE, STATE_PLAY, STATE_PAUSE, STATE_GAMEOVER = 0, 1, 2, 3
 FIELD_X, FIELD_Y, FIELD_W, FIELD_CELLS = 4, 8, 14, 28   # constants.inc
 PROMPT_X, PROMPT_Y, PROMPT_LEN = 6, 11, 10
 BLINK_HALF = [15, 13]                           # tables.inc, by region
-SECOND_FRAMES = [60, 50]
-GAMEOVER_SECS = 10
+OVER_HOLD = [60, 50]                            # OverHoldFrames, the same way
 PETRIFY_FRAMES = 2
 TILE_WASH, ART_BASE, ART_TILES = 7, 128, 128
 MSG_X, MSG_W = 2, 18                            # The band's OWNED cells
@@ -1864,43 +1863,53 @@ poke("HighFlash", 0)
 poke("AreTimer", 1)
 frames(1)
 check("the game is over", peek("GameState"), STATE_GAMEOVER)
-check("the screen has not started counting itself out yet", peek("OverSecs"), 0)
+check("the game-over screen proper is not up yet", peek("OverShown"), 0)
 
 print("\n...the well sets to stone BEFORE the band says anything (13.4 steps 2-3)")
-#   One frame counter across both loops below, because the timeout is measured
-#   from the frame it was armed on and not from wherever a loop happened to
-#   start. `held` down the whole way, so the press-is-ignored check is real.
-n, said_at, stone_at, armed_at = 0, None, None, None
+#   `held` down the whole way, so the press-is-ignored check is real.
+n, said_at, stone_at, shown_at = 0, None, None, None
 while n < 48:
     frames(1, ["a"])
     n += 1
     if stone_at is None and peek("PetrifyRow") == 0xFF:
         stone_at = n
-    if armed_at is None and peek("OverSecs"):
-        armed_at = n
+    if shown_at is None and peek("OverShown"):
+        shown_at = n
+        held_for = peek("OverHold")
     if said_at is None and band("~~ GAME OVER! ~~") == tile_str("~~ GAME OVER! ~~"):
         said_at = n
 check("sixteen rows at PETRIFY_FRAMES is 32 frames (SPEC 14)", stone_at,
       16 * PETRIFY_FRAMES)
 check("FIRE held through the whole petrify is ignored, not queued",
-      armed_at is not None and armed_at > stone_at, True)
+      shown_at is not None and shown_at > stone_at, True)
 check("the banner goes up the frame after the last row sets", said_at,
-      armed_at + 1)
-check("the timeout is running now", peek("OverSecs"), GAMEOVER_SECS)
+      shown_at + 1)
+check("the second in which every button is ignored starts with it", held_for,
+      OVER_HOLD[0])
 check("no fanfare — this game did not take the high score", peek("HighFlash"), 0)
 
-print("\n...and ten seconds later it is back on the title, unattended (step 5)")
-left = None
-while n < armed_at + GAMEOVER_SECS * SECOND_FRAMES[0] + 30:
-    frames(1)
-    n += 1
-    if peek("GameState") == STATE_TITLE:
-        left = n
-        break
-check(f"{GAMEOVER_SECS} seconds is {GAMEOVER_SECS * SECOND_FRAMES[0]} frames "
-      f"of NTSC, counted from the banner", left is not None
-      and left - armed_at, GAMEOVER_SECS * SECOND_FRAMES[0])
-frames(3)                                       # The redraw the title asked for
+print("\n...and a FIRE held down since play is not a press (step 6)")
+#   Still the same press, one frame at a time, well past the end of the hold:
+#   the frame it was pressed on was before the well had finished turning to
+#   stone, and a press is an edge (SPEC 11.1).
+frames(OVER_HOLD[0] + 120, ["a"])
+check("the hold is over", peek("OverHold"), 0)
+check("...and the screen is still up with FIRE still down", peek("GameState"),
+      STATE_GAMEOVER)
+
+
+def title_again():
+    """Leave the game-over screen with a fresh FIRE, and see the title drawn."""
+    while peek("OverHold"):
+        frames(1)
+    frames(2)                                   # Release, so the press is fresh
+    frames(1, ["a"])
+    left = peek("GameState")
+    frames(3)                                   # The redraw the title asked for
+    return left
+
+
+check("let go and pressed again, it leaves", title_again(), STATE_TITLE)
 check("...and the title screen is up, all 768 cells of it",
       [i for i in sorted(moving) if screen()[i] != TITLE_IMAGE[i]], [])
 
@@ -1913,10 +1922,11 @@ def die(owned):
     the only thing that puts it back, and every check below reads a panel field
     off it.
     """
-    if peek("GameState") == STATE_TITLE:
-        frames(2)                               # Release, so the press is fresh
-        frames(1, ["a"])
-        frames(8)                               # GameStart's own redraw
+    if peek("GameState") != STATE_TITLE:
+        raise RuntimeError("die() starts from the title screen")
+    frames(2)                                   # Release, so the press is fresh
+    frames(1, ["a"])
+    frames(8)                                   # GameStart's own redraw
     quiet()
     set_board(DEAD)
     redraw()
@@ -1926,8 +1936,10 @@ def die(owned):
     frames(1)
     for _ in range(48):
         frames(1)
-        if peek("OverSecs"):
-            return
+        if peek("OverShown"):
+            return                              # The banner's own frame: the
+                                                #   next one is the first of
+                                                #   the hold
     raise RuntimeError("the game never reached the game-over screen")
 
 
@@ -1945,12 +1957,72 @@ frames(4 * BLINK_HALF[0])
 check("it ends lit, always (SPEC 9.8)",
       digits(HIGH_X, HIGH_Y, SCORE_DIGITS) is not None, True)
 
-print("\n...and FIRE ends the screen early rather than waiting out the ten")
+title_again()
+
+print("\nSPEC 13.4 step 6 — for one second every button is ignored, FIRE included")
+#   Both regions, because it is one second on both: the last frame of the hold
+#   is the last one a press is ignored on, and the next one is the first that
+#   leaves. Region is put back afterwards — this machine is NTSC.
+for region, name in ((0, "NTSC"), (1, "PAL")):
+    hold = OVER_HOLD[region]
+    poke("Region", region)
+    die(owned=0)
+    frames(1, ["a"])                            # The first frame of the hold
+    frames(hold // 2 - 1)
+    frames(1, ["a"])                            # ...one in the middle of it
+    frames(hold - 2 - hold // 2)
+    frames(1, ["a"])                            # ...and the last one
+    check(f"{name}: three presses inside {hold} frames are all ignored",
+          (peek("GameState"), peek("OverHold")), (STATE_GAMEOVER, 0))
+    frames(30)
+    check(f"{name}: ...and none of them was queued for later",
+          peek("GameState"), STATE_GAMEOVER)
+    check(f"{name}: a press after that leaves", title_again(), STATE_TITLE)
+
+    die(owned=0)
+    frames(hold)
+    frames(1, ["a"])
+    check(f"{name}: the first press that counts is on frame {hold + 1}",
+          peek("GameState"), STATE_TITLE)
+    frames(3)
+poke("Region", 0)
+
+print("\n...after which only FIRE and SPACE leave: a late rotate does not")
 die(owned=0)
-frames(2)
-frames(1, ["a"])
+frames(OVER_HOLD[0])
+for button in ("up", "down", "left", "right"):
+    frames(2)
+    frames(2, [button])
+    check(f"joystick {button} does nothing", peek("GameState"), STATE_GAMEOVER)
+for name in ("ArrowUp", "KeyW", "KeyP"):
+    frames(2)
+    key(name)
+    frames(4)
+    check(f"the keyboard's {name} does nothing", peek("GameState"),
+          STATE_GAMEOVER)
+key("Space")
+frames(4)
+check("SPACE does", peek("GameState"), STATE_TITLE)
+frames(3)
+
+print("\n...and it never leaves by itself (step 5)")
+#   In cycles and not frames, because this is a minute of it. The old screen
+#   went back to the title after ten seconds. A minute is also fourteen times
+#   round an eight-bit frame counter, so a count that was going to wrap into
+#   something would have.
+die(owned=0)
+frames(2)                                       # The flush that draws the banner
+shown = screen()
+check("the score is on the screen beside GAME OVER",
+      (digits(SCORE_X, SCORE_Y, SCORE_DIGITS), band("~~ GAME OVER! ~~")),
+      (score(), tile_str("~~ GAME OVER! ~~")))
+for _ in range(12):
+    rpc("exec.runCycles", {"cycles": 5000000})
 frames(1)
-check("a press returns to the title", peek("GameState"), STATE_TITLE)
+check("a minute later the game-over screen is still up", peek("GameState"),
+      STATE_GAMEOVER)
+check("...and not one of its 768 cells has changed", screen() == shown, True)
+check("and FIRE still ends it", title_again(), STATE_TITLE)
 
 print("\nthe loop leaks nothing between games (P7 exit criteria)")
 #   The high score survives a game; everything the last game earned does not.
