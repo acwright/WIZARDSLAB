@@ -15,7 +15,7 @@ looks at a picture, so an assertion is about a number and not about a pixel.
 WL_VDP picks the video card the machines boot with: tms9918a (the default,
 with BIOS 1.6) or picovdp (with BIOS 2.0). `make playtest` runs it once per
 card. WL_PORT moves the debug port (default 8770; the no-sound-card machine
-takes the port two above it).
+takes the port two above it, and the one with no VIA the port three above).
 
 The -g build is only for the symbols: /tmp/wl.dbg is where every address below
 comes from, so nothing has to guess at a BSS offset. The cartridge the
@@ -2455,36 +2455,43 @@ check("...and nothing else does either, not even a game over",
 #   this is a second emulator with the slot emptied — the same cartridge, and
 #   the game has to reach play and stack pieces exactly as it does with sound.
 
+def machine_without(card, port):
+    """Boot a second machine, paused, with one card's slot empty.
+
+    Returns the process and an rpc() of its own.
+    """
+    require_free_port(port)
+    other = subprocess.Popen(
+        ["6502", "run", "--headless", "--console", "video", "--pause",
+         "--vdp", CARD, "--empty", card, "--cart", CART,
+         "--debug", "--debug-port", str(port), "--debug-token", TOKEN,
+         "--timeout", "120s", "--quiet"],
+        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    atexit.register(other.terminate)
+
+    def call(method, params=None):
+        body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method,
+                           "params": params or {}}).encode()
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{port}/rpc", data=body,
+            headers={"Content-Type": "application/json",
+                     "Authorization": f"Bearer {TOKEN}"})
+        r = json.loads(urllib.request.urlopen(req, timeout=30).read())
+        if "error" in r:
+            raise RuntimeError(f"{method}: {r['error']}")
+        return r["result"]
+
+    for _ in range(80):
+        try:
+            call("session.info")
+            break
+        except Exception:
+            time.sleep(0.25)
+    return other, call
+
+
 print("\nSPEC 16 — a machine with no sound card runs the same game in silence")
-NOSID_PORT = PORT + 2
-require_free_port(NOSID_PORT)
-mute = subprocess.Popen(
-    ["6502", "run", "--headless", "--console", "video", "--pause",
-     "--vdp", CARD, "--empty", "sound", "--cart", CART,
-     "--debug", "--debug-port", str(NOSID_PORT), "--debug-token", TOKEN,
-     "--timeout", "120s", "--quiet"],
-    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-atexit.register(mute.terminate)
-
-
-def mrpc(method, params=None):
-    body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method,
-                       "params": params or {}}).encode()
-    req = urllib.request.Request(f"http://127.0.0.1:{NOSID_PORT}/rpc", data=body,
-                                 headers={"Content-Type": "application/json",
-                                          "Authorization": f"Bearer {TOKEN}"})
-    r = json.loads(urllib.request.urlopen(req, timeout=30).read())
-    if "error" in r:
-        raise RuntimeError(f"{method}: {r['error']}")
-    return r["result"]
-
-
-for _ in range(80):
-    try:
-        mrpc("session.info")
-        break
-    except Exception:
-        time.sleep(0.25)
+mute, mrpc = machine_without("sound", PORT + 2)
 
 #   The BIOS probes IO 7 before the cartridge ever runs and writes to it while
 #   deciding there is nothing there, so the watchpoint goes on AFTER boot: what
@@ -2514,6 +2521,44 @@ check("pieces have stacked up",
 check("nothing was written to the empty slot",
       mrpc("bp.list")["breakpoints"][0]["hits"], 0)
 mute.terminate()
+
+# -----------------------------------------------------------------------------
+#   ...but a machine with no VIA cannot be played, and says so (SPEC C.1, D28)
+# -----------------------------------------------------------------------------
+#   The VIA is where the joystick and the keyboard are read, so without one the
+#   cartridge prints NEEDS VIA at power-on and stops. The message goes through
+#   the Kernal's own text console, so it is ASCII in video memory, in the cells
+#   of whichever layout that BIOS's console has. `make smoke` checks the serial
+#   port's copy, on a machine with no video card either.
+
+print("\nSPEC C.1 — a machine with no VIA says NEEDS VIA, and stops")
+
+
+def needs_line(call):
+    """The NEEDS line off the screen of the machine `call` talks to, or None."""
+    vram = base64.b64decode(call("mem.read", {
+        "space": "vram", "address": 0, "length": 0x4000})["data"])
+    m = re.search(rb"NEEDS[ A-Z/]*", vram)
+    return m and m.group(0).decode().rstrip()
+
+
+check("the machine this whole run was played on says nothing of the kind",
+      needs_line(rpc), None)
+novia, vrpc = machine_without("via", PORT + 3)
+stuck = vrpc("bp.set", {"address": syms["GameInit"], "kind": "exec"})["id"]
+vrpc("exec.runCycles", {"cycles": 6000000})     # Six seconds: the probe and the
+                                                #   print are over in under one
+check("HW_PRESENT says there is no VIA",
+      base64.b64decode(vrpc("mem.read", {"space": "cpu", "address": 0x030D,
+                                         "length": 1})["data"])[0] & 0x20, 0)
+check("the screen says what is missing, and only that", needs_line(vrpc),
+      "NEEDS VIA")
+check("...and the game never starts",
+      {b["id"]: b["hits"] for b in vrpc("bp.list")["breakpoints"]}[stuck], 0)
+pc = vrpc("reg.get")["PC"]
+check("...because the cartridge has stopped inside CheckNeeds",
+      syms["CheckNeeds"] < pc < syms["GameInit"], True)
+novia.terminate()
 
 print()
 print(f"{CARD}: {len(fails)} FAILED: {fails}" if fails

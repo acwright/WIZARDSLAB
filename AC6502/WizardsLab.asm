@@ -16,16 +16,25 @@
 ;
 ;   One image runs on every AC6502: a TMS9918A with BIOS 1.x, or a
 ;   AC6502-PICOVDP with BIOS 2.x (D26). It uploads its own tileset rather than
-;   reading the 1.x character set at $B800, which is Kernal code on 2.x. It
-;   calls only KernalInit and ReadJoystick1, and never prints, so 2.x leaves
-;   the PICOVDP in its legacy submode, where these TMS9918 register writes
-;   select Graphics I. include/ac6502.inc describes BIOS 1.6; the two entries
-;   used keep their slots on 2.x.
+;   reading the 1.x character set at $B800, which is Kernal code on 2.x. On a
+;   machine with everything in NEEDS it calls only KernalInit and
+;   ReadJoystick1, and never prints, so 2.x leaves the PICOVDP in its legacy
+;   submode, where these TMS9918 register writes select Graphics I. CheckNeeds
+;   is the one thing that prints, and it prints only when it is about to stop.
+;   include/ac6502.inc describes BIOS 1.6; every entry used keeps its slot on
+;   2.x.
 ;
 ;   Built with AC6502-16K.cfg.
 ; =============================================================================
 
 .include "../include/ac6502.inc"
+
+; --- What the cartridge needs ------------------------------------------------
+;   The cards the game can't be played without: the solid symbols on the
+;   cartridge label. Without one of them CheckNeeds says so at power-on and
+;   stops. The SID is not here because the game plays without it (HalSfx),
+;   which is why its symbol on the label is an outline.
+NEEDS = HW_VID | HW_GPIO
 
 ; --- Platform constants (hal.inc) --------------------------------------------
 SCR_COLS         = 32
@@ -58,8 +67,50 @@ CartReset:
   ldx #$FF
   txs                           ; Nothing did this for us
   jsr KernalInit                ; Probe and initialize every card, IRQs left off
+  jsr CheckNeeds                ; Stops here if a card in NEEDS is missing
 
   jsr GameInit                  ; Never returns
+
+; -----------------------------------------------------------------------------
+;   CheckNeeds — stop, and say why, if a card in NEEDS is missing
+;   In:  HW_PRESENT, as KernalInit left it
+;   Out: returns only if every card is there.  Modifies: A, X, Y, STR_PTR
+;
+;   Prints NEEDS and the label's word for each missing card, as in NEEDS VIA.
+;   The message says VIA and not JOY or KEY because the BIOS finds the VIA and
+;   not what is plugged into it. PrintStr picks the screen, or the serial port
+;   when there is no video card; with neither there is nowhere to say it.
+;
+;   The same check as the AC6502-CRT cartridge template's, with only this
+;   cartridge's two words. A card added to NEEDS needs its mask and its word
+;   in the tables below.
+; -----------------------------------------------------------------------------
+CheckNeeds:
+  lda HW_PRESENT
+  eor #$FF                      ; The cards that are missing...
+  and #NEEDS                    ; ...that this cartridge needs
+  beq @Fitted
+  lda #<NeedsMsg
+  ldy #>NeedsMsg
+  jsr PrintStr
+  ldx #0
+@Next:
+  lda HW_PRESENT
+  eor #$FF
+  and NeedMask,x
+  beq @Skip
+  lda NeedWordLo,x
+  ldy NeedWordHi,x
+  jsr PrintStr                  ; Preserves X
+@Skip:
+  inx
+  cpx #(NeedWordLo - NeedMask)
+  bne @Next
+  jsr PrintCRLF
+@Halt:
+  bra @Halt                     ; A cartridge has nothing to return to
+@Fitted:
+  rts
 
 ; --- Shared game code --------------------------------------------------------
 .include "../src/main.asm"
@@ -561,6 +612,17 @@ SID_BASE = $9800                ; IO 7 (ac6502.inc). The C64's is $D400 and
 .include "../data/tilecolor-tms9918.inc"
 .include "../src/tables.inc"
 .include "../src/strings.inc"
+
+; --- CheckNeeds' words -------------------------------------------------------
+;   ASCII for the Kernal's PrintStr, not tiles: the game's tileset is not
+;   loaded yet when these are printed. Either video card will do, so the word
+;   for a missing one names both.
+NeedMask:     .byte HW_GPIO, HW_VID
+NeedWordLo:   .lobytes WordVia, WordVid
+NeedWordHi:   .hibytes WordVia, WordVid
+NeedsMsg:     .byte "NEEDS", 0
+WordVia:      .byte " VIA", 0
+WordVid:      .byte " TMS/VDP", 0
 
 ; --- PLACEHOLDER ART — replace via TMS9918-EDITOR, see data/README.md --------
 TitleScreen:  .incbin "../data/screen-title-ac6502.bin"

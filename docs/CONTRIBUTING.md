@@ -37,7 +37,7 @@ For anyone changing this repository's files. To play the game, the [README](../R
 
 | Command | What it proves |
 |---|---|
-| `make smoke` | every cartridge boots headless and reaches its main loop |
+| `make smoke` | every cartridge boots headless and reaches its main loop, and the AC6502's says what it needs when the VIA and the video card are missing |
 | `make playtest` | the piece's movement, timing and the match rules, read out of the AC6502's RAM, on each video card |
 | `make crosscheck` | the same game played on all three machines ends with the same well |
 | `make audiocheck` | the Commodores' sound chips are told exactly the notes in the effect tables |

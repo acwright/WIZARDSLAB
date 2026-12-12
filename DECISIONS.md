@@ -1,7 +1,7 @@
 # Wizards Lab — Decisions
 
 The design record behind the code: the questions that had to be measured (S1–S5)
-and the implementation decisions (D1–D27) that the sources cite by label.
+and the implementation decisions (D1–D28) that the sources cite by label.
 [SPEC.md](SPEC.md) owns the *game* rules; this file owns the choices about how
 the game is built.
 
@@ -339,7 +339,8 @@ the implementation ones that SPEC.md does not cover.
   nothing: the tiles are its own, uploaded from the cartridge's `TILES`
   segment, so it never reads the 1.x character set at `$B800` (Kernal code on
   2.x); it calls only `KernalInit` and `ReadJoystick1`, which keep their slots
-  on both BIOS lines; and it never prints, so 2.x leaves the PICOVDP in its
+  on both BIOS lines; and it never prints while it is going to run (D28 prints
+  only to stop), so 2.x leaves the PICOVDP in its
   reset-time legacy submode, where the game's TMS9918 register writes select
   Graphics I and `HalWaitFrame`'s status poll behaves as before. The tools run
   on both cards by default (`CARDS=`), so 2.x stays tested rather than
@@ -371,6 +372,18 @@ the implementation ones that SPEC.md does not cover.
   three. The simulator can't be driven headless or have its memory read, so
   the DEBUG build carries its own test keys (F1–F3) in place of
   `playtest.py`'s RAM writes.
+- **D28 — An AC6502 that can't play the game is told so at power-on.** With no
+  VIA there is no joystick and no keyboard, so the title screen used to wait for
+  a FIRE that could not come, and nothing said why. `CheckNeeds` runs straight
+  after `KernalInit`, prints `NEEDS` and the cartridge label's word for each
+  missing card, and stops. It is the AC6502-CRT template's check, with
+  `NEEDS = HW_VID | HW_GPIO`: the label's solid symbols. The SID's symbol is an
+  outline, because the game plays without it, so it is not checked. It prints
+  only when it is about to stop, because printing brings up the Kernal's text
+  console, which on BIOS 2.x would take the PICOVDP out of the submode the game
+  draws in (D26). A machine with everything fitted spends 23 more cycles at power-on
+  and is otherwise unchanged. The Commodores and the VC83 have their input built
+  in and need no check.
 - **D9 — The whole static screen comes from the editors.** Panel frame, labels
   and margin are one name-table image per platform; code draws only the well,
   the digits, the preview and the message band over the top.

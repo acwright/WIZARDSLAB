@@ -51,10 +51,15 @@ run: build
 
 # Boot headless and report why it stopped. --console video is what fits the
 # TMS9918; the default serial console leaves the machine with no video card at
-# all, and this cartridge would spin in HalWaitFrame forever waiting on it.
+# all, and this cartridge says NEEDS TMS/VDP on the serial port and stops.
 # Exit code 2 is "timed out", which for a game that loops forever is the
 # success case — anything that halts or fails to load exits non-zero sooner.
 # One run per card in SMOKE_CARDS; any card that stops early fails the target.
+#
+# Then once more on each card's BIOS with the VIA and the video card left out,
+# which is the machine CheckNeeds is for: the message has to reach the serial
+# port. There exit code 0 is the pass, because --exit-on found the words.
+# `make playtest` checks the same message on the screen.
 smoke: build
 	@failed=0; \
 	 for card in $(SMOKE_CARDS); do \
@@ -63,6 +68,11 @@ smoke: build
 	   status=$$?; \
 	   if [ $$status -eq 2 ]; then echo "AC6502 ($$card): ran 5s without halting"; \
 	   else echo "AC6502 ($$card): stopped early (exit $$status)"; failed=1; fi; \
+	   if 6502 run --headless --empty video,via --vdp $$card --cart $(TARGET).crt \
+	     --exit-on 'NEEDS VIA TMS/VDP' --timeout 5s --quiet; \
+	   then echo " — the AC6502 ($$card) says what it needs"; \
+	   else echo "AC6502 ($$card): no NEEDS message without a VIA and a video card"; \
+	     failed=1; fi; \
 	 done; \
 	 exit $$failed
 

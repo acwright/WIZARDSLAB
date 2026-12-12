@@ -84,6 +84,13 @@ AC6502-EMULATOR 3.1 or later:
 6502 run --vdp picovdp --cart WizardsLab-AC6502.crt
 ```
 
+**It needs a video card, and a joystick or a keyboard**, the solid symbols on
+its [label](#labels). The joystick and the keyboard are both read through the
+VIA. With no VIA or no video card the game can't be played, so at power-on the
+cartridge says which is missing, as in `NEEDS VIA`, and stops. With no video
+card the message goes to the serial port. The SID is optional: without one the
+game plays in silence.
+
 The download's other half is `eprom/` — the same game as raw ROM images, named
 for their size and load address, for anyone burning a real cartridge. See
 [Burning to a cartridge](#burning-to-a-cartridge).
@@ -260,8 +267,9 @@ PICOVDP.
 `make smoke` runs all three headless instead, fails if a cartridge hangs
 rather than reaching its main loop, and leaves a screenshot beside each
 Commodore image. The AC6502 boots once on each video card; `CARD=picovdp`
-narrows it to one. It is the fastest way to tell whether a change to the
-platform layer broke a boot.
+narrows it to one. It also boots the AC6502 with no VIA and no video card, and
+checks that the cartridge says `NEEDS VIA TMS/VDP` on the serial port. It is the
+fastest way to tell whether a change to the platform layer broke a boot.
 
 `make screenshots` retakes the four pictures at the top of this file — those
 PNGs are throwaway and gitignored, these are committed. **The play shots are a
@@ -379,7 +387,7 @@ SID if there is one.
 
 ```
 SPEC.md            The design bible — rules, scoring, screen layout, tile map
-DECISIONS.md       How it is built: settled questions (S1–S5), decisions (D1–D27)
+DECISIONS.md       How it is built: settled questions (S1–S5), decisions (D1–D28)
 Makefile           Delegates to each platform
 
 src/               Shared game code. Identical on all four machines.

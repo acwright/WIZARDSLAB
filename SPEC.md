@@ -874,7 +874,9 @@ speed table is ever pushed further — but nothing today reaches it.
 - **AC6502.** `ReadJoystick1` (`$A048`, VIA Port B) and `ReadJoystick2`
   (`$A04B`, Port A). Both are **active low**: `%RLDUYXBA` — bit 7 R, 6 L,
   5 D, 4 U, 3 Y, 2 X, 1 B, 0 A. An untouched stick reads `$FF`. Check
-  `HW_GPIO` in `HW_PRESENT` before trusting the value.
+  `HW_GPIO` in `HW_PRESENT` before trusting the value. A machine without it
+  never gets this far: the cartridge stops at power-on
+  ([C.1](#c1-ac6502)).
 
   **This machine has no key matrix.** Two encoders sit on the same VIA ports
   and hand over one ASCII byte per keystroke, strobing CB1 (matrix keyboard)
@@ -1894,6 +1896,13 @@ PSpecial:     .byte 38, 56, 69, 82, 92     ; level bands 1-3,4-6,7-9,10-12,13+
 - **Boot:** call `KernalInit` (`$A078`) to bring up hardware, then install our
   own IRQ handler. Interrupts are left disabled on return, which is what we
   want.
+- **Needs:** a video card, and the VIA the joystick and the keyboard are read
+  through: `HW_VID | HW_GPIO` in `HW_PRESENT`, checked straight after
+  `KernalInit`. If one is missing, print `NEEDS` and the cartridge label's word
+  for each missing one, `VIA` or `TMS/VDP`, through the Kernal, and stop. With
+  no video card the message goes to the serial port. The SID is not needed: the
+  game plays in silence without it. With everything fitted nothing is printed,
+  which BIOS 2.x depends on ([D26](DECISIONS.md)).
 - **Video:** switch the VDP from the BIOS's text mode into **Graphics Mode I**.
   Suggested VRAM map:
 
