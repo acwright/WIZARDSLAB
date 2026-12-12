@@ -878,6 +878,12 @@ speed table is ever pushed further — but nothing today reaches it.
   never gets this far: the cartridge stops at power-on
   ([C.1](#c1-ac6502)).
 
+  **BIOS 1.5 is the oldest that runs the game.** Up to 1.4, `ReadJoystick1`
+  ends with a `CLI` whatever the `I` flag was. The VDP's interrupt is enabled
+  and the Kernal's handler doesn't acknowledge it ([D7](DECISIONS.md)), so at
+  the next vertical blank the CPU never gets back out of the handler, and the
+  machine freezes with the title screen half drawn.
+
   **This machine has no key matrix.** Two encoders sit on the same VIA ports
   and hand over one ASCII byte per keystroke, strobing CB1 (matrix keyboard)
   or CA1 (PS/2). Poll `GPIO_IFR` for those flags and read `GPIO_PORTB` /

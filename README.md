@@ -76,8 +76,9 @@ the artwork, and the container holds both. The AC6502's image is raw by that
 platform's convention; its emulator takes it as it is.
 
 **The AC6502 file runs on every AC6502**, unchanged, whichever video card it
-has: a TMS9918A with BIOS 1.x, or an AC6502-PICOVDP with BIOS 2.x. The command in
-the table boots the TMS9918A. For the PICOVDP with BIOS 2.x, which needs
+has: a TMS9918A with BIOS 1.5 or a later 1.x, or an AC6502-PICOVDP with BIOS 2.x.
+On BIOS 1.4 and earlier the game freezes as it draws its first screen. The command
+in the table boots the TMS9918A. For the PICOVDP with BIOS 2.x, which needs
 AC6502-EMULATOR 3.1 or later:
 
 ```bash
