@@ -53,16 +53,14 @@ Release status
     The three cartridges build, boot and play end to end — title, play, pause,
     game over — so from a player's side it is finished, and "In development"
     would put a work-in-progress banner over a game that is not one. This
-    matches the GitHub release, which is v1.0.0 and not a pre-release: if real
+    matches the GitHub release, which is v1.1.0 and not a pre-release: if real
     hardware turns something up, that is a patch release, not a demotion.
 
-    Both Commodores have since run on real hardware — an NTSC VIC-20 off an
-    sd2iec, and a C64 on a C64 Ultimate. PAL is untested on either, for want
-    of a PAL machine; the region tables are exercised in VICE's PAL mode and
-    nowhere else. Worth saying in a devlog, not on the store page.
-
-    README.md's status block still calls the project in development. That is
-    the one place left saying otherwise.
+    All three have since run on real hardware — an AC6502, an NTSC VIC-20 off
+    an sd2iec, and a C64 on a C64 Ultimate. PAL is untested on either
+    Commodore, for want of a PAL machine; the region tables are exercised in
+    VICE's PAL mode and nowhere else. Worth saying in a devlog, not on the
+    store page.
 
 Pricing
     No payments — free
@@ -72,7 +70,7 @@ Pricing
     honest shape of it.
 
 Uploads
-    dist/WizardsLab-cartridges-v1.0.0.zip        (`make dist` builds it)
+    dist/WizardsLab-cartridges-v1.1.0.zip        (`make dist` builds it)
 
     Leave EVERY platform checkbox unticked — Windows, macOS, Linux, Android.
     These are ROM images; ticking one makes itch offer the file to the itch
@@ -254,10 +252,11 @@ and the cover changes with it. There is no second copy of the artwork.
 5. THE DOWNLOAD
 -------------------------------------------------------------------------------
 
-    dist/WizardsLab-cartridges-v1.0.0.zip                      35 KB
+    dist/WizardsLab-cartridges-v1.1.0.zip                      40 KB
 
         run/WizardsLab-C64.crt            .crt container, 16K at $8000
         run/WizardsLab-VIC20.crt          .crt container, both blocks
+        run/WizardsLab-VIC20.prg          disk conversion, for sd2iec etc.
         run/WizardsLab-AC6502.crt         raw 32K, the AC6502's own convention
         eprom/WizardsLab-C64-16k-8000.bin
         eprom/WizardsLab-VIC20-blk5-8k-a000.bin
@@ -277,15 +276,16 @@ and the cover changes with it. There is no second copy of the artwork.
     file to load.
 
     Rebuild it against the current cartridges with `make dist`, or under
-    another version with `make VERSION=v1.1.0 dist`. It is not committed —
+    another version with `make VERSION=v1.2.0 dist`. It is not committed —
     every file in it already is. dist/ also holds the same tree unzipped, if
     you would rather upload the files loose.
 
-    THE VERSION IN THE FILENAME IS THE GIT TAG. v1.0.0 here is the tag v1.0.0
-    is the GitHub release v1.0.0, so a zip somebody downloaded a year ago can
+    THE VERSION IN THE FILENAME IS THE GIT TAG. v1.1.0 here is the tag v1.1.0
+    is the GitHub release v1.1.0, so a zip somebody downloaded a year ago can
     be traced back to the commit that built it, and the two download pages
     cannot quietly drift apart. Bump all three together or none of them; the
-    default lives in tools/itch.py.
+    default lives in tools/package.py. The browser link in DESCRIPTION.html
+    names the tag too.
 
     The README inside is written for someone who downloaded a zip and has
     never seen the repository, so it repeats the emulator commands, the

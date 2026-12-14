@@ -21,17 +21,13 @@ piece can unravel half the board.
 
 *The title screen, and a game 32 pieces in.*
 
-> **Status: in development.** The three cartridges build, boot and play.
-> **The artwork is finished** — all 256 tiles and both screens are drawn — and
-> the game is complete end to end: title, play, pause, game over and back to
-> the title, with the reagents, the scoring, the animation and the sound all
-> in. **Both Commodores have run on real hardware** — a gold-label NTSC VIC-20
-> with its original MOS 6560, loaded off an sd2iec as `WizardsLab-VIC20.prg`,
-> and a C64 on a **C64 Ultimate** with the `.crt` picked off the SD card.
-> **PAL is untested on both**, for want of a PAL machine rather than for want
-> of trying — the region tables run correctly under VICE in PAL mode, and that
-> is as far as it goes here. What is left is the AC6502 on real hardware, and
-> a PAL machine for either Commodore.
+> **Status: released.** The game is complete from title to game over, with the
+> reagents, the scoring, the animation and the sound all in, and the artwork is
+> finished. **All three cartridge machines have run it on real hardware**: an
+> AC6502, a gold-label NTSC VIC-20 with its original MOS 6560, loaded off an
+> sd2iec as `WizardsLab-VIC20.prg`, and a C64 on a **C64 Ultimate** with the
+> `.crt` picked off the SD card. **PAL is untested on both Commodores**, for
+> want of a PAL machine. The PAL timing runs correctly under VICE.
 >
 > **The VC83 port runs in the VC83's simulator only**, because the VC83 itself
 > is still being designed and no board exists yet. It plays the whole game,

@@ -48,9 +48,9 @@ from prg import build_prg, verify_prg
 
 # The version the download is named for. Kept in step with the git tag and the
 # GitHub release, so a zip somebody downloaded a year ago can be traced back to
-# the commit that built it: v1.0.0 here is the tag v1.0.0 is the release
-# v1.0.0. Override with `make VERSION=v1.1.0 dist`.
-VERSION = "v1.0.0"
+# the commit that built it: v1.1.0 here is the tag v1.1.0 is the release
+# v1.1.0. Override with `make VERSION=v1.2.0 dist`.
+VERSION = "v1.1.0"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, "dist")
@@ -318,6 +318,11 @@ CONTROLS
     Start           Fire            SPACE  or  RETURN
 
 Joysticks are Atari 2600 compatible -- port 2 on the C64.
+
+The AC6502 needs a video card, and a joystick or a keyboard, which are both
+read through its VIA. If the video card or the VIA is missing, the cartridge
+says so at power-on, as in NEEDS VIA, and stops. With BIOS 1.x it needs BIOS
+1.5 or later.
 
 When the game ends, your score stays on the screen until you press Fire or
 SPACE, so there is time to take a picture of it. For the first second every
